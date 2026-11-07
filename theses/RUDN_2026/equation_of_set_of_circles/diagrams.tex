@@ -1,0 +1,180 @@
+% TikZ reconstructions of the sketches on manuscript pages 514--520.
+% Circle families use exact common intersection/tangency points.
+\newcommand{\IntersectingInversionDiagram}{%
+\begin{center}
+\begin{tikzpicture}[scale=.75, every node/.style={font=\small}]
+  \draw (-.8,0) circle (1.3);
+  \draw (.8,0) circle (1.3);
+  \draw (-2.4,0)--(2.4,0);
+  \draw (0,-1.65)--(0,1.65);
+  \fill (0,1.025) circle (1.5pt) node[above right] {$A$};
+  \fill (0,-1.025) circle (1.5pt) node[below right] {$B$};
+  \node[right,align=left] at (2.2,1.1) {центр\\инверсии};
+  \draw[densely dotted] (.25,1.025)--(2.15,1.1);
+  \node at (-1.6,1.3) {$C_1$}; \node at (1.6,1.3) {$C_2$};
+  \fill (-.8,0) circle (1pt); \fill (.8,0) circle (1pt);
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\TangentInversionDiagram}{%
+\begin{center}
+\begin{tikzpicture}[scale=.75, every node/.style={font=\small}]
+  \draw (-1.3,0) circle (1.3); \draw (1.3,0) circle (1.3);
+  \foreach \r in {.55,.8,1.1} {
+    \draw (0,\r) circle (\r); \draw (0,-\r) circle (\r);
+  }
+  \fill (0,0) circle (1.8pt) node[below right] {$A$};
+  \node at (-2.1,1.3) {$C_1$}; \node at (2.1,1.3) {$C_2$};
+  \node[right,align=left] at (.7,0) {центр\\инверсии};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\ConcentricInversionDiagram}{%
+\begin{center}
+\begin{tikzpicture}[scale=.8, every node/.style={font=\small}]
+  \foreach \r in {.45,.75,1.05,1.35} \draw (0,0) circle (\r);
+  \foreach \a in {0,25,50,75,100,125,150} \draw (\a:1.65)--(\a+180:1.65);
+  \fill (0,0) circle (1.6pt);
+  \node[above left,fill=white,inner sep=1pt] at (-.65,.65) {$C'_1$};
+  \node[above right,fill=white,inner sep=1pt] at (1.05,.45) {$C'_2$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\PointPowerDiagram}{%
+\begin{center}
+\begin{tikzpicture}[scale=.9, every node/.style={font=\small}]
+  \draw (0,0) circle (1);
+  \draw (-1.75,.35)--(1.6,-.32);
+  \fill (-1.5,.3) circle (1.5pt) node[above] {$P$};
+  \fill (-.9806,.1961) circle (1.5pt) node[above right] {$A$};
+  \fill (.9806,-.1961) circle (1.5pt) node[below right] {$B$};
+  \fill (0,0) circle (1.2pt) node[above] {$z_0$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\AxesDiagram}{%
+\begin{center}
+\begin{tikzpicture}[scale=.85, >=Stealth, every node/.style={font=\small}]
+  \draw (-2.5,0)--(2.5,0) node[right] {$l_c$};
+  \draw (0,-1.6)--(0,1.8) node[above] {$l_r$};
+  \fill (-1.7,0) circle (1.5pt) node[below] {$z_{01}$};
+  \fill (1.7,0) circle (1.5pt) node[below] {$z_{02}$};
+  \draw[->] (0,0)--(1.05,0) node[midway,below] {$\vec n$};
+  \draw[->] (0,0)--(0,1.05) node[midway,left] {$\vec s$};
+  \draw (.18,0)--(.18,.18)--(0,.18);
+  \node[right] at (.2,1.35) {$i(z_{02}-z_{01})$};
+  \node[above] at (1.55,.2) {$z_{02}-z_{01}$};
+\end{tikzpicture}
+
+$l_r$ --- радикальная ось; \quad $l_c$ --- линия центров.
+\end{center}}
+
+\newcommand{\CirclePositionsDiagram}{%
+\begin{center}
+\begin{tikzpicture}[scale=.65, every node/.style={font=\small}]
+  \begin{scope}
+    \draw (-.7,0) circle (1); \draw (.7,0) circle (1);
+    \draw (-.7,0)--(.7,0);
+    \fill (-.7,0) circle (1.3pt) node[below] {$z_{01}$};
+    \fill (.7,0) circle (1.3pt) node[below] {$z_{02}$};
+    \node at (-1,1.25) {$\mathcal C_1$}; \node at (1,1.25) {$\mathcal C_2$};
+    \node at (0,-1.45) {1};
+  \end{scope}
+  \begin{scope}[xshift=4cm]
+    \draw (-1,0) circle (1); \draw (1,0) circle (1);
+    \draw (-1,0)--(1,0);
+    \fill (-1,0) circle (1.3pt); \fill (1,0) circle (1.3pt);
+    \node at (0,-1.45) {2};
+  \end{scope}
+  \begin{scope}[xshift=8.5cm]
+    \draw (-1.25,0) circle (1); \draw (1.25,0) circle (1);
+    \draw (-1.25,0)--(1.25,0);
+    \fill (-1.25,0) circle (1.3pt); \fill (1.25,0) circle (1.3pt);
+    \node at (0,-1.45) {3};
+  \end{scope}
+  \begin{scope}[xshift=2.2cm,yshift=-3.4cm]
+    \draw (0,0) circle (1); \draw (.25,0) circle (.45);
+    \node at (-.65,.8) {$\mathcal C_1$}; \node at (.25,0) {$\mathcal C_2$};
+    \node at (0,-1.45) {4};
+  \end{scope}
+  \begin{scope}[xshift=6.7cm,yshift=-3.4cm]
+    \draw (0,0) circle (1); \draw (-.55,0) circle (.45);
+    \node at (.6,.8) {$\mathcal C_1$}; \node at (-.55,0) {$\mathcal C_2$};
+    \node at (0,-1.45) {5};
+  \end{scope}
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\PencilClassificationDiagram}{%
+\begin{center}
+\begin{tikzpicture}[scale=.65, every node/.style={font=\small}]
+  % Elliptic pencil and its orthogonal hyperbolic pencil.
+  \begin{scope}
+    \foreach \t in {-1,-.5,0,.5,1} {
+      \pgfmathsetmacro{\rad}{sqrt(1+\t*\t)}
+      \draw[black!65] (0,\t) circle (\rad);
+    }
+    \foreach \d in {1.08,1.3,1.65} {
+      \pgfmathsetmacro{\rad}{sqrt(\d*\d-1)}
+      \draw (-\d,0) circle (\rad); \draw (\d,0) circle (\rad);
+    }
+    \fill (-1,0) circle (1.8pt); \fill (1,0) circle (1.8pt);
+    \node[align=center] at (0,-2.9) {1, 3: эллиптический\\и гиперболический};
+  \end{scope}
+  % Orthogonal parabolic pencils share their point of tangency.
+  \begin{scope}[xshift=7cm]
+    \foreach \r in {.55,.8,1.1} {
+      \draw (-\r,0) circle (\r); \draw (\r,0) circle (\r);
+      \draw[black!65] (0,\r) circle (\r); \draw[black!65] (0,-\r) circle (\r);
+    }
+    \fill (0,0) circle (1.8pt);
+    \node[align=center] at (0,-2.9) {2: параболические\\пучки};
+  \end{scope}
+  \begin{scope}[xshift=3.5cm,yshift=-6cm]
+    \foreach \r in {.5,.85,1.2,1.55} \draw (0,0) circle (\r);
+    \foreach \a in {0,30,60,90,120,150} \draw (\a:1.9)--(\a+180:1.9);
+    \fill (0,0) circle (1.8pt);
+    \node[align=center] at (0,-2.5) {4, 5: концентрические окружности\\и прямые через одну точку};
+  \end{scope}
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\EllipticConstructionDiagram}{%
+\begin{center}
+\begin{tikzpicture}[scale=.95, >=Stealth, every node/.style={font=\small}]
+  \begin{scope}[rotate=35]
+    \draw (-.95,0) circle (1.3793); \draw (.95,0) circle (1.3793);
+    \draw (-2.7,0)--(2.7,0) node[right] {$l_c$};
+    \draw (0,-1.85)--(0,1.85) node[above] {$l_r$};
+    \fill (0,1) circle (1.6pt) node[above left] {$A\,(z_1)$};
+    \fill (0,-1) circle (1.6pt) node[below right] {$B\,(z_2)$};
+    \fill (-.95,0) circle (1.6pt) node[below] {$C_2$};
+    \fill (.95,0) circle (1.6pt) node[above] {$C_1$};
+    \node[below] at (-.95,-.3) {$z_{02}$};
+    \node[above] at (.95,.3) {$z_{01}$};
+    \node[below left] at (0,0) {$O$};
+    \draw (.95,0)--(0,-1) node[midway,right] {$R$};
+    \draw (-.95,0)--(0,1) node[midway,left] {$R$};
+    \draw (.16,0)--(.16,-.16)--(0,-.16);
+    \draw[->] (1.55,-1.35)--(2.25,-1.35) node[right] {$\hat n$};
+    \draw[->] (1.55,-1.35)--(1.55,-2.05) node[below] {$\hat s$};
+  \end{scope}
+\end{tikzpicture}
+
+$l_c$ --- линия центров; \quad $l_r$ --- радикальная ось.
+\end{center}}
+
+\newcommand{\RadiusTriangleDiagram}{%
+\begin{center}
+\begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+  \draw (0,0) node[below left] {$O$}
+    --(2.6,0) node[below right] {$B$}
+    --(0,1.7) node[above left] {$C_1$}--cycle;
+  \draw (.18,0)--(.18,.18)--(0,.18);
+  \node[below] at (1.3,0) {$\frac12|z_2-z_1|$};
+  \node[left] at (0,.85) {$|OC_1|$};
+  \node[above right] at (1.3,.85) {$R$};
+  \draw (2.05,0) arc[start angle=180,end angle=146.82,radius=.55];
+  \node at (1.88,.2) {$\alpha$};
+\end{tikzpicture}
+\end{center}}

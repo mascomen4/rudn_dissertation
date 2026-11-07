@@ -19,416 +19,366 @@
 
 \refsection{0}
   \datalist[entry]{none/global//global/global}
-    \entry{Lengyel:GameEngine:v1:2016}{book}{}
-      \name{author}{1}{}{%
-        {{hash=79e4bd53885ca536f77af64ad5895836}{%
-           family={Lengyel},
-           familyi={L\bibinitperiod},
-           given={Eric},
-           giveni={E\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {english}%
-      }
-      \list{location}{1}{%
-        {Lincoln, California}%
+    \entry{dorstGeometricAlgebraComputer2009}{book}{}
+      \name{author}{3}{}{%
+        {{hash=a892bc11cc4c4bfc9616796eca918421}{%
+           family={Dorst},
+           familyi={D\bibinitperiod},
+           given={Leo},
+           giveni={L\bibinitperiod}}}%
+        {{hash=7e98c6f06147418583f7adef749c8f5c}{%
+           family={Fontijne},
+           familyi={F\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+        {{hash=49ef46de401b5de98609ef4790cb76df}{%
+           family={Mann},
+           familyi={M\bibinitperiod},
+           given={Stephen},
+           giveni={S\bibinitperiod}}}%
       }
       \list{publisher}{1}{%
-        {Terathon Software LLC}%
+        {Morgan Kaufmann}%
       }
-      \strng{namehash}{79e4bd53885ca536f77af64ad5895836}
-      \strng{fullhash}{79e4bd53885ca536f77af64ad5895836}
-      \strng{bibnamehash}{79e4bd53885ca536f77af64ad5895836}
-      \strng{authorbibnamehash}{79e4bd53885ca536f77af64ad5895836}
-      \strng{authornamehash}{79e4bd53885ca536f77af64ad5895836}
-      \strng{authorfullhash}{79e4bd53885ca536f77af64ad5895836}
+      \strng{namehash}{2ed2d5037137dd669661c36e7de39bf0}
+      \strng{fullhash}{2ed2d5037137dd669661c36e7de39bf0}
+      \strng{bibnamehash}{2ed2d5037137dd669661c36e7de39bf0}
+      \strng{authorbibnamehash}{2ed2d5037137dd669661c36e7de39bf0}
+      \strng{authornamehash}{2ed2d5037137dd669661c36e7de39bf0}
+      \strng{authorfullhash}{2ed2d5037137dd669661c36e7de39bf0}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{isbn}{9780985811747}
-      \field{langid}{english}
-      \field{maintitle}{Foundations of Game Engine Development}
-      \field{pagetotal}{195}
-      \field{title}{Mathematics}
-      \field{volume}{1}
-      \field{volumes}{4}
-      \field{year}{2016}
+      \field{labeltitlesource}{shorttitle}
+      \field{shorttitle}{Geometric Algebra for Computer Science (Revised Edition)}
+      \field{title}{Geometric Algebra for Computer Science (Revised Edition): {{An}} Object-Oriented Approach to Geometry}
+      \field{urlday}{5}
+      \field{urlmonth}{7}
+      \field{urlyear}{2025}
+      \field{year}{2009}
       \field{dateera}{ce}
+      \field{urldateera}{ce}
       \verb{urlraw}
-      \verb http://foundationsofgameenginedev.com
+      \verb https://books.google.com/books?hl=en&lr=&id=-1-zRTeCXwgC&oi=fnd&pg=PP1&ots=ywVjDyyaTV&sig=E9v2Zq308lspvunsoFqoso87HiI
       \endverb
       \verb{url}
-      \verb http://foundationsofgameenginedev.com
+      \verb https://books.google.com/books?hl=en&lr=&id=-1-zRTeCXwgC&oi=fnd&pg=PP1&ots=ywVjDyyaTV&sig=E9v2Zq308lspvunsoFqoso87HiI
       \endverb
     \endentry
-    \entry{Chelnokov:2006}{book}{}
-      \name{author}{1}{}{%
-        {{hash=f4c0f384ce57daf1c0603622ddc61e34}{%
-           family={Челноков},
-           familyi={Ч\bibinitperiod},
-           given={Юрий\bibnamedelima Николаевич},
-           giveni={Ю\bibinitperiod\bibinitdelim Н\bibinitperiod}}}%
-      }
-      \name{editor}{1}{}{%
-        {{hash=04de3934052df97c672a103be12e93c5}{%
-           family={Легостаева},
-           familyi={Л\bibinitperiod},
-           given={И.\bibnamedelimi Л.},
-           giveni={И\bibinitperiod\bibinitdelim Л\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {russian}%
+    \entry{hartleyMultipleViewGeometry2018}{book}{}
+      \name{author}{2}{}{%
+        {{hash=a0cea72f57464ff654a3f8362e58503d}{%
+           family={Hartley},
+           familyi={H\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod}}}%
+        {{hash=c72fc39e94030f67717052309266a44d}{%
+           family={Zisserman},
+           familyi={Z\bibinitperiod},
+           given={Andrew},
+           giveni={A\bibinitperiod}}}%
       }
       \list{location}{1}{%
-        {Москва}%
+        {Cambridge}%
       }
       \list{publisher}{1}{%
-        {ФИЗМАТЛИТ}%
+        {Cambridge Univ. Press}%
       }
-      \strng{namehash}{f4c0f384ce57daf1c0603622ddc61e34}
-      \strng{fullhash}{f4c0f384ce57daf1c0603622ddc61e34}
-      \strng{bibnamehash}{f4c0f384ce57daf1c0603622ddc61e34}
-      \strng{authorbibnamehash}{f4c0f384ce57daf1c0603622ddc61e34}
-      \strng{authornamehash}{f4c0f384ce57daf1c0603622ddc61e34}
-      \strng{authorfullhash}{f4c0f384ce57daf1c0603622ddc61e34}
-      \strng{editorbibnamehash}{04de3934052df97c672a103be12e93c5}
-      \strng{editornamehash}{04de3934052df97c672a103be12e93c5}
-      \strng{editorfullhash}{04de3934052df97c672a103be12e93c5}
+      \strng{namehash}{0e3dfde06144cdf8ac37a2746457797e}
+      \strng{fullhash}{0e3dfde06144cdf8ac37a2746457797e}
+      \strng{bibnamehash}{0e3dfde06144cdf8ac37a2746457797e}
+      \strng{authorbibnamehash}{0e3dfde06144cdf8ac37a2746457797e}
+      \strng{authornamehash}{0e3dfde06144cdf8ac37a2746457797e}
+      \strng{authorfullhash}{0e3dfde06144cdf8ac37a2746457797e}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{isbn}{5922106805}
-      \field{label}{Chelnokov:2006}
-      \field{langid}{russian}
-      \field{pagetotal}{512}
-      \field{title}{Кватернионные и бикватернионные модели и методы механики твердого тела и их приложения. Геометрия и кинематика движения}
-      \field{year}{2006}
+      \field{edition}{2. edition, 17.printing}
+      \field{isbn}{978-0-521-54051-3}
+      \field{langid}{english}
+      \field{pagetotal}{655}
+      \field{title}{Multiple View Geometry in Computer Vision}
+      \field{year}{2018}
       \field{dateera}{ce}
+      \verb{file}
+      \verb /home/pi/Zotero/storage/X6UN68QY/Hartley and Zisserman - 2018 - Multiple view geometry in computer vision.pdf
+      \endverb
     \endentry
-    \entry{KleinHoherGeometrie}{book}{}
-      \name{author}{1}{}{%
-        {{hash=b09c9419c95be4e96f62368469c16efd}{%
-           family={Клейн},
-           familyi={К\bibinitperiod},
-           given={Феликс},
-           giveni={Ф\bibinitperiod}}}%
+    \entry{10.1007/11919629_37}{inproceedings}{}
+      \name{author}{2}{}{%
+        {{hash=a510da03f0f00371d6324eaaeeab4f11}{%
+           family={Gee},
+           familyi={G\bibinitperiod},
+           given={Andrew\bibnamedelima P.},
+           giveni={A\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=340551148f2d84a97d4d75dc15a1d81c}{%
+           family={Mayol-Cuevas},
+           familyi={M\bibinithyphendelim C\bibinitperiod},
+           given={Walterio},
+           giveni={W\bibinitperiod}}}%
       }
-      \name{editor}{1}{}{%
-        {{hash=0c64d54870a8ef4bb270a351f369a9ed}{%
-           family={Бляшке},
-           familyi={Б\bibinitperiod},
-           given={В},
-           giveni={В\bibinitperiod}}}%
-      }
-      \name{translator}{1}{}{%
-        {{hash=13e45152f9609df36597e2ce577afbbc}{%
-           family={Брушлинский},
-           familyi={Б\bibinitperiod},
-           given={Н.\bibnamedelimi К.},
-           giveni={Н\bibinitperiod\bibinitdelim К\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {russian}%
+      \name{editor}{12}{}{%
+        {{hash=841fed534c8d9df7d15bb6bceffdd967}{%
+           family={Bebis},
+           familyi={B\bibinitperiod},
+           given={George},
+           giveni={G\bibinitperiod}}}%
+        {{hash=306e1840f3e9ffde5f1a736befe3168f}{%
+           family={Boyle},
+           familyi={B\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod}}}%
+        {{hash=c302a205d04df281e26654b279b28108}{%
+           family={Parvin},
+           familyi={P\bibinitperiod},
+           given={Bahram},
+           giveni={B\bibinitperiod}}}%
+        {{hash=f55ce36fbbd6713d96120f753a7df2b4}{%
+           family={Koracin},
+           familyi={K\bibinitperiod},
+           given={Darko},
+           giveni={D\bibinitperiod}}}%
+        {{hash=1be89ab16b26b31bf93b12f1bd037665}{%
+           family={Remagnino},
+           familyi={R\bibinitperiod},
+           given={Paolo},
+           giveni={P\bibinitperiod}}}%
+        {{hash=10aebe569a37d45e9413f369255fba77}{%
+           family={Nefian},
+           familyi={N\bibinitperiod},
+           given={Ara},
+           giveni={A\bibinitperiod}}}%
+        {{hash=b527dcbc691c59f0a003801d8a0bd3f9}{%
+           family={Meenakshisundaram},
+           familyi={M\bibinitperiod},
+           given={Gopi},
+           giveni={G\bibinitperiod}}}%
+        {{hash=75e7a998b4cbe609b37612606fc7ac03}{%
+           family={Pascucci},
+           familyi={P\bibinitperiod},
+           given={Valerio},
+           giveni={V\bibinitperiod}}}%
+        {{hash=251a36f0ce686f82c9abde5ebdbb4303}{%
+           family={Zara},
+           familyi={Z\bibinitperiod},
+           given={Jiri},
+           giveni={J\bibinitperiod}}}%
+        {{hash=95b96491b395ff6ba40daba1ef250ea9}{%
+           family={Molineros},
+           familyi={M\bibinitperiod},
+           given={Jose},
+           giveni={J\bibinitperiod}}}%
+        {{hash=33b44fbf490784a6c357bad802d6f7a8}{%
+           family={Theisel},
+           familyi={T\bibinitperiod},
+           given={Holger},
+           giveni={H\bibinitperiod}}}%
+        {{hash=35a40bff89a55d563dafa6a4d2739e0a}{%
+           family={Malzbender},
+           familyi={M\bibinitperiod},
+           given={Tom},
+           giveni={T\bibinitperiod}}}%
       }
       \list{location}{1}{%
-        {Москва}%
-      }
-      \list{origlanguage}{1}{%
-        {german}%
+        {Berlin, Heidelberg}%
       }
       \list{publisher}{1}{%
-        {Книжный дом «ЛИБРОКОМ»}%
+        {Springer Berlin Heidelberg}%
       }
-      \strng{namehash}{b09c9419c95be4e96f62368469c16efd}
-      \strng{fullhash}{b09c9419c95be4e96f62368469c16efd}
-      \strng{bibnamehash}{b09c9419c95be4e96f62368469c16efd}
-      \strng{authorbibnamehash}{b09c9419c95be4e96f62368469c16efd}
-      \strng{authornamehash}{b09c9419c95be4e96f62368469c16efd}
-      \strng{authorfullhash}{b09c9419c95be4e96f62368469c16efd}
-      \strng{editorbibnamehash}{0c64d54870a8ef4bb270a351f369a9ed}
-      \strng{editornamehash}{0c64d54870a8ef4bb270a351f369a9ed}
-      \strng{editorfullhash}{0c64d54870a8ef4bb270a351f369a9ed}
-      \strng{translatorbibnamehash}{13e45152f9609df36597e2ce577afbbc}
-      \strng{translatornamehash}{13e45152f9609df36597e2ce577afbbc}
-      \strng{translatorfullhash}{13e45152f9609df36597e2ce577afbbc}
+      \strng{namehash}{d8cccd1fc3f9b2744a0ffe495294eb1e}
+      \strng{fullhash}{d8cccd1fc3f9b2744a0ffe495294eb1e}
+      \strng{bibnamehash}{d8cccd1fc3f9b2744a0ffe495294eb1e}
+      \strng{authorbibnamehash}{d8cccd1fc3f9b2744a0ffe495294eb1e}
+      \strng{authornamehash}{d8cccd1fc3f9b2744a0ffe495294eb1e}
+      \strng{authorfullhash}{d8cccd1fc3f9b2744a0ffe495294eb1e}
+      \strng{editorbibnamehash}{4488e2fe959aa0f239685415b32a561c}
+      \strng{editornamehash}{4488e2fe959aa0f239685415b32a561c}
+      \strng{editorfullhash}{e7fbdaf5882bc6b7320bdd84efed88b8}
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{edition}{3}
-      \field{isbn}{9785397001069}
-      \field{langid}{russian}
-      \field{origtitle}{Vorlesungen Über Höhere Geometrie}
-      \field{pagetotal}{400}
-      \field{title}{Высшая геометрия}
-      \field{year}{2009}
+      \field{abstract}{Existing monocular vision-based SLAM systems favour interest point features as landmarks, but these are easily occluded and can only be reliably matched over a narrow range of viewpoints. Line segments offer an interesting alternative, as line matching is more stable with respect to viewpoint changes and lines are robust to partial occlusion. In this paper we present a model-based SLAM system that uses 3D line segments as landmarks. Unscented Kalman filters are used to initialise new line segments and generate a 3D wireframe model of the scene that can be tracked with a robust model-based tracking algorithm. Uncertainties in the camera position are fed into the initialisation of new model edges. Results show the system operating in real-time with resilience to partial occlusion. The maps of line segments generated during the SLAM process are physically meaningful and their structure is measured against the true 3D structure of the scene.}
+      \field{booktitle}{Advances in Visual Computing}
+      \field{isbn}{978-3-540-48627-5}
+      \field{title}{Real-Time Model-Based {{SLAM}} Using Line Segments}
+      \field{year}{2006}
       \field{dateera}{ce}
+      \field{pages}{354\bibrangedash 363}
+      \range{pages}{10}
     \endentry
-    \entry{Kotelnikov:2019}{book}{}
-      \name{author}{1}{}{%
-        {{hash=312e1e1009feacbce825d7b333d830e0}{%
-           family={Котельников},
-           familyi={К\bibinitperiod},
-           given={Александр\bibnamedelima Петрович},
-           giveni={А\bibinitperiod\bibinitdelim П\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {russian}%
-      }
-      \list{location}{1}{%
-        {Москва}%
-      }
-      \list{publisher}{1}{%
-        {КомКнига}%
-      }
-      \strng{namehash}{312e1e1009feacbce825d7b333d830e0}
-      \strng{fullhash}{312e1e1009feacbce825d7b333d830e0}
-      \strng{bibnamehash}{312e1e1009feacbce825d7b333d830e0}
-      \strng{authorbibnamehash}{312e1e1009feacbce825d7b333d830e0}
-      \strng{authornamehash}{312e1e1009feacbce825d7b333d830e0}
-      \strng{authorfullhash}{312e1e1009feacbce825d7b333d830e0}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{isbn}{9785484014774}
-      \field{label}{Kotelnikov:2019}
-      \field{langid}{russian}
-      \field{pagetotal}{222}
-      \field{title}{Винтовое счисление и некоторые приложения его к геометрии и механике}
-      \field{year}{2019}
-      \field{dateera}{ce}
-    \endentry
-    \entry{Dimentberg:1965}{book}{}
-      \name{author}{1}{}{%
-        {{hash=7eb86d29164d79e32387f81d5f543506}{%
-           family={Диментберг},
-           familyi={Д\bibinitperiod},
-           given={Федор\bibnamedelima Менасьевич},
-           giveni={Ф\bibinitperiod\bibinitdelim М\bibinitperiod}}}%
-      }
-      \name{editor}{1}{}{%
-        {{hash=7f976dd3baf9b303871b64766b361d87}{%
-           family={Антонов},
-           familyi={А\bibinitperiod},
-           given={И.\bibnamedelimi Л.},
-           giveni={И\bibinitperiod\bibinitdelim Л\bibinitperiod}}}%
-      }
-      \list{language}{1}{%
-        {russian}%
-      }
-      \list{location}{1}{%
-        {Москва}%
-      }
-      \list{publisher}{1}{%
-        {Издательство <<Наука>> главная редакция физико-математической литературы}%
-      }
-      \strng{namehash}{7eb86d29164d79e32387f81d5f543506}
-      \strng{fullhash}{7eb86d29164d79e32387f81d5f543506}
-      \strng{bibnamehash}{7eb86d29164d79e32387f81d5f543506}
-      \strng{authorbibnamehash}{7eb86d29164d79e32387f81d5f543506}
-      \strng{authornamehash}{7eb86d29164d79e32387f81d5f543506}
-      \strng{authorfullhash}{7eb86d29164d79e32387f81d5f543506}
-      \strng{editorbibnamehash}{7f976dd3baf9b303871b64766b361d87}
-      \strng{editornamehash}{7f976dd3baf9b303871b64766b361d87}
-      \strng{editorfullhash}{7f976dd3baf9b303871b64766b361d87}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{label}{Dimentberg:1965}
-      \field{langid}{russian}
-      \field{pagetotal}{200}
-      \field{title}{Винтовое исчисление и его приложение в механике}
-      \field{year}{1965}
-      \field{dateera}{ce}
-    \endentry
-    \entry{Goldman2024}{book}{}
-      \name{author}{1}{}{%
-        {{hash=d462693c0a601eff24aa363ac9330e5f}{%
-           family={Goldman},
-           familyi={G\bibinitperiod},
-           given={Ron},
+    \entry{gomez-ojedaPLSLAMStereoSLAM2018}{online}{}
+      \name{author}{5}{}{%
+        {{hash=e1e8648c82b5723fffa6e1aea465b4e4}{%
+           family={Gomez-Ojeda},
+           familyi={G\bibinithyphendelim O\bibinitperiod},
+           given={Ruben},
            giveni={R\bibinitperiod}}}%
+        {{hash=304334dd0db553230327a37c2a640ea2}{%
+           family={Zuñiga-Noël},
+           familyi={Z\bibinithyphendelim N\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+        {{hash=7cfc6a114b009482a69b13ef9e9f5da1}{%
+           family={Moreno},
+           familyi={M\bibinitperiod},
+           given={Francisco-Angel},
+           giveni={F\bibinithyphendelim A\bibinitperiod}}}%
+        {{hash=dac21ab4ede215439fcc6b051be53a11}{%
+           family={Scaramuzza},
+           familyi={S\bibinitperiod},
+           given={Davide},
+           giveni={D\bibinitperiod}}}%
+        {{hash=9983ce002776c658baf56ccfaa6dc151}{%
+           family={Gonzalez-Jimenez},
+           familyi={G\bibinithyphendelim J\bibinitperiod},
+           given={Javier},
+           giveni={J\bibinitperiod}}}%
       }
-      \list{language}{1}{%
-        {english}%
-      }
-      \list{location}{1}{%
-        {Boca Raton, London, New York}%
-      }
-      \list{publisher}{1}{%
-        {CRC Press Taylor \& Francis Group}%
-      }
-      \strng{namehash}{d462693c0a601eff24aa363ac9330e5f}
-      \strng{fullhash}{d462693c0a601eff24aa363ac9330e5f}
-      \strng{bibnamehash}{d462693c0a601eff24aa363ac9330e5f}
-      \strng{authorbibnamehash}{d462693c0a601eff24aa363ac9330e5f}
-      \strng{authornamehash}{d462693c0a601eff24aa363ac9330e5f}
-      \strng{authorfullhash}{d462693c0a601eff24aa363ac9330e5f}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \strng{namehash}{1fbcd7b20f9b609a3e636076e2de605b}
+      \strng{fullhash}{1fbcd7b20f9b609a3e636076e2de605b}
+      \strng{bibnamehash}{1fbcd7b20f9b609a3e636076e2de605b}
+      \strng{authorbibnamehash}{1fbcd7b20f9b609a3e636076e2de605b}
+      \strng{authornamehash}{1fbcd7b20f9b609a3e636076e2de605b}
+      \strng{authorfullhash}{1fbcd7b20f9b609a3e636076e2de605b}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{isbn}{9781032502977}
-      \field{langid}{english}
-      \field{pagetotal}{279}
-      \field{title}{Dual Quaternions and Their Associated Clifford Algebras}
-      \field{year}{2024}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{Traditional approaches to stereo visual SLAM rely on point features to estimate the camera trajectory and build a map of the environment. In low-textured environments, though, it is often difficult to find a sufficient number of reliable point features and, as a consequence, the performance of such algorithms degrades. This paper proposes PL-SLAM, a stereo visual SLAM system that combines both points and line segments to work robustly in a wider variety of scenarios, particularly in those where point features are scarce or not well-distributed in the image. PL-SLAM leverages both points and segments at all the instances of the process: visual odometry, keyframe selection, bundle adjustment, etc. We contribute also with a loop closure procedure through a novel bag-of-words approach that exploits the combined descriptive power of the two kinds of features. Additionally, the resulting map is richer and more diverse in 3D elements, which can be exploited to infer valuable, high-level scene structures like planes, empty spaces, ground plane, etc. (not addressed in this work). Our proposal has been tested with several popular datasets (such as KITTI and EuRoC), and is compared to state of the art methods like ORB-SLAM, revealing a more robust performance in most of the experiments, while still running in real-time. An open source version of the PL-SLAM C++ code will be released for the benefit of the community.}
+      \field{day}{9}
+      \field{eprintclass}{cs}
+      \field{eprinttype}{arXiv}
+      \field{month}{4}
+      \field{pubstate}{prepublished}
+      \field{shorttitle}{{{PL-SLAM}}}
+      \field{title}{{{PL-SLAM}}: A {{Stereo SLAM System}} through the {{Combination}} of {{Points}} and {{Line Segments}}}
+      \field{urlday}{21}
+      \field{urlmonth}{7}
+      \field{urlyear}{2025}
+      \field{year}{2018}
       \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.48550/arXiv.1705.09479
+      \endverb
+      \verb{eprint}
+      \verb 1705.09479
+      \endverb
+      \verb{file}
+      \verb /home/pi/Zotero/storage/NFKF5BAL/Gomez-Ojeda et al. - 2018 - PL-SLAM a Stereo SLAM System through the Combination of Points and Line Segments.pdf;/home/pi/Zotero/storage/2R3ISGR5/1705.html
+      \endverb
+      \verb{urlraw}
+      \verb http://arxiv.org/abs/1705.09479
+      \endverb
+      \verb{url}
+      \verb http://arxiv.org/abs/1705.09479
+      \endverb
+      \keyw{Computer Science - Computer Vision and Pattern Recognition}
     \endentry
-    \entry{gevorkyanApproachesImplementationGeneralized2020}{online}{}
+    \entry{hitzerCurrentSurveyClifford2024}{article}{}
       \name{author}{3}{}{%
-        {{hash=e4c3dde1d1b302f26445b4b41a8989fe}{%
-           family={Gevorkyan},
-           familyi={G\bibinitperiod},
-           given={Migran\bibnamedelima N.},
-           giveni={M\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
-        {{hash=2374bdcce3835058e1015db090a89477}{%
-           family={Korolkova},
-           familyi={K\bibinitperiod},
-           given={Anna\bibnamedelima V.},
-           giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
-        {{hash=057dad34cfb50f63d58a3c092f0d96ff}{%
-           family={Kulyabov},
-           familyi={K\bibinitperiod},
-           given={Dmitry\bibnamedelima S.},
-           giveni={D\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=19994c067eb1bb865cb628ad429af325}{%
+           family={Hitzer},
+           familyi={H\bibinitperiod},
+           given={Eckhard},
+           giveni={E\bibinitperiod}}}%
+        {{hash=d4de70cb78d0d58cf9eb1da1abdb373b}{%
+           family={Lavor},
+           familyi={L\bibinitperiod},
+           given={Carlile},
+           giveni={C\bibinitperiod}}}%
+        {{hash=317274929fddab0cd0c60ff1ad760c5f}{%
+           family={Hildenbrand},
+           familyi={H\bibinitperiod},
+           given={Dietmar},
+           giveni={D\bibinitperiod}}}%
       }
-      \strng{namehash}{5dd39fb4b79155e783e4bd7811fc7abb}
-      \strng{fullhash}{5dd39fb4b79155e783e4bd7811fc7abb}
-      \strng{bibnamehash}{5dd39fb4b79155e783e4bd7811fc7abb}
-      \strng{authorbibnamehash}{5dd39fb4b79155e783e4bd7811fc7abb}
-      \strng{authornamehash}{5dd39fb4b79155e783e4bd7811fc7abb}
-      \strng{authorfullhash}{5dd39fb4b79155e783e4bd7811fc7abb}
+      \strng{namehash}{02f471684ab185cbe7bc20d0ac7e3dff}
+      \strng{fullhash}{02f471684ab185cbe7bc20d0ac7e3dff}
+      \strng{bibnamehash}{02f471684ab185cbe7bc20d0ac7e3dff}
+      \strng{authorbibnamehash}{02f471684ab185cbe7bc20d0ac7e3dff}
+      \strng{authornamehash}{02f471684ab185cbe7bc20d0ac7e3dff}
+      \strng{authorfullhash}{02f471684ab185cbe7bc20d0ac7e3dff}
       \field{sortinit}{7}
       \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{abstract}{In problems of mathematical physics, to study the structures of spaces using the Cayley-Klein models in theoretical calculations, the use of generalized complex numbers is required. In the case of computational experiments, such tasks require their high-quality implementation in a programming language. The proposed small implementation of generalized complex numbers in modern programming languages have several disadvantages. In this article, we propose using the Julia language as the language for implementing generalized complex numbers, not least because it supports the multiple dispatch mechanism. The paper demonstrates the approach to the implementation of one of the types of generalized complex numbers, namely dual numbers. We place particular emphasis on the description of the use of the multiple dispatch mechanism to implement a new numerical type. The resulting implementation of dual numbers can be considered as a prototype for a complete software module for supporting generalized complex numbers.}
-      \field{day}{19}
-      \field{eprintclass}{cs}
-      \field{eprinttype}{arXiv}
-      \field{month}{7}
-      \field{note}{Comment: in English; in Russian}
-      \field{pubstate}{prepublished}
-      \field{title}{Approaches to the Implementation of Generalized Complex Numbers in the {{Julia}} Language}
-      \field{urlday}{23}
-      \field{urlmonth}{3}
+      \field{abstract}{We extensively survey applications of Clifford Geometric algebra in recent years (mainly 2019–2022). This includes engineering, electric engineering, optical fibers, geographic information systems, geometry, molecular geometry, protein structure, neural networks, artificial intelligence, encryption, physics, signal-, image- and video processing, and software.}
+      \field{issn}{0170-4214, 1099-1476}
+      \field{journaltitle}{Mathematical Methods in the Applied Sciences}
+      \field{langid}{english}
+      \field{month}{2}
+      \field{number}{3}
+      \field{shortjournal}{Math Methods in App Sciences}
+      \field{title}{Current Survey of {{Clifford}} Geometric Algebra Applications}
+      \field{urlday}{18}
+      \field{urlmonth}{1}
       \field{urlyear}{2025}
-      \field{year}{2020}
+      \field{volume}{47}
+      \field{year}{2024}
       \field{dateera}{ce}
       \field{urldateera}{ce}
+      \field{pages}{1331\bibrangedash 1361}
+      \range{pages}{31}
       \verb{doi}
-      \verb 10.48550/arXiv.2007.09737
-      \endverb
-      \verb{eprint}
-      \verb 2007.09737
+      \verb 10.1002/mma.8316
       \endverb
       \verb{file}
-      \verb files/62/Gevorkyan et al. - 2020 - Approaches to the implementation of generalized complex numbers in the Julia language.pdf;files/63/2007.html
+      \verb /home/pi/Zotero/storage/HUKHHH9Z/Hitzer и др. - 2024 - Current survey of Clifford geometric algebra applications.pdf
       \endverb
       \verb{urlraw}
-      \verb http://arxiv.org/abs/2007.09737
+      \verb https://onlinelibrary.wiley.com/doi/10.1002/mma.8316
       \endverb
       \verb{url}
-      \verb http://arxiv.org/abs/2007.09737
+      \verb https://onlinelibrary.wiley.com/doi/10.1002/mma.8316
       \endverb
-      \keyw{Computer Science - Mathematical Software}
     \endentry
-    \entry{cliffordPreliminarySketchBiquaternions1871}{article}{}
+    \entry{bayro-corrochanoSurveyQuaternionAlgebra2021}{article}{}
       \name{author}{1}{}{%
-        {{hash=4c4844cc040e8cc73408c3bad7cc7ebf}{%
-           family={{Clifford}},
-           familyi={C\bibinitperiod}}}%
+        {{hash=27756fbb2b1f6458ee3602cf72fad839}{%
+           family={Bayro-Corrochano},
+           familyi={B\bibinithyphendelim C\bibinitperiod},
+           given={Eduardo},
+           giveni={E\bibinitperiod}}}%
       }
-      \strng{namehash}{4c4844cc040e8cc73408c3bad7cc7ebf}
-      \strng{fullhash}{4c4844cc040e8cc73408c3bad7cc7ebf}
-      \strng{bibnamehash}{4c4844cc040e8cc73408c3bad7cc7ebf}
-      \strng{authorbibnamehash}{4c4844cc040e8cc73408c3bad7cc7ebf}
-      \strng{authornamehash}{4c4844cc040e8cc73408c3bad7cc7ebf}
-      \strng{authorfullhash}{4c4844cc040e8cc73408c3bad7cc7ebf}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \strng{namehash}{27756fbb2b1f6458ee3602cf72fad839}
+      \strng{fullhash}{27756fbb2b1f6458ee3602cf72fad839}
+      \strng{bibnamehash}{27756fbb2b1f6458ee3602cf72fad839}
+      \strng{authorbibnamehash}{27756fbb2b1f6458ee3602cf72fad839}
+      \strng{authornamehash}{27756fbb2b1f6458ee3602cf72fad839}
+      \strng{authorfullhash}{27756fbb2b1f6458ee3602cf72fad839}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{issn}{00246115}
-      \field{journaltitle}{Proceedings of the London Mathematical Society}
+      \field{abstract}{Geometric Algebra (GA) has proven to be an advanced language for mathematics, physics, computer science, and engineering. This review presents a comprehensive study of works on Quaternion Algebra and GA applications in computer science and engineering from 1995 to 2020. After a brief introduction of GA, the applications of GA are reviewed across many fields. We discuss the characteristics of the applications of GA to various problems of computer science and engineering. In addition, the challenges and prospects of various applications proposed by many researchers are analyzed. We analyze the developments using GA in image processing, computer vision, neurocomputing, quantum computing, robot modeling, control, and tracking, as well as improvement of computer hardware performance. We believe that up to now GA has proven to be a powerful geometric language for a variety of applications. Furthermore, there is evidence that this is the appropriate geometric language to tackle a variety of existing problems and that consequently, step-by-step GA-based algorithms should continue to be further developed. We also believe that this extensive review will guide and encourage researchers to continue the advancement of geometric computing for intelligent machines.}
+      \field{issn}{2169-3536}
+      \field{journaltitle}{IEEE Access}
       \field{langid}{english}
-      \field{month}{11}
-      \field{number}{1}
-      \field{shortjournal}{Proceedings of the London Mathematical Society}
-      \field{title}{Preliminary {{Sketch}} of {{Biquaternions}}}
-      \field{urlday}{9}
-      \field{urlmonth}{3}
+      \field{shortjournal}{IEEE Access}
+      \field{title}{A {{Survey}} on {{Quaternion Algebra}} and {{Geometric Algebra Applications}} in {{Engineering}} and {{Computer Science}} 1995–2020}
+      \field{urlday}{18}
+      \field{urlmonth}{1}
       \field{urlyear}{2025}
-      \field{volume}{s1-4}
-      \field{year}{1871}
+      \field{volume}{9}
+      \field{year}{2021}
       \field{dateera}{ce}
       \field{urldateera}{ce}
-      \field{pages}{381\bibrangedash 395}
-      \range{pages}{15}
+      \field{pages}{104326\bibrangedash 104355}
+      \range{pages}{30}
       \verb{doi}
-      \verb 10.1112/plms/s1-4.1.381
+      \verb 10.1109/ACCESS.2021.3097756
       \endverb
       \verb{file}
-      \verb files/41/Clifford - 1871 - Preliminary Sketch of Biquaternions.pdf
+      \verb /home/pi/Zotero/storage/DPST5GAM/Bayro-Corrochano - 2021 - A Survey on Quaternion Algebra and Geometric Algebra Applications in Engineering and Computer Scienc.pdf
       \endverb
       \verb{urlraw}
-      \verb http://doi.wiley.com/10.1112/plms/s1-4.1.381
+      \verb https://ieeexplore.ieee.org/document/9488174/
       \endverb
       \verb{url}
-      \verb http://doi.wiley.com/10.1112/plms/s1-4.1.381
-      \endverb
-    \endentry
-    \entry{zindlerGeometrieDynamenStudy1903}{article}{}
-      \name{author}{1}{}{%
-        {{hash=e5494053be76fcb797c0e8582c4c6cee}{%
-           family={Zindler},
-           familyi={Z\bibinitperiod},
-           given={Konrad},
-           giveni={K\bibinitperiod}}}%
-      }
-      \strng{namehash}{e5494053be76fcb797c0e8582c4c6cee}
-      \strng{fullhash}{e5494053be76fcb797c0e8582c4c6cee}
-      \strng{bibnamehash}{e5494053be76fcb797c0e8582c4c6cee}
-      \strng{authorbibnamehash}{e5494053be76fcb797c0e8582c4c6cee}
-      \strng{authornamehash}{e5494053be76fcb797c0e8582c4c6cee}
-      \strng{authorfullhash}{e5494053be76fcb797c0e8582c4c6cee}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{shorttitle}
-      \field{issn}{0026-9255, 1436-5081}
-      \field{journaltitle}{Monatshefte für Mathematik und Physik}
-      \field{langid}{ngerman}
-      \field{month}{12}
-      \field{number}{1}
-      \field{shortjournal}{Monatsh. f. Mathematik und Physik}
-      \field{shorttitle}{Geometrie der Dynamen}
-      \field{title}{Geometrie der Dynamen: Von E. Study. Leipzig, bei B. G. Teubner, 1903. XIII und 603 S. Preis 21 M. (geb. 23 M.)}
-      \field{urlday}{9}
-      \field{urlmonth}{3}
-      \field{urlyear}{2025}
-      \field{volume}{14}
-      \field{year}{1903}
-      \field{dateera}{ce}
-      \field{urldateera}{ce}
-      \field{pages}{A70\bibrangedash A75}
-      \range{pages}{-1}
-      \verb{doi}
-      \verb 10.1007/BF01707030
-      \endverb
-      \verb{file}
-      \verb files/43/Zindler - 1903 - Geometrie der Dynamen Von E. Study. Leipzig, bei B. G. Teubner, 1903. XIII und 603 S. Preis 21 M. (.pdf
-      \endverb
-      \verb{urlraw}
-      \verb http://link.springer.com/10.1007/BF01707030
-      \endverb
-      \verb{url}
-      \verb http://link.springer.com/10.1007/BF01707030
+      \verb https://ieeexplore.ieee.org/document/9488174/
       \endverb
     \endentry
   \enddatalist

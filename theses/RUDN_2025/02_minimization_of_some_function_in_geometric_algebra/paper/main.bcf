@@ -2351,20 +2351,24 @@
   <!-- CITATION DATA -->
   <!-- SECTION 0 -->
   <bcf:bibdata section="0">
-    <bcf:datasource type="file" datatype="bibtex" glob="false">main.bib</bcf:datasource>
-    <bcf:datasource type="file" datatype="bibtex" glob="false">zotero.bib</bcf:datasource>
+    <bcf:datasource type="file" datatype="bibtex" glob="false">../02_zotero.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="0">
-    <bcf:citekey order="1" intorder="1">Lengyel:GameEngine:v1:2016</bcf:citekey>
-    <bcf:citekey order="2" intorder="1">Chelnokov:2006</bcf:citekey>
-    <bcf:citekey order="3" intorder="1">KleinHoherGeometrie</bcf:citekey>
-    <bcf:citekey order="4" intorder="1">Kotelnikov:2019</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">Dimentberg:1965</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">Goldman2024</bcf:citekey>
-    <bcf:citekey order="7" intorder="1">gevorkyanApproachesImplementationGeneralized2020</bcf:citekey>
-    <bcf:citekey order="8" intorder="1">cliffordPreliminarySketchBiquaternions1871</bcf:citekey>
-    <bcf:citekey order="9" intorder="1">zindlerGeometrieDynamenStudy1903</bcf:citekey>
-    <bcf:citekey order="10" intorder="1">Dimentberg:1965</bcf:citekey>
+    <bcf:citekey order="1" intorder="1">dorstGeometricAlgebraComputer2009</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">hartleyMultipleViewGeometry2018</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">10.1007/11919629_37</bcf:citekey>
+    <bcf:citekey order="3" intorder="2">gomez-ojedaPLSLAMStereoSLAM2018</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">dorstGeometricAlgebraComputer2009</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">dorstGeometricAlgebraComputer2009</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">10.1007/11919629_37</bcf:citekey>
+    <bcf:citekey order="6" intorder="2">gomez-ojedaPLSLAMStereoSLAM2018</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">hitzerCurrentSurveyClifford2024</bcf:citekey>
+    <bcf:citekey order="7" intorder="2">bayro-corrochanoSurveyQuaternionAlgebra2021</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">dorstGeometricAlgebraComputer2009</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">dorstGeometricAlgebraComputer2009</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">dorstGeometricAlgebraComputer2009</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">dorstGeometricAlgebraComputer2009</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">dorstGeometricAlgebraComputer2009</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.15.0 (TeX Live 2022)  (format=lualatex 2022.12.18)  15 MAR 2025 21:34
+This is LuaHBTeX, Version 1.15.0 (TeX Live 2022)  (format=lualatex 2022.12.18)  7 APR 2025 18:23
  system commands enabled.
 **main.tex
 (./main.tex
@@ -208,12 +208,12 @@ braces):
 >  {russian/Localnumeral}  =>  {Russiannumerals}
 >  {russian/DefineCommandsCmd}  =>  {xpg_define_language_commands:e}.
 Module polyglossia Info: Language data for russian
+(polyglossia)            hyphenation	hyph-ru.hyp.txt
 (polyglossia)            synonyms	
 (polyglossia)            lefthyphenmin	2
 (polyglossia)            loader	loadhyph-ru.tex
-(polyglossia)            hyphenation	hyph-ru.hyp.txt
-(polyglossia)            patterns	hyph-ru.pat.txt
-(polyglossia)            righthyphenmin	2 on input line 19
+(polyglossia)            righthyphenmin	2
+(polyglossia)            patterns	hyph-ru.pat.txt on input line 19
 Module polyglossia Info: Language russian was not yet loaded; created with id 2 
 on input line 19
 Package polyglossia Info: Option: Russian, numerals=arabic.
@@ -1736,10 +1736,10 @@ Here is how much of LuaTeX's memory you used:
  746 words of node memory still in use:
    7 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 33 attribute, 75 glue_spec
 , 33 attribute_list, 1 write, 5 pdf_action nodes
-   avail lists: 1:2,2:775,3:349,4:74,5:266,6:44,7:5921,8:117,9:727,10:10,11:954,
+   avail lists: 1:2,2:775,3:349,4:74,5:263,6:44,7:5924,8:117,9:727,10:10,11:957,
 12:2
  48796 multiletter control sequences out of 65536+600000
- 142 fonts using 66556015 bytes
+ 142 fonts using 66555855 bytes
  79i,8n,119p,962b,3179s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2022/texmf-dist/fonts/opentype/public/cm-unicode/cmuntt.otf>
 </usr/local/texlive/2022/texmf-dist/fonts/opentype/public/cm-unicode/cmunrm.otf>
@@ -1750,7 +1750,7 @@ th.otf></usr/local/texlive/2022/texmf-dist/fonts/opentype/public/lm-math/latinmo
 dern-math.otf></usr/local/texlive/2022/texmf-dist/fonts/opentype/public/cm-unico
 de/cmunbx.otf></usr/local/texlive/2022/texmf-dist/fonts/opentype/public/cm-unico
 de/cmunrm.otf>
-Output written on main.pdf (8 pages, 80586 bytes).
+Output written on main.pdf (8 pages, 80594 bytes).
 
 PDF statistics: 197 PDF objects out of 1000 (max. 8388607)
  153 compressed objects within 2 object streams

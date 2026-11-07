@@ -2,6 +2,22 @@
 \documentclass[%
 ]{ittmm}
 
+\usepackage{listings}
+\usepackage{color}
+
+% Настройка цветов
+\definecolor{codegray}{gray}{0.9}
+\definecolor{maingray}{gray}{0.8}
+
+\lstset{
+    backgroundcolor=\color{codegray},   % Цвет фона
+    basicstyle=\footnotesize,           % Размер шрифта
+    numbers=left,                       % Нумерация строк
+    numberstyle=\tiny\color{maingray},  % Стиль номеров
+    keywordstyle=\color{blue},          % Цвет ключевых слов
+    commentstyle=\color{green},         % Цвет комментариев
+    stringstyle=\color{red}             % Цвет строк
+}
 
 \usepackage{polyglossia}
 \setdefaultlanguage[spelling=modern]{russian}
@@ -13,8 +29,8 @@
 % \usepackage{minted}
 % \setminted{breaklines=true}
 
-\addbibresource{main.bib}
-\addbibresource{zotero.bib}
+% \addbibresource{main.bib}
+\addbibresource{../02_zotero.bib}
 
 %% end of the preamble, start of the body of the document source.
 \begin{document}
@@ -35,8 +51,8 @@
 
 %%
 %% The "title" command
-\title{Элементы моделирования винтового движения}
-\title[mode=trans]{Elements of screw motion modeling}
+\title{Заметка о минимизации некоторой функции в геометрической алгебре}
+\title[mode=trans]{Note on minimization of some function in Clifford (geometric) algebra}
 
 % \tnotemark[1]
 % \tnotetext[1]{You can use this document as the template for preparing your publication. We recommend using the latest version of the ittmm style.}
@@ -52,11 +68,11 @@ email=1142240397@pfur.ru,
 ]
 \cormark[1]
 
-\author[1]{Кирилл В. Дидусь}[%
-trans={Kirill V. Didus},
-% orcid=0,
-email=114224340434@pfur.ru,
-]
+% \author[1]{Кирилл В. Дидусь}[%
+% trans={Kirill V. Didus},
+% % orcid=0,
+% email=114224340434@pfur.ru,
+% ]
 
 \author[1]{Мигран Н. Геворкян}[%
 trans={Migran N. Gevorkyan},
@@ -73,18 +89,17 @@ email=gevorkyan-mn@rudn.ru,
 %% The abstract is a short summary of the work to be presented in the
 %% article.
 \begin{abstract}
-  В данной работе приводится сравнительный анализ двух подходов к моделированию движения твёрдых тел. Особое внимание уделяется винтовому движению, которое является наиболее обобщённой моделью пространственного перемещения твёрдого тела. Анализ литературных источников показал, что представлено недостаточное число общедоступных примеров применения винтов в контексте геометрической визуализации, а также наглядных вычислительных примеров. Проведённое исследование направлено на восполнение пробела в прикладных методологических материалах. В работе представлено детальное описание математических формул с пояснениями. Приводятся вычислительные примеры, включая реализацию винтового движения с использованием матричного метода и формулы Родрига.
+  TBD.
 \end{abstract}
 
 %%
 %% Keywords. The author(s) should pick words that accurately describe
 %% the work being presented. Separate the keywords with commas.
 \begin{keywords}
-  винты \sep
-  моторы \sep
-  вращения \sep
-  трансляции \sep
-  компьютерная геометрия
+  геометрическая алгебра \sep
+  алгебра Клиффорда %\sep
+  % вращения \sep
+  % трансляции \sep
 \end{keywords}
 
 %% This command processes the author and affiliation and title
@@ -94,232 +109,334 @@ email=gevorkyan-mn@rudn.ru,
 \section{Введение}
 \label{sec:intro}
 
-При изучении литературы о математических основах компьютерной графики,
-а более конкретно математического аппарата применяемого для позиционирования трехмерных объектов в
-пространстве, авторы столкнулись с упоминанием таких математических объектов как моторы, винты и
-бикватернионы, но без описания самого математического аппарата. Суть всех упоминаний сводилось к тому,
-что этот математический аппарат позволяет вычислять вращения с одновременной трансляцией вдоль некоторой
-произвольной оси, активно используется на практике, но является не интуитивным и сложным для
-понимания~\cite{Lengyel:GameEngine:v1:2016} и потенциально может быть заменен геометрической алгеброй.
+Красота геометрической алгебры заключается в соотнесении геометрических объектов алгебраическим объектам. 
+В данной заметке рассматривается функция, которая берёт начало из проблемы многовидовой геометии.
+Её определение приводится в книге ~\cite{dorstGeometricAlgebraComputer2009}.
+Мы выразили аналитическое выражение производной этой функции по 
+некоторому параметру. И для подтверждения своих вычислений использовали эту производную для решения минимизационной 
+задачи. Решения наших аналитических задач сходятся с численными безспроизводными методами (симплекс-методы).   
 
-Поиск материалов, в которых математический аппарат моторов, винтов и бикватернионов был бы изложен во
-всей полноте и последовательности, привел авторов в область физики абсолютно твердого 
-тела~\cite{Chelnokov:2006}. Оказалось, что искомая теория была разработана еще на рубеже 19 и 20 веков
-в основном в трудах Э.~Штуди, Р. С.~Болла~\cite[73]{KleinHoherGeometrie} и 
-А. П.~Котельникова~\cite{Kotelnikov:2019}. Полноценное изложение алгебры винтов можно найти в 
-монографии~\cite{Dimentberg:1965}. Более поздние работы, в том числе и на английском языке, никакого 
-существенно нового материала не дают.
+Насколько нам известно, до текущего момента не было опубликовано явного выражения производной приведенной функции
+в данной заметке. 
+Задача многовидовой геометрии на точках была формализована в канонической книге ~\cite{hartleyMultipleViewGeometry2018}.
+Задача многовидовой геометрии (МВГ) на прямых менее формализована, но инженерная мысль коснулась этой 
+проблемы. Эта проблема рассматривается в статьях ~\cite{10.1007/11919629_37, gomez-ojedaPLSLAMStereoSLAM2018}  
 
-Найденные источники были ориентированны на теоретическую механику, поэтому все имеющиеся практические 
-примеры применения винтовой и бикватернионной алгебры сводились к физике абсолютно твердого тела и к 
-механике различных механизмов. Лишь один найденный источник~\cite{Goldman2024} был посвящен применению
-бикватернионов к вопросам компьютерной геометрии и моделированию проективного пространства, однако полностью
-обходил тему винтов и никак не упоминал крайне важный принцип перенесения Котельникова--Штуди.
+В работах по геометрической алгебре также частично рассматривали задачу МВГ на прямых ~\cite{dorstGeometricAlgebraComputer2009}. В данной работе
+мы продолжаем работу ~\cite{dorstGeometricAlgebraComputer2009} в направлении дифференцирования.  
 
-Данный доклад носит методологический характер. В теоретической части авторы подробно излагают 
-алгебраическую часть теории, вводят основные понятия и формулы. Во второй части приводится два расчетных
-примера. Первый пример показывает винтовое движение прямой вокруг оси матричным способом 
-(матрицы с дуальными коэффициентами), а второй аналогичное движение с помощью формулы Родрига.
+Стоит отметить, что в книге выводится явно ограничение на образ третьей прямой исходя из трифокального тензора.
+Ценность же нашей работы заключается в возможности применения этой функции в случае когда параметров больше чем один (например, неизвестен не только образ третьей прямой, но и положение третьей камеры)
 
-\section{Алгебра винтов}
+\section{Обзор литературы}
+Как было сказано выше, существуют методы моделирования движения прямых через проективную камеру основанные на 
+применении классичеких методов задания прямой ~\cite{10.1007/11919629_37, gomez-ojedaPLSLAMStereoSLAM2018}.
+Нам известно об обзорах посвященных приложениям геометрической алгебры 
+~\cite{hitzerCurrentSurveyClifford2024, bayro-corrochanoSurveyQuaternionAlgebra2021}, но ни в одном из этих
+обзоров мы не встретили случаев применения геометрической алгебры к задаче МВГ. 
 
-\subsection{Дуальные числа}
-Подробно про эллиптические, параболические и гиперболические числа написано в препринте~\cite{gevorkyanApproachesImplementationGeneralized2020}.
-Дуальное число $z$ определяется как:
-\begin{equation*}
-  z=a+\varepsilon b, \quad a,b \in \mathbb{R},\;\; \varepsilon^2=0,\;\; \varepsilon \ne 0.  
-\end{equation*}
+\section{Необходимые определения}
+\subsection{К формулировке проблемы}
+Выкладки ниже являются перессказом материала в книге ~\cite[с. 327-346]{dorstGeometricAlgebraComputer2009}.
 
-Также далее будет использоваться следующее свойство для дуальных чисел:
-\begin{equation*}
-  e^{\varepsilon x} = 1 + \varepsilon x
-\end{equation*}
 
-Считается что изначально дуальные числа были предложены Клиффордом~\cite{cliffordPreliminarySketchBiquaternions1871},
-и в дальнейшем исследованы Штуди~\cite{zindlerGeometrieDynamenStudy1903}.
+Мы моделируем геометрию pinhole камеры через трёхмерную проективную геометрию. Возьмём геометрическую алгебру 
+$\mathbb{G}_{3,0,1}$ с ортонормированным базисом ${e_1,e_2,e_3}$, и поместим $e_0$ в оптический центр камеры ().
 
-\subsection{Моторы и винты}
+Преобразования, которые задают положение камеры в трёх позициях будем обозначать через $A[\cdot],B[\cdot],C[\cdot]$ - 
+они задают поворот и сдвиг камеры из глобального центра по аналогии с преобразованиями специальной унитарной группы
+$SU(2)$. Явное выражение этих функциий преобразования $A[\cdot],B[\cdot],C[\cdot]$ выглядит следующим образом
+ (почему таким образом определяется?):
+\begin{equation}
+  A[X]=R_A[X] + a \wedge (e_0^{-1} R_A[X]) \label{eq:cam_transform}
+\end{equation} 
 
-Мотором называется пара векторов 
-\begin{equation*}
-  \mathbf{R} = \{ \mathbf{v} \mid \mathbf{m} \},
-\end{equation*}
-где $\mathbf{v}$ - направляющий вектор прямой, $\mathbf{m}$ - момент прямой.
+Функция $R_A[x]$ является ротором. Его экспоненциальная форма имеет вид:
+\begin{equation}
+  R_{\boldsymbol{I}\phi} = 
+  \cos⁡(\frac{\phi}{2}) - \boldsymbol{I} \sin⁡(\frac{\phi}{2}) =
+  \exp^{-\boldsymbol{I} \frac{\phi}{2}}  
+\end{equation}
 
-Мотор можно также записать в виде дуального вектора (диады): 
-\begin{equation*}
-  \mathbf{R} = \mathbf{v} + \varepsilon \mathbf{m}.
-\end{equation*}
+Действие ротороа на мультивекторы выражается как $R_{\boldsymbol{I}\phi} x R_{\boldsymbol{I}\phi}^{-1}$. 
+Где $\boldsymbol{I}$ это $k$-разложимый вектор вращения. В трёхмерном пространстве, это является плоскостью,
+в которой происходит вращение. Например, если взять $\boldsymbol{I} = e_1 \wedge e_2$, то ротор будет вращать
+в плоскости $XY$.
 
-Для любого мотора можно подобрать такую систему координат, что в ней векторы $\mathbf{v}$ и $\mathbf{m}$ будут коллинеарны.
-Винтом называется мотор, у которого направляющий вектор и момент коллинеарны $\mathbf{m} \mid \mathbf{v}$. Винт имеет запись
-\begin{equation*}
-  R = \{ \mathbf{v} \mid p\mathbf{v} \} = \mathbf{v} + \varepsilon p \mathbf{v} = (1+\varepsilon p)\mathbf{v}
-\end{equation*}
-\begin{equation*}
-  p=\frac{(\mathbf{v}, \mathbf{m})}{\| \mathbf{v} \|^2},
-\end{equation*}
-где $p$ --- параметр винта.
+Преобразование (\ref{eq:cam_transform}) обладает линейностью по сложению:
+\begin{equation}
+  A[\alpha a + \beta b] = \alpha A[a] + \beta A[b] \label{eq:cam_transform_property}
+\end{equation}
 
-Винт, у которого норма направляющего вектора равна единице $\| \mathbf{v} \| = 1$ называется единичным винтом. Любой винт можно записать через единичный:
-\begin{equation*}
-  R = r(1+\varepsilon p)\mathbf{E} = r e^{\varepsilon p}\mathbf{E}
-\end{equation*}
+% TODO: Мне не нравится элементы проективного пространства обозначать обычным. Я бы обозначил жирным.
+Жирным мы обозначаем элементы из $\mathbb{R}^n$, обычным шрифтом мы обозначаем элементы из проективного
+пространства $\mathbb{R}^{n+1}$. Прямая представима в виде внешнего произведения точки и направления
+$L=\underline{x} \wedge \underline{u}$. В нашем случае $L=(e_0 + f + \underline{x}) \wedge \underline{u}$
+В проективном пространстве $e_0$ находится в оптическом центре, тогда например
+$f = e_0 + \boldsymbol{f}$ является точкой $\boldsymbol{f} \in \mathbb{R}^{n}$ в пространстве $\mathbb{R}^{n+1}$.
+$f = f e$, $f$ is the distance of image plane from the pinhole, $e$ – is the direction of the plane
+from the pinhole. Points in the image plane relative to the optical center we denote by an underscore.
+$\underline{x}$ – точка, $\underline{u}$ – направление.
 
-Более подробно теория по винтам и моторам излагается в книге~\cite{Dimentberg:1965}.
+Обозначим прямую на плоскости проекции в положениях которые задают преобразования $A[\cdot],B[\cdot],C[\cdot]$ через 
+$L_A,L_B,L_C$ соотвественно. Представим в каждой из камер плоскости, проходящие через оптический центр и прямую
+$L_A,L_B,L_C$, формально они выражаются через внешнее произведение:
+\begin{equation}
+  P_A = e_0 \wedge L_A, P_B = e_0 \wedge L_B, P_C = e_0 \wedge L_C
+\end{equation}
+Нормали же к этим плоскостям выражаются через взятие дуального элемента
+\begin{equation}
+  N_A = P_A^*, N_B = P_B^*, N_C = P_C^*
+\end{equation}
+Из утверждения, что три нормали к этим плоскостям должны лежать в одной плоскости мы и формулируем
+функцию ниже. (неочевидно... расписать более подробно)
 
-\subsection{Принцип Штуди--Котельникова и основные формулы}
+\subsection{К решению}
+Кроме приведенных определений, нам потребуется определение производной по направлению для элементов геометрической алгебры на
+$\mathbb{G}_{p,q,r}$.
 
-Принцип перенесения Штуди--Котельникова можно сформулировать следующим образом. Все формулы теории конечных поворотов и кинематики движения твердого тела с одной неподвижной точкой при замене в них вещественных величин на дуальные переходят, векторных величин на винтовые и кватернионов на бикватернионы, переходят в соответствующие формулы кинематики движения свободного тела (без закрепленных точек).
+Для некоторой функции $F(x) \in \mathbb{G}_{p,q,r}$ чтобы узнать как изменяется $F(x)$ в
+некоторой точке $x$ при изменении в направлении $a$ записывается следующий предел:  
+\begin{equation}
+  (a \ast \partial_x) F(x) \equiv \lim_{\varepsilon \to 0} \frac{F(x + \varepsilon a) - F(x)}{\varepsilon}
+\end{equation}
 
-Матрицы элементарных поворотов Эйлера при применении принципа перенесения превращаются в матрицы винтовых движений вдоль осей $Ox$, $Oy$, $Oz$ декартовой системы координат на дуальный угол $\Theta = \theta + \theta^o \varepsilon$, где действительная часть $\theta$ задает угол поворота вокруг оси, а дуальная часть $\theta^o$ — расстояние трансляции вдоль той же оси.
-\begin{equation*}
-  R_x(\Theta) = 
-  \begin{bmatrix}
-    1 & 0 & 0\\
-    0 & \cos{\Theta} & -\sin{\Theta}\\
-    0 & \sin{\Theta} & \cos{\Theta}
-  \end{bmatrix}
-  \;\;
-  R_y(\Theta) = 
-  \begin{bmatrix}
-    \cos\Theta & 0 & \sin\Theta\\
-    0 & 1 & 0\\
-    -\sin\Theta & 0 & \cos\Theta
-  \end{bmatrix}
-  \;\;
-  R_z(\Theta) = 
-  \begin{bmatrix}
-    \cos\Theta & -\sin\Theta & 0\\
-    \sin\Theta & \cos\Theta & 0\\
-    0 & 0 & 1
-  \end{bmatrix}
-\end{equation*}
-Функции синус и косинус от дуального угла вычисляются по следующим формулам:
-\begin{equation*}
-  \sin\Theta = \sin(\theta + \theta^o \varepsilon) = \sin\theta + \theta^o \cos\theta \varepsilon,\;\;
-  \cos\Theta = \cos(\theta + \theta^o \varepsilon) = \cos\theta - \theta^o \sin\theta \varepsilon.
-\end{equation*}
+Исходя из данного определения можно привести следующий пример. Пусть $V \in \mathbb{G}_{3,0,1}$ - это $k$-разложимый вектор, то есть существует разложение 
+$V=v_1 \wedge v_2 \wedge v_3 \wedge ... \wedge v_k$. И мы желаем найти производную по направлению вектора
+$v_i, i=\overline{1,k}$, тогда она выражается
+\begin{equation}
+  (a \ast v_i)V = \lim_{\varepsilon \to 0} \frac{
+    v_1 \wedge ... \wedge (v_i + \varepsilon a) \wedge ... \wedge v_k - v_1 \wedge ... \wedge v_i \wedge ... \wedge v_k
+  }
+  {
+    \varepsilon
+  }
+\end{equation}
 
-Для получения винтового аналога формулы Родрига, запишем вначале оригинальную формулу Родрига для вращения радиус вектора $\mathbf{L}$ на угол $\theta$ вокруг оси, задаваемой прямой с направляющим вектором $\mathbf{a}$, проходящей через начало координат $O$:
-\begin{equation*}
-  \mathbf{p}^\prime = \cos\theta \mathbf{p} + (1 - \cos\theta) (\mathbf{a}, \mathbf{p})\mathbf{a} + \sin\theta \mathbf{a}\times\mathbf{p}.
-\end{equation*}
-Согласно принципу перенесения, следует заменить векторы на винты, вещественные углы на дуальные. Поэтому вектор $\mathbf{p}$ должен быть заменен на винт $\mathbf{L} = \mathbf{v} + \mathbf{m} \varepsilon$, где $\mathbf{v}$ — направляющий вектор оси винта, а $\mathbf{m}$ — момент оси винта, а вектор $\mathbf{a}$ на винт $\mathbf{A} = \mathbf{a} + \mathbf{a}^o \varepsilon$, где $\mathbf{a}$ — направляющий вектор оси винта, который представляет собой ось винтового движения, а $\mathbf{a}^o$ — момент этого винта. В результате получаем формулу, которая позволяет подвергать винтовому движению винты, а не векторы:
-\begin{equation*}
-  \mathbf{L}^\prime = \cos\Theta \mathbf{L} + (1 - \cos\Theta) (\mathbf{A}, \mathbf{L})\mathbf{A} + \sin\Theta \mathbf{A}\times\mathbf{L}.
-\end{equation*}
-Так как геометрическим образом винта является прямая в пространстве, то данная формула позволяет применять винтовое движение, заданное осью $\mathbf{A}$ и дуальным углом $\Theta$, к произвольной прямой $\mathbf{L}$. Отметим, что ось $\mathbf{A}$ не привязана к началу координат и может проходить через любую точку пространства.
+\section{Формулировка проблемы}
 
-\section{Применение винтов для винтового движения прямой в трехмерном пространстве}
+Пусть задана функция ~\cite[с. 344]{dorstGeometricAlgebraComputer2009} (у Дорста задано только уравнение, я же формулирую из этого функцию и ищу её явную производную)
+\begin{equation}
+  F(x)= \| (A[e_0 \wedge L_A])^* \wedge (B[e_0 \wedge L_B])^* \wedge 
+  (C[e_0 \wedge f \wedge u + e_0 \wedge x \wedge u])^* \|^2
+\end{equation}
+Необходимо найти производную в направлении вектора $x$.
 
-\subsection{Использование матрицы с дуальными коэффициентами}
+\subsection{Интерпретация}
+States that the normals of the three planes should lie in a single plane.
+ This comes from the fact that the planes are intersecting in one line:
 
 \begin{figure}[h!]
   \centering
-  \includegraphics[width=1\textwidth]{Screw_Motion_example(1).png} % Replace with your image file
-  \caption{Прямая $\mathbf{l}$ до винтового движения и прямая $\mathbf{l}'$ после винтового движения.}
-  \label{fig:example}
-  \end{figure}
+  \includegraphics[width=0.9\textwidth]{../img/3view_viz.png}
+  \caption{Визуализация}
+  \label{fig:3view_viz}
+\end{figure}
 
-Возьмём прямую, лежащую в плоскости $Oxy$ и проходящую через точку $O$ под углом $45^\circ$ к осям $Ox$ и $Oy$. Запишем винт, соответствующий этой прямой.
-Направляющий вектор прямой $\mathbf{v}=(1,1,0)^T$. Произвольная точка прямой - точка $O=(0,0,0)^T$. Если считать, что $\mathbf{v}$ отложен от $O$, то вычислим
-момент по формуле $\mathbf{m} = \mathbf{p} \times \mathbf{v}$ так как $\mathbf{p}=(0,0,0)^T$. Поэтому соответствующий прямой $l$ винт $\mathbf{l}$ можно записать как
-$\mathbf{l} = (1,1,0)^T + \varepsilon (0,0,0)^T = 1 i + 1 j = \mathbf{e}_x + \mathbf{e}_y$.
+In case of a point reconstruction, the Gold Standard approach (Bundle Adjustment)
+ requires the following (considering non-zero motion):
+1)	The back projected rays should intersect.
+2)	1) should be the minimal choice in terms of a loss function.
+In case of a line reconstruction the 1) will be always true 
+(planes, unlike rays, will always intersect), so the 2) is automatically satisfied.
+ This requires additional constraint. Possible choice:
+1)	To add a 3rd view for line reconstruction
+2)	To stay 2-view but add a minimization of the endpoints.
+ See section B in Appendix: limap.pdf (b1ueber2y.me). 
+We begin with a 3-view approach. 
 
-Рассмотрим теперь дуальный угол $A=\alpha+\varepsilon \alpha^\circ$ взяв конкретные значения $\alpha=\pi/4$ и $\alpha^\circ=1$. С помощью этого угла повернём прямую $l$
-на угол $\alpha$ против часовой стрелки вокруг оси $Oz$ и поднимем на $1$ вдоль той же оси $Oz$ (См. Рисунок \ref{fig:example}).
 
-Чтобы это сделать запишем матрицу для вращения вокруг оси $Oz$ но заменим в ней угол на дуальный.
+\subsection{Геометрическая интерпретация}
+По своей сути минимизация приведённой функции сводит к тому, чтобы три плоскости пересекались
+ в одной прямой.
+Приведём пример, возьмём три плоскости (TODO: Добавить в пример подробности из функции
+\lstinline!last_line_optimize()!):
 
-\begin{equation*}
-  R_z(A)=
-  \begin{bmatrix}
-    \cos A & -\sin A & 0 \\
-    \sin A & \cos A & 0 \\
-    0 & 0 & 1
-  \end{bmatrix}
-\end{equation*}
+\begin{align}
+  A &= 0.04e_{023} - 0.5e_{013} - 0.6e_{012} \\
+  B &= -0.2e_{120} + 0.3e_{130} + 0.37e_{230} \\
+  C &= -0.38e_{120} -0.25e_{130} + 0.203e_{230}
+\end{align}
 
-Применим её к винту $\mathbf{l}$.
+Визуализация этих трёх плоскостей в программе GAViewer~\cite{dorstGeometricAlgebraComputer2009} выглядит 
+следующим образом (Рисунок \ref{fig:before_view_1})
 
-\begin{equation*}
-  \mathbf{l}'=R_z(A)\mathbf{l}=
-  \begin{bmatrix}
-    \cos A & -\sin A & 0 \\
-    \sin A & \cos A & 0 \\
-    0 & 0 & 1
-  \end{bmatrix}
-  \begin{bmatrix}
-    1 \\
-    1 \\
-    0
-  \end{bmatrix}
-  =
-  \begin{bmatrix}
-    \cos A - \sin A \\
-    \sin A + \cos A \\
-    0
-  \end{bmatrix}
-\end{equation*}
 
-\begin{align*}
-    \cos A - \sin A & =\cos \alpha - \varepsilon \alpha^\circ \sin \alpha - \sin \alpha - \varepsilon \alpha^\circ \cos \alpha =
-  \cos \alpha - \sin \alpha - (\cos \alpha + \sin \alpha)\varepsilon \alpha^\circ \\
-  \cos A + \sin A & = \cos \alpha - \varepsilon \alpha^\circ \sin \alpha + \varepsilon \alpha^\circ \cos \alpha =
-  \cos \alpha + \sin \alpha + (\cos \alpha - \sin \alpha)\varepsilon \alpha^\circ
-\end{align*}
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.5\textwidth]{../img/viz_optimization/before_view_1_crop.png}
+  \caption{Три плоскости до оптимизации}
+  \label{fig:before_view_1}
+\end{figure}
 
-Подставим $A=\pi/4+\varepsilon$ и получим
 
-\begin{align*}
-  \cos A - \sin A & = \cos \pi/4 - \sin \pi/4 + (\cos \pi/4 + \sin \pi/4)\varepsilon = \sqrt{2} \varepsilon \\
-  \cos A + \sin A & = \cos \pi/4 + \sin \pi/4 + (\cos \pi/4 - \sin \pi/4)\varepsilon = \sqrt{2}
-\end{align*}
+Подставляя эти плоскости в определённую функцию потерь, мы получим выражение:   
+\begin{multline}
+  F(x) = \| (0.04e_{023} - 0.5e_{013} - 0.6e_{012})^* \\
+  \wedge (-0.2e_{120} + 0.3e_{130} + 0.37e_{230})^* \wedge \\
+  (-0.38e_{120} -0.25e_{130} + 0.203e_{230})^* \|^2
+\end{multline}
 
-Из чего следует
+Минимизация этой функции симплекс-методом Нелдера-Мида приведет к следующему
+ результату (Рисунок \ref{fig:after_view_1})
 
-\begin{equation*}
-  \mathbf{l}'=
-  \begin{bmatrix}
-    \sqrt{2} \varepsilon \\
-    \sqrt{2} \\
-    0
-  \end{bmatrix}
-  =
-  \begin{bmatrix}
-    0 \\
-    \sqrt{2} \\
-    0
-  \end{bmatrix}
-  + \varepsilon
-  \begin{bmatrix}
-    \sqrt{2} \\
-    0 \\
-    0
-  \end{bmatrix}
-\end{equation*}
 
-Если направляющий вектор нормировать то получим:
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.5\textwidth]{../img/viz_optimization/after_view_1_crop.png}
+  \caption{Три плоскости после оптимизации}
+  \label{fig:after_view_1}
+\end{figure}
 
-\begin{equation*}
-  \mathbf{l}' = (0,1,0)^T + \varepsilon (1,0,0)^T
-\end{equation*}
 
-% \subsection{Использование винтового аналога формулы Родрига}
+
+Итак, было бы хорошо найти производную этой функции. Это дало бы несколько преимуществ:
+\begin{enumerate}
+  \item Ускоренный поиск минимума в реальных задачах, когда неизвестно несколько параметров.
+\end{enumerate}
+
+\section{Решение}
+
+\subsection{Нахождение производной}
+Введём обозначение $e_0 \wedge f \wedge u = c_1$ и $e_0 \wedge x \wedge u = c_2 $
+Преобразование $A^*[e_0 \wedge L_A]$ будем обозначать кратко $A^*$, и также $B^*[e_0 \wedge L_B]$ будем обозначать
+кратко $B^*$ и также $C^*[e_0 \wedge L_C] = C^*[e_0 \wedge f \wedge u + e_0 \wedge x \wedge u] = C^*[c_1 + c_2]$ будем кратко обозначать $C^*$. Введём обозначение $K^* = A^* \wedge B^*$. 
+
+Так как для производной по направлению необходимо бесконечно 
+малое приращение к вектору $x$, то преобразование $C$ будет выглядеть следующим образом:
+$C[c_1 + e_0 \wedge ( x + \varepsilon a) \wedge u]
+= C[c_1 + c_2 + e_0 \wedge \varepsilon a \wedge u]
+= C[c_1 + c_2 + c_\varepsilon]$. Обозначим его за $C_\varepsilon$.
+
+Известно, что модуль в квадрате мультивекторов выражается через скалярное произведение мультивектора и его реверса
+(от англ. reverse) ~\cite[с. 67 уравнение (3.4)]{dorstGeometricAlgebraComputer2009}:
+
+\begin{equation}
+  \| A \|^2 = A \ast \tilde{A}  
+\end{equation}
+
+Тогда заданную функцию перепишем в виде:
+
+\begin{equation}
+  F(x)= \| K^* \wedge C^* \|^2 = K^* \wedge C^* \ast \tilde{K^*} \wedge \tilde{C^*}
+\end{equation}
+Для краткости обозначим $K^* \wedge C^*$ за $G$, а $K^* \wedge C_\varepsilon^*$ за $G_\varepsilon$.
+Тогда нахождение производной по направлению вектора $x$ будет выражаться следующим образом:
+\begin{equation}
+  (a \ast \partial x ) F(x) =
+   \lim_{\varepsilon \to 0} \frac{G_\varepsilon \ast \tilde{G_\varepsilon} - G \ast \tilde{G}}{\varepsilon}
+\end{equation}
+Тогда из линейности по сложению операторов преобразования: 
+\begin{equation}
+  C[c_1 + c_2 + c_{\varepsilon}] = C[c_1 + c_2] + C[c_{\varepsilon}] =
+  C[c_1 + e_0 \wedge x \wedge u] + C[e_0 \wedge \varepsilon a \wedge u]
+\end{equation}
+
+Учитывая свойства линейности операторов преобразования, можно их использовать
+чтобы получить следующее выражение:
+\begin{multline}
+  (a \ast \partial x ) F(x) =
+    \lim_{\varepsilon \to 0}
+      \frac{
+        K \wedge (C^*[c_1 + c_2] + C^*[c_\varepsilon]) \ast \tilde{K} \wedge (\tilde{C^*[c_1 + c_2]}
+         + \tilde{C^*[c_\varepsilon]}) -
+        }
+        {
+          \varepsilon
+        }
+      \\
+      \frac{
+        - K \wedge C^*[c_1 + c_2] \ast \tilde{K} \wedge \tilde{C^*[c_1 + c_2]}
+      }
+      {
+        \varepsilon
+      }
+    =
+    \lim_{\varepsilon \to 0}
+      \frac{
+          K \ast \tilde{K} \wedge  C^*[c_1 + c_2] \ast \tilde{C^*[c_1 + c_2]} +
+        }
+        {
+          \varepsilon
+        }
+      \\
+      \frac{
+          + K \ast \tilde{K} \wedge C^*[c_1 + c_2] \ast \tilde{C^*[c_\varepsilon]}
+          + K \ast \tilde{K} \wedge C^*[c_\varepsilon] \ast \tilde{C^*[c_1 + c_2]}
+          + K \ast \tilde{K} \wedge C^*[c_\varepsilon] \ast \tilde{C^*[c_\varepsilon]} -
+        }
+        {
+          \varepsilon
+        }
+      \\
+      \frac{
+        - K \wedge C^*[c_1 + c_2] \ast \tilde{K} \wedge \tilde{C^*[c_1 + c_2]}
+      }
+      {
+        \varepsilon
+      }
+    =
+    \lim_{\varepsilon \to 0}
+      \frac{
+        K \ast \tilde{K} \wedge C^*[c_1 + c_2] \ast \tilde{C^*[c_\varepsilon]} +
+        }
+        {
+          \varepsilon
+        }
+      \\
+      \frac{
+        + K \ast \tilde{K} \wedge C^*[c_\varepsilon] \ast \tilde{C^*[c_1 + c_2]}
+        + K \ast \tilde{K} \wedge C^*[c_\varepsilon] \ast \tilde{C^*[c_\varepsilon]}
+        }
+        {
+          \varepsilon
+        }
+    =
+    \\
+    =
+    \lim_{\varepsilon \to 0}
+      \frac{
+        K \ast \tilde{K} \wedge C^*[c_1 + c_2] \ast \tilde{C^*[c_\varepsilon]} +
+        }
+        {
+          \varepsilon
+        }
+      \\
+      \frac{
+        + K \ast \tilde{K} \wedge C^*[c_\varepsilon] \ast \tilde{C^*[c_1 + c_2]}
+        + K \ast \tilde{K} \wedge \varepsilon^2 C^*[e_0 \wedge a \wedge u] \ast \tilde{C^*[e_0 \wedge a \wedge u]}
+        }
+        {
+          \varepsilon
+        }
+\end{multline}
+
+Последнее слагаемое стремится к нулю.  
+
+Существует также свойство ~\cite[с. 67 (3.3)]{dorstGeometricAlgebraComputer2009}
+\begin{equation}
+  B \ast A = A \ast B = \tilde{A} \ast \tilde{B}
+\end{equation}
+И свойство
+\begin{equation}
+  \tilde{\tilde{A}} = A
+\end{equation}
+Из этих свойств следует следующее свойство (long tilde is needed here...):
+\begin{equation}
+  A \ast \tilde{B} = \tilde{A \ast \tilde{B}} = \tilde{A} \ast \tilde{\tilde{B}} = \tilde{A} \ast B
+\end{equation}
+Тогда второе слагаемое равно первому слагаемому и в конечном итоге выражение можно выписать в виде:
+\begin{equation}
+  (a \ast \partial x ) F(x) =
+    2 \|K\|^2 C^*[e_0 \wedge f \wedge u + e_0 \wedge x \wedge u] \ast \tilde{C}^*[e_0 \wedge a \wedge u]
+\end{equation}
+
+\subsection{Решение методом оптимизации Ньютона}
 
 \section{Заключение}
-В данном тезисе был рассмотрен первый заявленный подход: винтовое движения с использованием матричного метода. 
-Были кратко изложены основные формулы и определения, а также рассмотрен пример винтового движения при помощи матрицы с дуальными коэффициентами. 
-В докладе планируется изложить материал по винтовому аналогу формулы Родрига и провести сравнительный анализ двух подходов. Также провести численное моделирование и опубликовать доступ к исходному коду для примеров моделирования. 
 
 
 \vspace{\baselineskip}
-
-% \begin{authorcontributions}
-%   Концептуализация, написание --- рецензирование и редактирование: Анна Владиславовна Королькова; методология, написание --- подготовка первоначального варианта: Дмитрий Сергеевич Кулябов.
-%   Все авторы прочитали и согласились с опубликованной версией рукописи.
-% \end{authorcontributions}
 
 \begin{funding}
   Данное исследование не получало внешнего финансирования.
