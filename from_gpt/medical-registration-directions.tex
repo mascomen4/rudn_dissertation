@@ -1,0 +1,883 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,microtype,amssymb}
+\usepackage[margin=22mm]{geometry}
+\usepackage{booktabs,tabularx,enumitem,titlesec,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{173553}
+\definecolor{sea}{HTML}{006A62}
+\definecolor{rust}{HTML}{A04416}
+\hypersetup{pdftitle={Dissertation directions for MRI/CT registration},colorlinks,urlcolor=sea,linkcolor=sea}
+\hypersetup{bookmarksdepth=2}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{sea}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlist{nosep,leftmargin=1.55em,itemsep=2pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+I think we should reconsider the \textbf{central research question of the dissertation} from the perspective of medical image registration.
+
+Until now, we have concentrated on finding a transformation between two sets of geometric objects. This is mathematically interesting, but the literature we have examined establishes substantial prior work in this direction.
+
+Medical MRI/CT registration introduces additional difficulties that could motivate more distinctive mathematical developments in Lengyel's PGA.
+
+After examining the medical registration literature, I see several promising directions. I am particularly interested in combining \textbf{incomplete correspondence, bounded measurement uncertainty and spatially dependent registration error}.
+
+\section{1. What makes MRI/CT registration mathematically interesting?}
+
+Suppose we have two scans of the same patient's head:
+
+\begin{itemize}
+\item A CT scan.
+\item An MRI scan.
+\end{itemize}
+
+Our objective is to determine a rigid transformation that allows us to combine the anatomical information contained in both scans.
+
+CT and MRI provide complementary information about anatomical structures. However, extracting corresponding geometric objects from these modalities introduces several difficulties.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{.41\linewidth}Y@{}}
+\toprule
+\textbf{Medical imaging problem} & \textbf{Mathematical consequence} \\
+\midrule
+Different visibility of anatomical structures & Incomplete correspondence \\
+Different image resolutions & Different measurement uncertainties \\
+Different slice thicknesses & Direction-dependent positional uncertainty \\
+Partial scanning of anatomy & Partial overlap \\
+Approximately symmetric anatomy & Ambiguous correspondence \\
+MRI geometric distortion & Spatially varying measurement error \\
+Patient movement between scans & Rigid or locally rigid transformation \\
+Anatomical changes between examinations & Inconsistent geometric constraints \\
+Different clinical regions of interest & Spatially dependent registration accuracy \\
+\bottomrule
+\end{tabularx}\par}
+
+Several of these problems have natural geometric interpretations and could be investigated within PGA.
+
+An early example of medically motivated geometric registration is Hill et al. (1991), who registered MRI and CT images for skull-base surgery using anatomical landmarks identifiable in both modalities.
+
+\href{https://pubmed.ncbi.nlm.nih.gov/1742584/}{Registration of MR and CT images for skull base surgery using point-like anatomical features}
+
+We could extend this general approach to heterogeneous geometric objects with uncertain positions, directions and correspondences.
+
+\clearpage
+
+\section{2. Direction A — Registration with incomplete correspondence}
+
+\textbf{My assessment: very promising, particularly in combination with uncertainty estimation.}
+
+This is the direction you mentioned.
+
+\subsection{2.1. Medical motivation}
+
+Consider two scans from which we extract geometric representations of anatomical structures.
+
+For illustration, suppose we use points representing anatomical landmarks, lines approximating anatomical axes, and planes approximating suitable anatomical surfaces.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Ycc@{}}
+\toprule
+\textbf{Geometric object} & \textbf{CT scan} & \textbf{MRI scan} \\
+\midrule
+First anatomical landmark & \ensuremath{\checkmark} & \ensuremath{\checkmark} \\
+Second anatomical landmark & \ensuremath{\checkmark} & \ensuremath{\checkmark} \\
+Third anatomical landmark & \ensuremath{\checkmark} & — \\
+First anatomical axis & \ensuremath{\checkmark} & \ensuremath{\checkmark} \\
+Second anatomical axis & — & \ensuremath{\checkmark} \\
+First anatomical plane & \ensuremath{\checkmark} & \ensuremath{\checkmark} \\
+Second anatomical plane & \ensuremath{\checkmark} & — \\
+\bottomrule
+\end{tabularx}\par}
+
+Some objects are visible in both modalities. Others are extracted from only one scan.
+
+There are actually three mathematically distinct problems here.
+
+\subsubsection{Problem A1. Missing objects with known correspondence}
+
+We know exactly which objects correspond, but some of them are absent.
+
+This problem is relatively straightforward. We construct the motor using the available correspondences.
+
+The interesting question is how much uncertainty increases when particular objects disappear.
+
+\subsubsection{Problem A2. Unknown correspondence}
+
+We have two sets of objects, but we do not know which object in the first set corresponds to which object in the second.
+
+We must simultaneously determine:
+
+\begin{itemize}
+\item The correspondence between objects.
+\item The rigid transformation.
+\item Which objects remain unmatched.
+\end{itemize}
+
+This is considerably more difficult.
+
+\clearpage
+
+\subsubsection{Problem A3. Ambiguous correspondence}
+
+Several correspondences are geometrically consistent with the measurement uncertainties.
+
+Consequently, several substantially different rigid transformations may explain the observations.
+
+\textbf{I consider this third problem the most interesting for our dissertation.}
+
+The ambiguity itself becomes an object of mathematical investigation.
+
+\subsection{2.2. What has already been done?}
+
+Hadfield et al. explicitly address incomplete correspondence between sets of geometric primitives in their REFORM algorithm.
+
+\href{https://link.springer.com/article/10.1007/s00006-019-0985-9}{REFORM: Rotor Estimation From Object Resampling and Matching, 2019}
+
+There is also related work outside geometric algebra on determining correspondence under bounded measurement errors.
+
+For example, Rohou, Desrochers and Jaulin investigate simultaneous localization and data association in environments containing indistinguishable landmarks using deterministic set-membership estimation.
+
+\href{https://simon-rohou.fr/doc/papers/datasso_paper.pdf}{Set-membership state estimation by solving data association}
+
+Consequently, incomplete correspondence alone would provide limited differentiation from existing research.
+
+However, we could investigate a more specific problem:
+
+\begin{quote}\itshape\color{ink}
+Given two partially corresponding sets of heterogeneous geometric objects with bounded measurement uncertainties, determine all admissible rigid transformations and estimate the maximum spatial registration error resulting from correspondence ambiguity.
+\end{quote}
+
+Let me demonstrate why this is interesting using our existing example.
+
+\subsection{2.3. A modification of our two-line example}
+
+Suppose that the first scan contains our two original lines.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{.41\linewidth}Y@{}}
+\toprule
+\textbf{First scan} & \textbf{Direction} \\
+\midrule
+First line & 0\textdegree{} \\
+Second line & 90\textdegree{} \\
+\bottomrule
+\end{tabularx}\par}
+
+The second scan now contains three detected lines.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{.41\linewidth}Y@{}}
+\toprule
+\textbf{Second scan} & \textbf{Direction} \\
+\midrule
+First line & 45\textdegree{} \\
+Second line & 140\textdegree{} \\
+Third line & 130\textdegree{} \\
+\bottomrule
+\end{tabularx}\par}
+
+\clearpage
+
+We know that the first source line corresponds to the first target line.
+
+However, we do not know whether the second source line corresponds to the second or third target line.
+
+We retain the angular uncertainties of 5\textdegree{} and 3\textdegree{}.
+
+For the moment, consider only directional error.
+
+\subsubsection{Hypothesis 1}
+
+The second source line corresponds to the target line at 140\textdegree{}.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{.41\linewidth}Y@{}}
+\toprule
+\textbf{Observation} & \textbf{Admissible rotation} \\
+\midrule
+First correspondence & 40\textdegree{} to 50\textdegree{} \\
+Second correspondence & 47\textdegree{} to 53\textdegree{} \\
+\textbf{Jointly admissible rotation} & \textbf{47\textdegree{} to 50\textdegree{}} \\
+\bottomrule
+\end{tabularx}\par}
+
+\subsubsection{Hypothesis 2}
+
+The second source line corresponds to the target line at 130\textdegree{}.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{.41\linewidth}Y@{}}
+\toprule
+\textbf{Observation} & \textbf{Admissible rotation} \\
+\midrule
+First correspondence & 40\textdegree{} to 50\textdegree{} \\
+Second correspondence & 37\textdegree{} to 43\textdegree{} \\
+\textbf{Jointly admissible rotation} & \textbf{40\textdegree{} to 43\textdegree{}} \\
+\bottomrule
+\end{tabularx}\par}
+
+We now have two disconnected intervals of admissible rotations.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,x=1.3cm]
+\node[ink] at (5,1){Rotation angle};
+\foreach \x in {0,...,10}{\node[above] at (\x,0.06){\the\numexpr40+\x\relax\textdegree};}
+\foreach \x/\col/\hyp in {0/sea/2,7/rust/1}{
+\draw[\col,line width=2pt] (\x,0)--++(3,0);
+\foreach \j in {0,...,3}{\fill[\col] (\x+\j,0) circle (2.5pt);}
+\node[\col] at (\x+1.5,-.5){Hypothesis \hyp};}
+\end{tikzpicture}
+\end{center}
+
+This produces an interesting consequence for our minimax formulation.
+
+Previously, we found the midpoint of a single admissible interval.
+
+Here, the midpoint of the entire range is 45\textdegree{}.
+
+\textbf{But 45\textdegree{} is inadmissible under both correspondence hypotheses.}
+
+If we require the estimated motor to be admissible, our minimax solutions are 43\textdegree{} and 47\textdegree{}. Both have a maximum possible angular error of 7\textdegree{}.
+
+\clearpage
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}YcY@{}}
+\toprule
+\textbf{Selected rotation} & \textbf{Admissible?} & \textbf{Worst possible angular error} \\
+\midrule
+40\textdegree{} & Yes & 10\textdegree{} \\
+41.5\textdegree{} & Yes & 8.5\textdegree{} \\
+43\textdegree{} & Yes & 7\textdegree{} \\
+45\textdegree{} & No & 5\textdegree{} \\
+47\textdegree{} & Yes & 7\textdegree{} \\
+48.5\textdegree{} & Yes & 8.5\textdegree{} \\
+50\textdegree{} & Yes & 10\textdegree{} \\
+\bottomrule
+\end{tabularx}\par}
+
+This is already a significantly more interesting optimization problem.
+
+It raises several research questions:
+
+\begin{enumerate}
+\item How do we represent disconnected sets of admissible motors?
+\item How do we determine whether different correspondence hypotheses produce overlapping sets of motors?
+\item Should the reported motor necessarily belong to the admissible set?
+\item When should we report multiple possible registrations?
+\item How much additional spatial uncertainty is introduced by unknown correspondence?
+\end{enumerate}
+
+The third question is particularly interesting because our previous decision to require an admissible estimate now changes the optimal error bound.
+
+\subsection{2.4. Medical interpretation}
+
+Suppose an anatomical target is located 50 mm from the centre of rotation. Assume, for this illustration, that translation is known exactly.
+
+If the correspondence were known, each hypothesis individually would allow a maximum minimax angular error of 1.5\textdegree{}.
+
+With unresolved correspondence and an admissible motor requirement, the maximum angular error increases to 7\textdegree{}.
+
+The corresponding maximum displacements of the target are:
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Ycc@{}}
+\toprule
+\textbf{Situation} & \textbf{Angular error bound} & \textbf{Spatial error bound} \\
+\midrule
+Known correspondence & 1.5\textdegree{} & 1.31 mm \\
+Unknown correspondence, unrestricted estimate & 5\textdegree{} & 4.36 mm \\
+Unknown correspondence, admissible estimate & 7\textdegree{} & 6.10 mm \\
+\bottomrule
+\end{tabularx}\par}
+
+I calculated the spatial errors using the chord length between two positions on a circle of radius 50 mm.
+
+These are illustrative geometric results. They demonstrate that correspondence ambiguity can have a large effect on the uncertainty of anatomical localization even when both individual registrations fit their respective observations well.
+
+\textbf{This would be an excellent extension of our existing example.}
+
+\clearpage
+
+\section{3. Direction B — Spatially dependent registration error}
+
+\textbf{My assessment: exceptionally promising for medical applications.}
+
+This direction develops the minimax formulation we have already investigated.
+
+\subsection{3.1. Medical motivation}
+
+Consider registration of a brain MRI to a CT scan.
+
+Suppose that we are interested in locating a particular anatomical structure identified in MRI within the CT coordinate system.
+
+We might have excellent alignment of geometric features in one part of the head and substantially greater uncertainty elsewhere.
+
+For example:
+
+\begin{itemize}
+\item The registration features are concentrated around the skull base.
+\item The structure of interest is located much farther away.
+\item A small rotational uncertainty produces considerable displacement at the structure of interest.
+\end{itemize}
+
+This problem is well established in medical registration and is closely related to \textbf{Target Registration Error (TRE)}.
+
+Fitzpatrick, West and Maurer investigated the relationship between fiducial localization errors, registration errors and the spatial distribution of registration accuracy.
+
+\href{https://pubmed.ncbi.nlm.nih.gov/9874293/}{Predicting error in rigid-body point-based registration, 1998}
+
+Pappas et al. investigated local assessment of CT/MRI registration accuracy across different regions of the head.
+
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7975045/}{Automatic Method to Assess Local CT–MR Imaging Registration Accuracy on Images of the Head, 2005}
+
+\subsection{3.2. Our possible extension}
+
+We could determine a spatial field of maximum registration error.
+
+For every point in a selected anatomical region, we calculate the greatest possible displacement between:
+
+\begin{itemize}
+\item Its position under the selected registration motor.
+\item Its position under any admissible true motor.
+\end{itemize}
+
+The result would be an \textbf{error map expressed in millimetres}.
+
+For example, suppose we have an angular error bound of 2.5\textdegree{} and a translational error bound of 1 mm at the rotation centre.
+
+\clearpage
+
+Using the sum of the translational bound and rotational chord displacement as a conservative upper bound gives:
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{.41\linewidth}Y@{}}
+\toprule
+\textbf{Distance from rotation centre} & \textbf{Spatial error upper bound} \\
+\midrule
+0 mm & 1.00 mm \\
+10 mm & 1.44 mm \\
+20 mm & 1.87 mm \\
+30 mm & 2.31 mm \\
+50 mm & 3.18 mm \\
+75 mm & 4.27 mm \\
+100 mm & 5.36 mm \\
+\bottomrule
+\end{tabularx}\par}
+
+These values are illustrative. The exact joint bound may be smaller when the admissible rotations and translations are coupled.
+
+We could visualize such a field directly over an MRI or CT image.
+
+A particularly interesting extension would be to determine:
+
+\begin{quote}\itshape\color{ink}
+Which anatomical regions can be registered within a prescribed spatial error tolerance, given the available geometric observations?
+\end{quote}
+
+This reverses our current problem.
+
+Instead of specifying a region and calculating its maximum error, we specify an acceptable error and determine the region for which that error can be guaranteed under our assumptions.
+
+\subsection{3.3. Existing research and originality}
+
+During this search I found two important publications that refine my earlier assessment of the originality of our minimax direction.
+
+\subsubsection{Shamir and Joskowicz — 2009}
+
+\href{https://cris.huji.ac.il/en/publications/worst-case-analysis-of-target-localization-errors-in-fiducial-bas/}{Worst-case analysis of target localization errors in fiducial-based rigid body registration}
+
+\subsubsection{Qiu et al. — 2018}
+
+\href{https://pubmed.ncbi.nlm.nih.gov/29610068/}{Estimating Maximum Target Registration Error Under Uniform Restriction of Fiducial Localization Error in Image Guided System}
+
+Qiu et al. formulate maximum target registration error under bounded fiducial localization errors as an optimization problem and derive a lower bound for the maximum error through an approximated formulation.
+
+These publications establish that worst-case target registration error has already been investigated in medical registration.
+
+\clearpage
+
+Our potential differentiation would come from combining:
+
+\begin{itemize}
+\item Heterogeneous geometric primitives.
+\item Individual angular and positional uncertainty bounds.
+\item Lengyel's PGA.
+\item Partial and ambiguous correspondence.
+\item Spatial error bounds over extended anatomical regions.
+\end{itemize}
+
+This is more specific than our earlier research proposal.
+
+\section{4. Direction C — Anisotropic measurement uncertainty}
+
+\textbf{My assessment: very promising and particularly natural for PGA.}
+
+\subsection{4.1. Medical motivation}
+
+MRI and CT images may have different spatial resolutions along different coordinate directions.
+
+Consider the following hypothetical acquisition parameters.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Ycc@{}}
+\toprule
+\textbf{Parameter} & \textbf{CT} & \textbf{MRI} \\
+\midrule
+Horizontal pixel spacing & 0.5 mm & 0.8 mm \\
+Vertical pixel spacing & 0.5 mm & 0.8 mm \\
+Slice spacing & 1 mm & 3 mm \\
+\bottomrule
+\end{tabularx}\par}
+
+A landmark extracted from a thick-slice acquisition may have greater localization uncertainty perpendicular to the image slices.
+
+The same issue affects the estimation of anatomical axes and planes.
+
+Voxel spacing alone does not establish a reliable measurement error bound. We would need a localization model or experimental calibration to determine those bounds.
+
+\subsection{4.2. How could we represent this geometrically?}
+
+So far, we have used a single angular uncertainty and a single positional uncertainty for each line.
+
+We could extend this to several types of geometric uncertainty regions.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{.41\linewidth}Y@{}}
+\toprule
+\textbf{Geometric object} & \textbf{Possible uncertainty representation} \\
+\midrule
+Point in 2D & Rectangle or ellipse \\
+Point in 3D & Box or ellipsoid \\
+Line in 2D & Angular interval and positional strip \\
+Line in 3D & Directional cone and transverse positional region \\
+Plane in 3D & Angular cone and positional slab \\
+Finite line segment & Uncertainty regions around its endpoints \\
+\bottomrule
+\end{tabularx}\par}
+
+\clearpage
+
+The representations would depend on the imaging conditions and the feature extraction procedure.
+
+PGA would provide the common framework for transforming and comparing the underlying geometric primitives. Additional inequalities would describe their uncertainty regions.
+
+\subsection{4.3. A particularly interesting problem involving lines}
+
+Suppose we estimate an anatomical axis from two measured points.
+
+Consider two axes:
+
+\begin{itemize}
+\item The first is estimated from points separated by 10 mm.
+\item The second is estimated from points separated by 100 mm.
+\end{itemize}
+
+Both endpoints have the same positional uncertainty of 0.5 mm in any direction.
+
+Assuming independent circular uncertainty regions around the measured endpoints, the maximum angular deviations are approximately:
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{.41\linewidth}Y@{}}
+\toprule
+\textbf{Distance between measured endpoints} & \textbf{Maximum angular deviation} \\
+\midrule
+10 mm & 5.74\textdegree{} \\
+20 mm & 2.87\textdegree{} \\
+50 mm & 1.15\textdegree{} \\
+100 mm & 0.57\textdegree{} \\
+\bottomrule
+\end{tabularx}\par}
+
+Consequently, the angular uncertainty of a line could be \textbf{derived from the uncertainty of its generating points}.
+
+This is especially natural in Lengyel's PGA because a line can be constructed by joining two points.
+
+We could investigate how measurement uncertainty propagates through:
+
+\begin{itemize}
+\item Joining two points to produce a line.
+\item Joining three points to produce a plane.
+\item Intersecting two planes to produce a line.
+\item Intersecting a line and a plane to produce a point.
+\item Applying motors to uncertain primitives.
+\end{itemize}
+
+There is also a deeper mathematical problem here.
+
+When a line is constructed from uncertain endpoints, its angular and positional errors are generally correlated. Treating their maximum values as independent bounds can introduce transformations that are physically inconsistent with the original endpoint observations.
+
+Developing a method that preserves these dependencies could form a substantial part of the dissertation.
+
+\clearpage
+
+\section{5. Direction D — Registration using finite geometric objects}
+
+\textbf{My assessment: very promising, mathematically accessible and closely connected to our current work.}
+
+This direction is motivated directly by the difficulty we encountered in Section 3.2 of Tingelstad and Egeland.
+
+\subsection{5.1. Medical motivation}
+
+An anatomical structure rarely provides an actual infinite mathematical line.
+
+Instead, we may observe:
+
+\begin{itemize}
+\item A limited portion of a structure approximated by a straight line.
+\item A finite section of a vessel centreline.
+\item An approximately cylindrical anatomical canal.
+\item A small planar patch of a bone surface.
+\item An artificial registration marker of finite length.
+\end{itemize}
+
+The validity of the geometric approximation has a limited spatial extent.
+
+Recall that two nonparallel infinite lines in a plane always intersect. Their shortest distance can therefore be zero despite a considerable positional discrepancy in the region we observe.
+
+Finite geometric support gives us additional information.
+
+\subsection{5.2. Proposed modification}
+
+Represent each observed line using:
+
+\begin{enumerate}
+\item Its PGA line bivector.
+\item Its observed spatial extent.
+\item Its positional uncertainty.
+\item Its directional uncertainty.
+\end{enumerate}
+
+Similarly, represent a plane using its PGA representation together with its observed surface patch.
+
+We could investigate different residuals.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{.41\linewidth}Y@{}}
+\toprule
+\textbf{Residual} & \textbf{Geometric interpretation} \\
+\midrule
+Distance between corresponding endpoints & Displacement of identified anatomical endpoints \\
+Maximum endpoint-to-line distance & Largest transverse deviation over an observed segment \\
+Integrated squared distance & Average geometric disagreement over the segment \\
+Maximum point-to-plane distance & Largest deviation over a finite surface patch \\
+Hausdorff distance & Maximum nearest-point discrepancy between finite sets \\
+\bottomrule
+\end{tabularx}\par}
+
+\clearpage
+
+There is an important distinction between anatomical endpoints and endpoints created by cropping the image. A cropped endpoint need not correspond to the same physical point in another scan.
+
+This distinction connects finite geometric objects directly to incomplete correspondence.
+
+\subsection{5.3. Why I particularly like this direction}
+
+It allows us to develop a sequence of increasingly realistic examples without abandoning the mathematical simplicity of our current problem.
+
+\begin{enumerate}
+\item Two infinite lines.
+\item Two finite line segments.
+\item Two segments with uncertain endpoints.
+\item Two partially overlapping segments.
+\item Two sets of partially overlapping segments.
+\item Three-dimensional lines and surface patches.
+\end{enumerate}
+
+Each stage introduces a specific mathematical difficulty.
+
+This seems well suited to your preference for developing a working formulation and demonstrating it through concrete examples.
+
+\section{6. Direction E — Registration in the presence of inconsistent anatomical constraints}
+
+\textbf{My assessment: promising, with a greater risk of expanding the dissertation too far.}
+
+\subsection{6.1. Medical motivation}
+
+A rigid transformation may accurately describe the skull while failing to describe other structures in the same scans.
+
+Possible reasons include:
+
+\begin{itemize}
+\item Different patient positioning.
+\item Movement of the mandible.
+\item Movement between vertebrae.
+\item Soft tissue deformation.
+\item MRI geometric distortion.
+\item Incorrectly extracted anatomical structures.
+\end{itemize}
+
+MRI distortion is a particularly relevant issue. A guideline from the German Taskforce on Imaging in Stereotactic Radiotherapy discusses spatially dependent distortions, including those occurring near air–bone interfaces, paranasal sinuses and mastoid cells.
+
+\href{https://link.springer.com/article/10.1007/s00066-023-02183-6}{Quality requirements for MRI simulation in cranial stereotactic radiotherapy}
+
+\clearpage
+
+\subsection{6.2. Mathematical problem}
+
+What happens if no motor satisfies all our uncertainty constraints?
+
+Consider a modification of our example.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}YYYY@{}}
+\toprule
+\textbf{Correspondence} & \textbf{Measured rotation} & \textbf{Angular uncertainty} & \textbf{Admissible rotation} \\
+\midrule
+First & 45\textdegree{} & \textpm{}5\textdegree{} & 40\textdegree{}–50\textdegree{} \\
+Second & 48\textdegree{} & \textpm{}3\textdegree{} & 45\textdegree{}–51\textdegree{} \\
+Third & 60\textdegree{} & \textpm{}2\textdegree{} & 58\textdegree{}–62\textdegree{} \\
+\bottomrule
+\end{tabularx}\par}
+
+There is no common admissible rotation.
+
+The first two correspondences agree with each other within their uncertainty bounds. The third one contradicts them.
+
+We could investigate several questions:
+
+\begin{itemize}
+\item Which subsets of observations are mutually consistent?
+\item What is the largest consistent subset?
+\item Which observation requires the smallest relaxation of its uncertainty bound?
+\item How many independent rigid motions could explain the data?
+\item Can we identify spatially localized groups of inconsistent observations?
+\end{itemize}
+
+A particularly interesting medical application would be \textbf{detecting violations of the rigid registration assumption}.
+
+However, inconsistency alone cannot establish whether the cause is deformation, distortion, an incorrect match or an underestimated measurement uncertainty. Sorting out those causes would require additional evidence.
+
+I would initially restrict this direction to detecting and characterizing inconsistent constraints.
+
+\section{7. Direction F — Optimal selection of anatomical features}
+
+\textbf{My assessment: very promising as a complementary research direction.}
+
+Suppose a radiologist or an automated procedure can identify twenty candidate anatomical landmarks, axes and surface patches.
+
+Do we need all twenty?
+
+Which combination gives the smallest uncertainty in the location of a particular anatomical target?
+
+This is related to the established problem of optimal fiducial placement in image-guided surgery.
+
+\href{https://pubmed.ncbi.nlm.nih.gov/22156977/}{Fiducial optimization for minimal target registration error in image-guided neurosurgery}
+
+\clearpage
+
+Existing research investigates selecting landmarks and placing fiducials to minimize expected target registration error.
+
+Our extension could investigate the selection of heterogeneous geometric objects according to their worst-case contribution.
+
+\subsection{7.1. Example}
+
+Suppose we have already registered two scans using two lines, but the resulting spatial uncertainty remains excessive.
+
+We can measure one additional geometric feature.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{.41\linewidth}Y@{}}
+\toprule
+\textbf{Candidate additional observation} & \textbf{Possible information provided} \\
+\midrule
+A line nearly parallel to an existing line & Additional constraint in a similar direction \\
+A line perpendicular to an existing line & Constraint in a complementary direction \\
+A distant landmark & Additional information about rotation \\
+A landmark near the target & Direct positional constraint near the region of interest \\
+A plane with a different normal & Additional spatial orientation and translation constraints \\
+\bottomrule
+\end{tabularx}\par}
+
+We could determine which observation is expected, or guaranteed under specified assumptions, to reduce the worst-case uncertainty most substantially.
+
+This leads to an interesting inverse problem:
+
+\begin{quote}\itshape\color{ink}
+Given an anatomical region and a required registration accuracy, what is the minimum set of geometric observations sufficient to achieve that accuracy?
+\end{quote}
+
+This could eventually lead to an interactive registration procedure that recommends which additional feature should be identified.
+
+\clearpage
+
+\section{8. Comparative assessment of the proposed directions}
+
+The following is my research assessment based on the literature examined so far. The originality ratings are preliminary judgments about opportunities for differentiation, rather than established claims of novelty.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{.265\linewidth}L{.12\linewidth}L{.16\linewidth}L{.165\linewidth}Y@{}}
+\toprule
+\textbf{Direction} & \textbf{Medical relevance} & \textbf{Potential for differentiation} & \textbf{Mathematical difficulty} & \textbf{Suitability for our dissertation} \\
+\midrule
+Ordinary least-squares PGA registration & High & Moderate & Low & Foundational \\
+Weighted least squares & High & Low & Low & Reference method \\
+Missing objects with known correspondence & High & Low & Low & Useful extension \\
+Unknown correspondence & Very high & Moderate & High & Promising \\
+Ambiguous correspondence with bounded uncertainty & Very high & Very high & High & \textbf{Excellent} \\
+Spatially dependent error bounds & Very high & High & Moderate & \textbf{Excellent} \\
+Anisotropic uncertainty propagation & Very high & High & Moderate–high & \textbf{Excellent} \\
+Finite segments and surface patches & Very high & High & Moderate & \textbf{Excellent} \\
+Detection of inconsistent constraints & High & High & High & Promising \\
+Optimal feature selection & High & High & High & Strong extension \\
+General nonrigid registration & Very high & Uncertain & Very high & Outside the initial scope \\
+\bottomrule
+\end{tabularx}\par}
+
+\section{9. My proposed modification to the dissertation}
+
+I would organize the dissertation around three interconnected research problems.
+
+\subsection{Research problem 1. Geometric representation of uncertain anatomical structures}
+
+Develop representations of:
+
+\begin{itemize}
+\item Uncertain points.
+\item Uncertain lines.
+\item Uncertain planes.
+\item Finite geometric objects.
+\end{itemize}
+
+Investigate the propagation of uncertainty through PGA operations and transformations.
+
+\clearpage
+
+\subsection{Research problem 2. Determination of admissible motors under partial correspondence}
+
+Develop a formulation that accommodates:
+
+\begin{itemize}
+\item Known correspondences.
+\item Missing objects.
+\item Unknown correspondences.
+\item Multiple admissible correspondence hypotheses.
+\item Inconsistent geometric constraints.
+\end{itemize}
+
+The result of this stage would be a potentially disconnected set of admissible motors.
+
+\subsection{Research problem 3. Estimation of regional registration accuracy}
+
+Using the admissible motor set, investigate:
+
+\begin{itemize}
+\item Maximum angular error.
+\item Maximum translational error.
+\item Maximum displacement of a given anatomical point.
+\item Maximum displacement over an anatomical region.
+\item Spatial distribution of registration uncertainty.
+\item Selection of a minimax registration motor.
+\end{itemize}
+
+These three problems form a coherent sequence.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,box/.style={align=center,fill=sea!7,draw=sea!60,text=ink,inner sep=6pt,minimum width=5.3cm},arr/.style={ink,-Stealth}]
+\node[box] (m) at (-3.6,0){MRI scan};
+\node[box] (c) at (3.6,0){CT scan};
+\foreach \i in {m,c}{
+\node[box] (\i obj) at ([yshift=-1.4cm]\i.center){Geometric objects\\with uncertainties};
+\draw[arr](\i)--(\i obj);}
+\node[box] (h) at (0,-3.05){Correspondence hypotheses};
+\draw[ink](mobj.south)--(-3.6,-2.25)-|(cobj.south);
+\draw[arr](0,-2.25)--(h);
+\node[box] (a) at (0,-4.3){Admissible motors};
+\draw[arr](h)--(a);
+\node[box] (mm) at (-3.6,-5.85){Minimax motor};
+\node[box] (err) at (3.6,-5.85){Spatial error bounds};
+\foreach \b in {mm,err}{\draw[arr](a.south)--(0,-5.05)-|(\b.north);}
+\node[box,fill=ink,text=white] (reg) at (0,-7.6){Registered medical images\\with uncertainty estimates};
+\draw[ink](mm.south)--(-3.6,-6.58)-|(err.south);
+\draw[arr](0,-6.58)--(reg);
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+
+\section{10. Possible dissertation titles}
+
+Depending on which aspect you wish to emphasize, I would consider the following formulations.
+
+\subsubsection{Option 1 — Emphasis on geometric algebra}
+
+\textbf{Rigid Registration of Medical Images Using Projective Geometric Algebra under Bounded Measurement Uncertainty}
+
+\subsubsection{Option 2 — Emphasis on correspondence}
+
+\textbf{Registration of Partially Corresponding Geometric Objects in Multimodal Medical Images Using Projective Geometric Algebra}
+
+\subsubsection{Option 3 — Emphasis on registration accuracy}
+
+\textbf{Estimation of Spatial Registration Error Bounds in Multimodal Medical Imaging Using Projective Geometric Algebra}
+
+\subsubsection{Option 4 — Combined formulation}
+
+\textbf{Rigid Registration of Multimodal Medical Images Using Projective Geometric Algebra with Partial Correspondence and Bounded Uncertainty}
+
+I currently prefer the fourth formulation. It includes the geometric framework, the medical motivation and two explicit mathematical problems.
+
+\section{11. How I would demonstrate that the method works}
+
+You previously emphasized that your objective is to develop a new direction and demonstrate it on several examples. We can organize the experimental work accordingly.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{.41\linewidth}Y@{}}
+\toprule
+\textbf{Experiment} & \textbf{Research question} \\
+\midrule
+Two lines in 2D & Can we derive the registration motor analytically? \\
+Two uncertain lines in 2D & Can we determine the complete admissible motor set? \\
+Two source lines and three target lines & Can we handle ambiguous correspondence? \\
+Finite line segments & Can we resolve the positional degeneracy of infinite lines? \\
+Uncertain points generating lines & Can we propagate measurement uncertainty through PGA operations? \\
+Mixed points, lines and planes in 3D & Can we combine heterogeneous constraints? \\
+Synthetic MRI/CT phantom & Do computed bounds contain the known true registration error? \\
+Actual paired MRI/CT scans & Can the formulation be applied to anatomical structures? \\
+\bottomrule
+\end{tabularx}\par}
+
+\clearpage
+
+For real image experiments, one possible source is the Vanderbilt Retrospective Image Registration Evaluation project, which provides CT–MR image datasets. Its original reference transformations remain sequestered, and the previous evaluation service is no longer maintained, so independent validation would require additional arrangements or annotations.
+
+\href{https://rire.insight-journal.org/}{Retrospective Image Registration Evaluation Project}
+
+I would give particular importance to synthetic and physical phantom experiments because they allow us to establish known transformations and test the validity of our calculated error bounds.
+
+\section{12. My recommendation for our immediate next mathematical investigation}
+
+I would return to the modified example from Section 2 of this response.
+
+We already have the mathematical machinery necessary to begin:
+
+\begin{itemize}
+\item Lengyel's planar line bivectors.
+\item The planar motor.
+\item The geometric antiproduct.
+\item Angular and positional constraints.
+\item The minimax formulation.
+\end{itemize}
+
+Now introduce \textbf{two source lines and three target lines}, with one unknown correspondence.
+
+Initially, we can restrict ourselves to rotations. Then introduce translations and positional uncertainty.
+
+The resulting problem may produce several disconnected regions in motor coefficient space. We can investigate their geometry, their intersections and the spatial error resulting from their ambiguity.
+
+Of all the proposed modifications, I believe \textbf{the propagation of correspondence ambiguity into worst-case anatomical registration error} is the most interesting direction to investigate first.
+
+It extends our existing mathematics naturally, has a clear medical motivation, leads to nontrivial analytical examples even in two dimensions, and provides a more distinctive research question than estimating a single motor between two known sets of geometric objects.
+\end{document}

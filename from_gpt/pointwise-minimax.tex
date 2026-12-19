@@ -1,0 +1,329 @@
+% Keep pointwise-minimax-map.png beside this file. Compile with latexmk -pdf pointwise-minimax.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage{dsfont,accents}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{microtype,booktabs,tabularx,enumitem,tikz,fancyhdr,titlesec}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{153451}
+\definecolor{teal}{HTML}{006960}
+\definecolor{orange}{HTML}{A14319}
+\definecolor{mist}{HTML}{EDF6F4}
+\definecolor{slate}{HTML}{405B70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Pointwise minimax registration with three lines},
+ pdfsubject={Minimax bounds on target registration error}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}MRI / CT\quad\textbar\quad RIGID REGISTRATION}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\rightmark}}
+\fancyfoot[L]{\small\sffamily\color{slate}Dissertation research notes\quad\textbullet\quad Three lines in the plane}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.075}
+\raggedbottom
+\setlist{leftmargin=1.5em,topsep=3pt,itemsep=3pt,parsep=1pt}
+\renewcommand{\arraystretch}{1.23}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\newcommand{\pagehead}[2]{\clearpage\markright{#1}\section{#2}}
+\setcounter{secnumdepth}{0}
+\newcommand{\step}[1]{\subsection*{#1}}
+\newcommand{\aside}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textcolor{teal}{\sffamily\bfseries #1}\enspace #2}}\par\endgroup}
+\newcommand{\source}[1]{\par\smallskip{\small\color{slate}#1\par}}
+\newcommand{\e}{\mathbf e}
+\newcommand{\vol}{\mathds{1}}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\p}{\mathbf p}
+\newcommand{\g}{\mathbf g}
+\newcommand{\h}{\mathbf h}
+\newcommand{\M}{\mathcal M}
+\newcommand{\F}{\mathcal F}
+\newcommand{\act}{\mathcal T}
+\newcommand{\arv}[1]{\underaccent{\sim}{#1}}
+% Lengyel's geometric antiproduct. A dot sits inside the upper part of the vee.
+\newcommand{\gapmark}[2]{\ooalign{\hfil$#1\vee$\hfil\cr
+\hfil\raisebox{.17ex}{$#1\cdot$}\hfil\cr}}
+\newcommand{\gap}{\mathbin{\mathpalette\gapmark\relax}}
+\newcommand{\LS}{\mathrm{LS}}
+\newcommand{\MM}{\mathrm{MM}}
+
+
+\newcommand{\Row}[1]{\textsf{\bfseries #1}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\rr}{\boldsymbol r}
+\newcommand{\ssv}{\boldsymbol s}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Rot}{\mathsf R}
+\newcommand{\J}{\mathsf J}
+
+\newcommand{\cc}{\mathbf c}
+\newcommand{\ttv}{\mathbf t}
+\newcommand{\yy}{\mathbf y}
+\newcommand{\scatterdisk}[7]{%
+ \begin{scope}[shift={(#1,0)}]
+ \node[font=\sffamily\bfseries\large,navy] at (0,3.59) {Target #2};
+ \filldraw[draw=teal,fill=mist,thick] (0,0) circle[radius=#3];
+ \foreach \sample in {0,...,250}{
+   \pgfmathsetmacro{\angle}{\sample/50}
+   \begin{scope}[rotate around={\angle:(#4,#5)}]
+   \fill[teal!24] \lowpoly -- cycle;
+   \end{scope}}
+ \draw[slate,line width=.6pt] \lowpoly --cycle;
+ \draw[slate,line width=.6pt] \highpoly --cycle;
+ \draw[orange,densely dashed,line width=.95pt] (#6,#7)--({-(#6)},{-(#7)});
+ \foreach \pt in \lowdots{\fill[slate] \pt circle[radius=1.6pt];}
+ \foreach \pt in \highdots{\fill[slate] \pt circle[radius=1.6pt];}
+ \filldraw[draw=white,fill=orange,line width=.8pt] (#6,#7) circle[radius=3.2pt];
+ \filldraw[draw=white,fill=orange,line width=.8pt] ({-(#6)},{-(#7)}) circle[radius=3.2pt];
+ \filldraw[draw=white,fill=navy,line width=.8pt] (0,0) circle[radius=3.1pt];
+ \node[font=\sffamily\small,teal] at (0,-3.60){Radius #3 mm};
+ \end{scope}}
+\newcommand{\twodisks}{%
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\def\lowpoly{(2.339751,0.785933)--(1.998329,0.444512)--(1.998329,-1.135387)--(2.056908,-1.193966)--(2.398329,-0.852544)--(2.398329,0.727355)}
+\def\highpoly{(-2.087964,1.222423)--(-2.398329,0.852544)--(-2.260632,-0.721343)--(-2.197171,-0.774593)--(-1.886806,-0.404714)--(-2.024503,1.169173)}
+\def\lowdots{(2.339751,0.785933),(1.998329,0.444512),(1.998329,-1.135387),(2.056908,-1.193966),(2.398329,-0.852544),(2.398329,0.727355)}
+\def\highdots{(-2.087964,1.222423),(-2.398329,0.852544),(-2.260632,-0.721343),(-2.197171,-0.774593),(-1.886806,-0.404714),(-2.024503,1.169173)}
+\scatterdisk{0}{A}{2.5454}{-4.872739}{-49.701491}{2.398329}{-.852544}
+\def\lowpoly{(-0.304306,3.137770)--(-0.645727,2.796348)--(-0.645727,1.216449)--(-0.587149,1.157871)--(-0.245727,1.499292)--(-0.245727,3.079191)}
+\def\highpoly{(0.413513,-1.140753)--(0.103148,-1.510632)--(0.240845,-3.084519)--(0.304306,-3.137770)--(0.614671,-2.767891)--(0.476974,-1.194004)}
+\def\lowdots{(-0.304306,3.137770),(-0.645727,2.796348),(-0.645727,1.216449),(-0.587149,1.157871),(-0.245727,1.499292),(-0.245727,3.079191)}
+\def\highdots{(0.413513,-1.140753),(0.103148,-1.510632),(0.240845,-3.084519),(0.304306,-3.137770),(0.614671,-2.767891),(0.476974,-1.194004)}
+\scatterdisk{7.6}{B}{3.1525}{49.051747}{9.218888}{-.304306}{3.137770}
+\end{tikzpicture}}
+
+\begin{document}
+\markright{Pointwise minimax registration}
+\section{How accurately can we place each target?}
+The previous map evaluated the same registration everywhere. Now we choose the registration separately for each target. The line measurements, tolerances and possible true motions stay the same. We measure target registration error (TRE) by the distance between the predicted and true positions in the second scan.
+
+\step{Three targets in the first scan}
+The origin is the intersection of the measured lines. Target A lies 40 millimetres (mm) to the right and 30 mm above it. Target B lies 40 mm to the left and 30 mm above it. Both are 50 mm from the origin. The original motor rotates by 47.5 degrees with zero translation.
+
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\Row{Target}&\Row{Original bound}&\Row{Pointwise minimax}&\Row{Reduction}\\
+\midrule
+Origin&1.0000 mm&\textbf{1.0000 mm}&0.0000 mm\\
+A&2.5576 mm&\textbf{2.5454 mm}&0.0123 mm\\
+B&3.1580 mm&\textbf{3.1525 mm}&0.0055 mm\\
+\bottomrule
+\end{tabularx}
+
+\step{A geometric lower bound that we can attain}
+For each target, the darker teal region shows its possible locations in the second scan. The outlined polygons correspond to rotations of 45 and 50 degrees. The two orange points are possible true locations. Every prediction has to cover both. Even the best prediction must allow an error of at least half their separation.
+
+\begin{center}\twodisks\end{center}
+For each target separately, we can reach the blue midpoint with an admissible motor. The disk covers every possible location. Both panels use the same scale, each centred on its own prediction.
+
+\aside{Can one rigid registration attain both minima?}{The two unique optimal predictions are 79.8715 mm apart. The source targets are 80 mm apart. A rigid motor preserves distance, so it cannot deliver both predictions. Page 5 gives a single motor that minimizes the largest error over all three targets.}
+
+\source{All numerical results use unrounded inputs. Reductions are rounded after subtraction. These deterministic bounds assume a rigid true motion satisfying all three observations.}
+
+\pagehead{Model and objective}{1. Hold one source point fixed}
+\step{Admissible rigid motions}
+Each measured line passes through its scan's origin. Take the matches as known and the lines as unoriented. Measure directions counterclockwise from the positive horizontal axis. Each bound applies to the pair of observations. The offset measures the perpendicular distance of the transformed source line from the second origin.
+
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\Row{Line}&\Row{First scan}&\Row{Second scan}&\Row{Angular bound}&\Row{Offset bound}\\
+\midrule
+First&0 degrees&45 degrees&5 degrees&0.6 mm\\
+Second&90 degrees&138 degrees&3 degrees&0.8 mm\\
+Third&45 degrees&92.5 degrees&3 degrees&0.2 mm\\
+\bottomrule
+\end{tabularx}
+
+On the branch between 0 and 90 degrees, the three permitted intervals run from 40 to 50, from 45 to 51 and from 44.5 to 50.5 degrees. Their overlap runs from 45 to 50 degrees.
+
+Let \(\beta\) denote an admissible rotation. Write \(\Rot\) for the operation rotating a coordinate pair counterclockwise about the origin by the angle in its subscript. The degree sign indicates degrees. Let \(\p\) be a weight-one source point and \(\rr\) its coordinate pair. Write \(\ttv\) for the image of the origin in second-scan coordinates and \(\ssv\) for the same translation expressed along the rotated source axes. Its horizontal and vertical components are \(a\) and \(b\).
+
+Throughout, coordinates are numerical values in mm. Parentheses group terms, enclose inputs or list horizontal then vertical coordinates. Equality identifies equal quantities. A minus sign negates or subtracts, and addition of pairs combines matching components. A rotation followed by a pair denotes applying the rotation to the pair.
+\[
+\ssv=(a,b)=\Rot_{-\beta}\ttv,\qquad
+\Rot_\beta\rr+\ttv=\Rot_\beta(\rr+\ssv).
+\]
+The three offset tests use the projections onto the source normals. Vertical bars return absolute value, a fraction divides its numerator by its denominator and a square root returns the nonnegative root. The symbol \(\le\) means at most.
+\[
+ |b|\le 0.6,\qquad |a|\le 0.8,\qquad \frac{|b-a|}{\sqrt{2}}\le 0.2.
+\]
+
+\step{Choose a motor after choosing the target}
+Write \(\F\) with subscript 3 for the set of unitized planar motors satisfying all three pairs of tests. Let \(\Q\) be a candidate motor and \(\PP\) a possible true motor. The function \(\act\) takes a point and returns its image under the subscripted motor. Lengyel's dotted vee takes two multivectors and returns their geometric antiproduct. A lower tilde takes a motor to its antireverse, negating its vector part and keeping its antiscalar part.
+\[
+\act_{\Q}(\p)=\Q\gap\p\gap\arv{\Q}.
+\]
+Let \(d\) return Euclidean distance between two weight-one points. The symbol \(\in\) means belongs to. The maximum and minimum return the largest and smallest attained values over their indicated motors. Let \(M\) with subscript 3 take a source point and return its smallest worst-case TRE under these three correspondences.
+\[
+\boxed{M_3(\p)=\min_{\Q\in\F_3}\ \max_{\PP\in\F_3}
+d\bigl(\act_{\Q}(\p),\act_{\PP}(\p)\bigr).}
+\]
+The outer minimum chooses the candidate separately at each point. The extrema exist because the feasible shifts and angles form a closed, bounded set and the distance is continuous.
+
+\pagehead{Constructing the predictions}{2. Find two extreme images of each target}
+\step{The origin}
+No allowed translation is longer than 1 mm. At a fixed rotation, the shifts \((0.8,0.6)\) and \((-0.8,-0.6)\) both satisfy the three tests and give images 2 mm apart. Any prediction is at least 1 mm from one of them. Zero translation attains that bound for every allowed rotation. The minimax prediction is the second origin.
+
+\step{Which pair determines the answer at A and B?}
+The shifts form a hexagon. Let \(\V\) with subscript 3 denote its vertex set. Braces list elements, the paired sign includes a vector and its negative, and juxtaposition of numbers multiplies them. Intersecting the diagonal strip with the rectangle gives
+\[
+\V_3=\{\,\pm(0.8,0.6),\ \pm(0.6-0.2\sqrt{2},0.6),\
+                    \pm(0.8,0.8-0.2\sqrt{2})\,\}.
+\]
+Apply each of the six shifts at both extreme angles, giving twelve images. Compare their pairwise distances. The table shows the most widely separated pair at each target. Let \(u\) denote the horizontal coordinate where the diagonal strip cuts the top edge, so \(u=0.6-0.2\sqrt{2}\). Write \(\yy\) for a selected second-scan image of the current target. A subscript in degrees records the rotation that produced it. The symbol \(\approx\) indicates an approximation.
+\begin{center}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+\Row{Target}&\Row{Angle}&\Row{Selected shift \(\ssv\)}&\Row{Image in the second scan (mm)}\\
+\midrule
+A&45 degrees&\((-u,-0.6)\)&\(\yy_{45\dg}\approx(7.27107,48.84895)\)\\
+ &50 degrees&\((u,0.6)\)&\(\yy_{50\dg}\approx(2.47441,50.55404)\)\\
+\addlinespace
+B&45 degrees&\((0.8,0.6)\)&\(\yy_{45\dg}\approx(-49.35605,-6.08112)\)\\
+ &50 degrees&\((-0.8,-0.6)\)&\(\yy_{50\dg}\approx(-48.74744,-12.35666)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, A's first image is \(\Rot_{45\dg}\bigl((40,30)+(-u,-0.6)\bigr)\). Both images in a pair are admissible. Page 4 checks all other possibilities, including the angles in between.
+
+\step{Take the midpoint and half the separation}
+For the target currently under consideration let \(\cc\) be the midpoint and \(\rho\) half the distance. Double bars return the Euclidean length of a pair. Dividing a pair by a number divides both components. Subscripts A and B on points, midpoints and radii specify the target.
+\[
+\cc=\frac{\yy_{45\dg}+\yy_{50\dg}}{2},\qquad
+\rho=\frac{\|\yy_{45\dg}-\yy_{50\dg}\|}{2}.
+\]
+\[
+\begin{aligned}
+\cc_A&\approx(4.87274,49.70149),&\rho_A&\approx 2.545352\mm,\\
+\cc_B&\approx(-49.05175,-9.21889),&\rho_B&\approx 3.152491\mm.
+\end{aligned}
+\]
+If a prediction were closer than half the separation to both images, the path through it would be shorter than the straight segment between them. This contradicts the triangle inequality. The only prediction within half the separation of both images is their midpoint.
+
+\aside{What remains to prove?}{The pair alone gives a lower bound. We must exhibit an admissible motor reaching the midpoint and verify that every possible true image fits inside the proposed disk.}
+
+\pagehead{Verification}{3. Prove that the lower bounds are attainable}
+\step{First check that the midpoint is reachable}
+Keep the original rotation of 47.5 degrees. To reach the midpoint, subtract the rotated target from it, then express that translation along the rotated axes.
+\[
+\ttv=\cc-\Rot_{47.5\dg}\rr,\qquad \ssv=\Rot_{-47.5\dg}\ttv.
+\]
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\Row{Target}&\Row{Second-scan translation \(\ttv\) (mm)}&\Row{Shift \(\ssv\) in rotated axes (mm)}\\
+\midrule
+A&\((-0.032550,-0.057309)\)&\((-0.064243,-0.014719)\)\\
+B&\((0.090181,0.004499)\)&\((0.064243,-0.063449)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three perpendicular offsets are 0.01472, 0.06424 and 0.03502 mm at A. At B they are 0.06345, 0.06424 and 0.09029 mm. All are strictly below the respective limits of 0.6, 0.8 and 0.2 mm. Both proposed motors are admissible.
+
+\step{Then check every possible true image}
+\textbf{Translations.} At any fixed rotation, each allowed image is a weighted average of the six vertex images with nonnegative weights summing to one. A disk containing the vertices' images contains all such averages.
+
+\textbf{Rotations.} Each vertex traces a circular arc about the second origin. At fixed radii, distance increases with angular separation up to 180 degrees. The farthest point from the proposed midpoint is therefore an endpoint unless the arc reaches the direction opposite the midpoint.
+
+For A and B, the chord for 2.5 degrees at radius 50 mm is under 2.182 mm. The shift adds at most 1 mm and the midpoint is within 0.1 mm of the original prediction. Hence every image lies within 3.282 mm of the midpoint. Opposite directions would require at least 98.9 mm, since the image and midpoint are at least 49 and 49.9 mm from the origin. Only the endpoints need testing.
+
+\step{Distances from the proposed midpoints in mm}
+Let \(v\) be the vertical coordinate where the strip cuts the right edge, so \(v=0.8-0.2\sqrt{2}\). Bold entries attain the proposed radius.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\Row{True shift}&\Row{A at 45 degrees}&\Row{A at 50 degrees}&\Row{B at 45 degrees}&\Row{B at 50 degrees}\\
+\midrule
+\((0.8,0.6)\)    &2.468223&2.419486&\textbf{3.152491}&1.213388\\
+\((u,0.6)\)      &2.047171&\textbf{2.545352}&2.869935&1.514150\\
+\((0.8,v)\)      &2.506198&2.337857&3.088980&1.285748\\
+\((-0.8,-0.6)\)  &2.378324&2.329711&1.298233&\textbf{3.152491}\\
+\((-u,-0.6)\)    &\textbf{2.545352}&1.929722&1.519295&2.835320\\
+\((-0.8,-v)\)    &2.298352&2.372929&1.377212&3.093908\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both disks cover every possible image, so their radii are optimal. Each midpoint is unique. Several motors attain it, since the strict offset margins allow small changes in rotation compensated by translation.
+
+\pagehead{Planar motors}{4. Recover the motors and choose one for the scan}
+\step{Write the solution in Lengyel's basis}
+Denote the two planar direction basis vectors by \(\e_1,\e_2\) and the origin by \(\e_3\). Numerical subscripts label the basis. The double-struck one denotes the unit antiscalar with ordered indices 321. Let \(Q_x,Q_y,Q_z,Q_w\) denote the four real coefficients of a unitized motor in that order. The letters in the subscripts label coefficients. Juxtaposition with a basis element multiplies it by a scalar.
+\[
+ \Q=Q_x\e_1+Q_y\e_2+Q_z\e_3+Q_w\vol.
+\]
+Let \(t_x,t_y\) denote the horizontal and vertical components of the physical translation \(\ttv\). Sine and cosine return the vertical and horizontal components on the unit circle for their input angle. For a 47.5 degree rotation we use the positive half-angle representative. Lengyel's matrix gives the translation in its last column.
+\[
+\begin{aligned}
+ Q_z&=\sin(23.75\dg), & Q_w&=\cos(23.75\dg),\\
+ t_x&=2(Q_x Q_z+Q_y Q_w),& t_y&=2(Q_y Q_z-Q_x Q_w).
+\end{aligned}
+\]
+To recover the first two coefficients, solve the last two equations. The squares of the half-angle sine and cosine sum to one.
+\[
+\boxed{ Q_x=\frac{Q_z t_x-Q_w t_y}{2},\qquad Q_y=\frac{Q_w t_x+Q_z t_y}{2}.}
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\Row{Optimized for}&\(Q_x\)&\(Q_y\)&\(Q_z\)&\(Q_w\)\\
+\midrule
+Origin&0&0&0.40274669&0.91531148\\
+A&0.01967308&$-0.02643703$&0.40274669&0.91531148\\
+B&0.01610095&0.04217798&0.40274669&0.91531148\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table gives one representative per target. Use the unrounded expressions for calculation.
+
+\step{Apply each motor to all three targets}
+Each row below holds the reported motor fixed. Each column gives the largest possible error at one target, in mm. The last column takes the largest value in that row.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\Row{Reported motor}&\Row{Origin}&\Row{A}&\Row{B}&\Row{Worst of three}\\
+\midrule
+Original&\textbf{1.0000}&2.5576&3.1580&3.1580\\
+Optimized for A&1.0616&\textbf{2.5454}&3.2047&3.2047\\
+Optimized for B&1.0211&2.6422&\textbf{3.1525}&\textbf{3.1525}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\aside{One motor for these three targets.}{Every motor incurs at least B's minimax error at B. The last row attains this lower bound for the largest of the three errors. This proves optimality over all admissible motors, even though the table lists only three.}
+
+The objective changes again if we protect every point in the disk of radius 50 mm. The original motor remains minimax for that disk, with a bound of 3.1815 mm, as derived in the preceding spatial TRE note.
+
+\source{Eric Lengyel, \emph{Projective Geometric Algebra Illuminated} (2024), pp. 107, 111 and 165--167, especially Eqs. (3.199) and (3.201). The bounded line model and minimax results here are our derivations.}
+
+\pagehead{Spatial results}{5. Repeat the optimization across the map}
+Both panels use first-scan coordinates in mm, increasing rightward and upward. The left gives the minimax bound at each target. The right gives the original bound minus this minimum. Note the different scales.
+\begin{center}
+\includegraphics[width=\linewidth]{pointwise-minimax-map.png}
+\end{center}
+
+\step{How the grid was checked}
+The grid contains 14,641 points at 1 mm intervals from negative 60 to positive 60 mm along each axis. At each point the solver performs three checks.
+\begin{enumerate}
+\item \textbf{Find a lower bound.} Form the twelve images at the extreme rotations. Test the disks with a pair of images as diameter. If none covers all twelve, test the circles through triples whose centre lies in their triangle. A covering disk of either kind is minimal. For a triple, moving the centre cannot shorten all three distances because the centre is a weighted average of the three contacts.
+\item \textbf{Check all angles.} For each vertex, test both ends of its arc and the opposite direction if it belongs to the arc. When the proposed centre is the origin the distance is constant along the arc. The largest distance across the six arcs is the full worst-case error for that prediction.
+\item \textbf{Check realizability.} Recover the translation at 47.5 degrees and test all offsets. Every site passed. The lower bound and full worst-case error agreed within one trillionth of a millimetre in floating-point arithmetic.
+\end{enumerate}
+
+A pair sufficed at 13,415 sites. The other 1,226 required three contacts. For example, move A 5 mm to the left. Half the largest separation of the twelve images is 2.3460 mm. A third image is 2.4024 mm from that pair's midpoint. Moving the centre to balance all three gives a minimax radius of 2.3477 mm.
+
+\aside{Interpretation.}{The left panel gives the best bound available if one target is chosen in advance. For a scan registered once, report the error map of the motor actually used.}
+
+\source{The largest reduction on this grid was 0.0198 mm. The results describe the assumed tolerances and carry no clinical calibration.}
+\end{document}

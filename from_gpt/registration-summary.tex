@@ -1,0 +1,616 @@
+% Standalone document. Compile with latexmk -pdf registration-summary.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage{dsfont,accents}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{microtype,booktabs,tabularx,enumitem,tikz,fancyhdr,titlesec}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{153451}
+\definecolor{teal}{HTML}{006960}
+\definecolor{orange}{HTML}{A14319}
+\definecolor{mist}{HTML}{EDF6F4}
+\definecolor{slate}{HTML}{405B70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Two-line registration in Lengyel's projective geometric algebra},
+ pdfsubject={Least squares, admissible motors and target registration error}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}MRI / CT\quad\textbar\quad RIGID REGISTRATION}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\rightmark}}
+\fancyfoot[L]{\small\sffamily\color{slate}Dissertation research notes\quad\textbullet\quad Planar case}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.075}
+\raggedbottom
+\setlist{leftmargin=1.5em,topsep=3pt,itemsep=3pt,parsep=1pt}
+\renewcommand{\arraystretch}{1.23}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\newcommand{\pagehead}[2]{\clearpage\markright{#1}\section{#2}}
+\setcounter{secnumdepth}{0}
+\newcommand{\step}[1]{\subsection*{#1}}
+\newcommand{\aside}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textcolor{teal}{\sffamily\bfseries #1}\enspace #2}}\par\endgroup}
+\newcommand{\source}[1]{\par\smallskip{\small\color{slate}#1\par}}
+\newcommand{\e}{\mathbf e}
+\newcommand{\vol}{\mathds{1}}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\p}{\mathbf p}
+\newcommand{\g}{\mathbf g}
+\newcommand{\h}{\mathbf h}
+\newcommand{\M}{\mathcal M}
+\newcommand{\F}{\mathcal F}
+\newcommand{\act}{\mathcal T}
+\newcommand{\arv}[1]{\underaccent{\sim}{#1}}
+% Lengyel's geometric antiproduct. A dot sits inside the upper part of the vee.
+\newcommand{\gapmark}[2]{\ooalign{\hfil$#1\vee$\hfil\cr
+\hfil\raisebox{.17ex}{$#1\cdot$}\hfil\cr}}
+\newcommand{\gap}{\mathbin{\mathpalette\gapmark\relax}}
+\newcommand{\LS}{\mathrm{LS}}
+\newcommand{\MM}{\mathrm{MM}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\degc}{^{\circ}}
+\newcommand{\Row}[1]{\textsf{\bfseries #1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\begin{document}
+\markright{Overview}
+\pdfbookmark[1]{Overview}{overview}
+{\color{navy}\sffamily\bfseries\fontsize{25}{28}\selectfont Two-line registration in Lengyel's\\projective geometric algebra\par}
+{\large\sffamily\color{teal}Least squares, minimax estimation and target registration error\par}
+
+\textbf{How far could the registered position of a target be from its true position?}
+Suppose an MRI scan identifies a target and a CT scan provides the coordinate system in which we want to locate it. We estimate one rigid motion from two pairs of measured lines. The target plays no part in fitting those lines.
+
+\step{One geometry, two questions}
+We use the degree sign for angles measured counterclockwise from the positive horizontal axis. Distances use millimetres (mm). Each colour identifies the same feature in the two scans. A motor represents a rotation and a translation together.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\foreach \shift/\a/\b/\name in {0/0/90/First scan,8/45/138/Second scan}{
+\begin{scope}[shift={(\shift,0)}]
+\draw[slate!40,densely dashed] (-2.1,0)--(2.1,0) (0,-1.63)--(0,1.63);
+\draw[teal,very thick] (\a:-1.64)--(\a:1.64);
+\draw[orange,very thick] (\b:-1.64)--(\b:1.64);
+\fill[navy] (0,0) circle (2pt);
+\node[navy,font=\sffamily\bfseries] at (0,-2.02) {\name};
+\end{scope}}
+\node[teal] at (1.44,.31) {0\textdegree};
+\node[orange] at (.44,1.4) {90\textdegree};
+\node[teal] at (9.65,1.2) {45\textdegree};
+\node[orange] at (6.23,1.18) {138\textdegree};
+\draw[navy,-{Stealth},thick] (2.65,0)--(5.35,0) node[midway,above]{one motor};
+\end{tikzpicture}
+\end{center}
+
+The source lines are perpendicular. The two target directions differ by 93 degrees. A rotation preserves angles, so no rigid motion aligns both measured pairs exactly. The first pair suggests a rotation of 45 degrees and the second suggests 48 degrees.
+
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\Row{Correspondence}&\Row{Indicated rotation}&\Row{Angular bound}&\Row{Position bound}\\
+\midrule
+First line&45\textdegree&5\textdegree&0.6 mm\\
+Second line&48\textdegree&3\textdegree&0.8 mm\\
+\bottomrule
+\end{tabularx}
+
+\aside{Least squares chooses 46.5 degrees.}{This motor minimizes the sum of the squared differences between corresponding line coefficients. Both angular residuals have magnitude 1.5 degrees.}
+
+\aside{Minimax chooses 47.5 degrees.}{The greatest admissible rotation error is then 2.5 degrees. Over a disk of radius 50 mm, including the position bounds above, the sharp worst-case displacement is about 3.1815 mm.}
+
+\textbf{A simpler starting case.} If the second target direction were 135 degrees, both lines would indicate 45 degrees. The bounds would restrict the rotation to 42 through 48 degrees. Both methods would select 45 degrees, with a worst-case angular error of 3 degrees. Changing the second measurement to 138 degrees makes the two criteria visibly different.
+
+\source{Reading guide\quad Pages 2--4 develop the shared algebra. Pages 5--6 solve least squares. Pages 7--10 derive the minimax estimate and spatial bound. Pages 11--14 cover a nonzero translation, uncertain matches, medical interpretation and sources.}
+
+\pagehead{Shared geometry}{Representing the four measured lines}
+\step{1. Choose the two coordinate origins}
+Place each origin at the measured intersection in its own scan. Keep the original axis directions. The estimated motion now describes the displacement remaining after this change of coordinates. Page 11 restores the original origins.
+
+\step{2. Define the planar basis}
+Bold letters denote multivectors. The vectors \(\e_1\) and \(\e_2\) represent the horizontal and vertical ideal directions. The vector \(\e_3\) represents the origin. Numeric subscripts on basis elements specify their order. The wedge \(\wedge\) takes two multivectors and returns their exterior product. The double-struck one \(\vol\) is the unit antiscalar. Equality means that the two expressions represent the same quantity.
+\[
+\e_{23}=\e_2\wedge\e_3,\quad
+\e_{31}=\e_3\wedge\e_1,\quad
+\e_{12}=\e_1\wedge\e_2,\quad
+\vol=\e_{321}=\e_3\wedge\e_2\wedge\e_1 .
+\]
+The order 321 matters for the sign of a positive rotation. We use the abbreviation PGA for projective geometric algebra.
+
+\step{3. Encode a point and a line}
+Write \(\p\) for a finite point of weight one, with horizontal and vertical coordinates \(p_x,p_y\). Write \(\g\) for a unitized line. Its first two coefficients \(g_x,g_y\) are the horizontal and vertical components of a unit normal. Its last coefficient \(g_z\) is the signed constant in the line equation. The labels \(x,y,z\) select coefficients. We use numerical coordinates in millimetres throughout.
+
+Juxtaposition multiplies numbers or scales a multivector. A plus sign adds, a minus sign subtracts or negates, and a superscript 2 squares a number. Parentheses group terms, enclose function inputs or list ordered coordinates.
+\begin{align}
+\p &= p_x\e_1+p_y\e_2+\e_3,\\
+\g &= g_x\e_{23}+g_y\e_{31}+g_z\e_{12},\qquad g_x^2+g_y^2=1.
+\end{align}
+The point lies on the line precisely when \(g_xp_x+g_yp_y+g_z=0\).
+
+\step{4. Convert the measured directions to bivectors}
+Let \(\theta\) be a line direction. The functions \(\cos\) and \(\sin\) return the horizontal and vertical unit-circle coordinates of an angle. A normal obtained by turning the direction counterclockwise by a quarter turn is \((-\sin\theta,\cos\theta)\).
+
+Use \(\g_i\) for source lines and \(\h_i\) for target lines. The index \(i\) identifies pair 1 or 2. Both measured intersections are at their local origins, so all four constant coefficients vanish.
+\begin{align}
+\g_1&=\e_{31}, &\h_1&=-\sin45\degc\,\e_{23}+\cos45\degc\,\e_{31},\\
+\g_2&=-\e_{23}, &\h_2&=-\sin138\degc\,\e_{23}+\cos138\degc\,\e_{31}.
+\end{align}
+\source{Lengyel, pp. 107, 109--110, Eqs. (2.173)--(2.174) and Tables 2.33 and 2.35. The source and target labels belong to this example.}
+
+\pagehead{Shared geometry}{A motor that acts on points and lines}
+\step{1. Represent the unknown rigid motion}
+Write \(\Q\) for a unitized motor. Its four real coefficients \(Q_x,Q_y,Q_z,Q_w\) multiply the three basis vectors and the unit antiscalar in that order. The label \(w\) selects the antiscalar coefficient. Write \(\alpha\) for the physical rotation and \(\phi\) for its half-angle. A fraction or slash divides its numerator by its denominator.
+\begin{align}
+\Q&=Q_x\e_1+Q_y\e_2+Q_z\e_3+Q_w\vol, &
+Q_z^2+Q_w^2&=1, \label{eq:motor}\\
+\phi&=\alpha/2, &Q_z&=\sin\phi,\qquad Q_w=\cos\phi .
+\end{align}
+
+\textbf{Branch assumption.} We treat lines as unoriented and assume prior information places the physical rotation between 0 and 90 degrees, inclusive. We use the motor representative with positive \(Q_w\). The opposite sign of the entire motor represents the same motion. Without a branch assumption, a half-turn preserves both source lines as sets and can move a target to the opposite side of the origin.
+
+\step{2. Apply Lengyel's sandwich antiproduct}
+The dotted vee \(\gap\) takes two multivectors and returns their geometric antiproduct in the indicated order. The tilde underneath a multivector denotes antireversion. On this motor it negates the vector coefficients and retains the antiscalar coefficient.
+\begin{equation}
+\arv{\Q}=-Q_x\e_1-Q_y\e_2-Q_z\e_3+Q_w\vol .
+\end{equation}
+Let \(\mathbf u\) stand for a point or a line. For any unitized motor, the map \(\act\) subscripted by that motor takes the object as input and returns its rigidly transformed image. In particular,
+\begin{equation}
+\act_{\Q}(\mathbf u)=\Q\gap\mathbf u\gap\arv{\Q}.
+\label{eq:action}
+\end{equation}
+
+\step{3. Recover the physical motion}
+Let \(C,S\) denote the cosine and sine of the physical rotation, and let \(t_x,t_y\) denote the physical displacement components of the local source origin. Applying the sandwich to a point gives
+\begin{align}
+C&=Q_w^2-Q_z^2=\cos\alpha, & S&=2Q_zQ_w=\sin\alpha,\\
+t_x&=2(Q_xQ_z+Q_yQ_w),&t_y&=2(Q_yQ_z-Q_xQ_w).\label{eq:translation}
+\end{align}
+\begin{equation}
+\act_{\Q}(\p)=(Cp_x-Sp_y+t_x)\e_1+(Sp_x+Cp_y+t_y)\e_2+\e_3.
+\label{eq:point}
+\end{equation}
+\aside{Translation check.}{For zero rotation, \(Q_z=0\) and \(Q_w=1\). The displacement is then \((2Q_y,-2Q_x)\). For example, setting \(Q_y=1\) and \(Q_x=0\) moves the origin 2 mm to the right.}
+\source{Lengyel, pp. 165--168, Eqs. (3.193)--(3.194), (3.198)--(3.201), (3.207) and Tables 3.11--3.12. The notation for the action is local to these notes.}
+
+
+\pagehead{Shared geometry}{Expanding the two line sandwiches}
+\step{1. Multiply the motor by the first line}
+Because the first source line is exactly \(\e_{31}\), we need only the column for this basis bivector in Lengyel's Table 3.11. The real number \(1\) is the ordinary scalar unit. The following four products explain the signs.
+\[
+\begin{aligned}
+\e_1\gap\e_{31}&=\e_{12}, & \e_2\gap\e_{31}&=-1,\\
+\e_3\gap\e_{31}&=-\e_{23}, & \vol\gap\e_{31}&=\e_{31}.
+\end{aligned}
+\]
+Multiply each entry by its motor coefficient and add. For the second line, use the column for \(\e_{23}\) and negate the result.
+\begin{align}
+\Q\gap\g_1&=-Q_y-Q_z\e_{23}+Q_w\e_{31}+Q_x\e_{12},\\
+\Q\gap\g_2&=\phantom{-}Q_x-Q_w\e_{23}-Q_z\e_{31}+Q_y\e_{12}.
+\end{align}
+
+\step{2. Multiply on the right by the antireverse}
+Let \(d_i\) denote the coefficient of \(\e_{12}\) in the transformed source line of pair \(i\). To see where the factor of two comes from, collect just that coefficient in the first sandwich. The scalar, first bivector, second bivector and last bivector give, in order,
+\[
+d_1=Q_yQ_z+Q_zQ_y+Q_wQ_x+Q_xQ_w.
+\]
+Collecting each basis coefficient gives the two transformed lines.
+\begin{equation}
+d_1=2(Q_xQ_w+Q_yQ_z),\qquad d_2=2(Q_yQ_w-Q_xQ_z).\label{eq:offsets}
+\end{equation}
+\begin{align}
+\act_{\Q}(\g_1)&=-S\e_{23}+C\e_{31}+d_1\e_{12},\label{eq:firstline}\\
+\act_{\Q}(\g_2)&=-C\e_{23}-S\e_{31}+d_2\e_{12}.\label{eq:secondline}
+\end{align}
+
+\step{3. Check the result geometrically}
+Both transformed lines must pass through the image of the source origin, whose coordinates are \((t_x,t_y)\). Inserting that point into the two line equations gives
+\begin{equation}
+d_1=St_x-Ct_y,\qquad d_2=Ct_x+St_y. \label{eq:fromt}
+\end{equation}
+These agree with Eq.~\eqref{eq:offsets} after using Eq.~\eqref{eq:translation}. At zero rotation, moving the origin 2 mm to the right leaves the horizontal line fixed and moves the vertical line to horizontal coordinate 2.
+
+\aside{A useful identity.}{The two source normals remain perpendicular and unit length. Squaring and adding either pair of expressions for the offsets cancels the mixed terms.}
+\begin{equation}
+d_1^2+d_2^2=t_x^2+t_y^2=4(Q_x^2+Q_y^2).
+\label{eq:identity}
+\end{equation}
+
+\pagehead{Least squares}{Least squares from six line coefficients}
+\step{1. Choose a discrepancy between two lines}
+Tingelstad and Egeland compare six coefficients per spatial line in Eq.~(3.8). We compare three per planar line, mapping scan one to scan two. The normals on page 2 differ by less than 90 degrees after transformation on our branch.
+
+Let \(\mathbf a,\mathbf b\) be two unitized line bivectors with coefficients \(a_x,a_y,a_z\) and \(b_x,b_y,b_z\) in the order used on page 2. Let \(\ell\) be a positive reference length, chosen here as 1 mm. The function \(D\) takes the two lines and returns their dimensionless sum of squared coordinate differences.
+\begin{equation}
+D(\mathbf a,\mathbf b)
+=(a_x-b_x)^2+(a_y-b_y)^2+
+\left(\frac{a_z-b_z}{\ell}\right)^2 .
+\label{eq:D}
+\end{equation}
+The reference length makes the positional term dimensionless and gives equal numerical weights here.
+
+\step{Shortest distance between two lines in the plane}
+Let \(d_{\mathrm{line}}\) take two unitized infinite lines and return their shortest Euclidean separation in mm. The subscript identifies the line inputs. Vertical bars return the absolute value of a number.
+\begin{equation*}
+d_{\mathrm{line}}(\mathbf a,\mathbf b)=
+\begin{cases}
+0 & \text{if the lines are nonparallel},\\
+|a_z-b_z| & \text{if their unit normals are equal},\\
+|a_z+b_z| & \text{if their unit normals are opposite}.
+\end{cases}
+\tag{19a}\label{eq:line-distance}
+\end{equation*}
+Nonparallel lines meet. For parallel lines, align the normals and subtract the constants. Reversing a normal reverses its constant too, giving the plus sign. Equation~\eqref{eq:D} retains angle and offset information even when the lines meet.
+
+\step{2. Write the optimization directly in PGA}
+Let \(\M\) be the set of all unitized motors on the chosen branch, with arbitrary translations. Let \(J\) take a motor and return half the total discrepancy. The subscript \(\LS\) marks a least-squares solution. The symbol \(\in\) means membership in a set. The operator \(\arg\min\) takes an objective and a domain, and returns the set of inputs attaining its smallest value. The expression below it specifies which motor may vary.
+\begin{align}
+J(\Q)&=\tfrac12 D\bigl(\Q\gap\g_1\gap\arv{\Q},\h_1\bigr)
+       +\tfrac12 D\bigl(\Q\gap\g_2\gap\arv{\Q},\h_2\bigr),\label{eq:ls}\\
+\Q_{\LS}&\in\underset{\Q\in\M}{\arg\min}\; J(\Q).
+\end{align}
+
+\step{3. Insert the measured and transformed coefficients}
+Inserting Eqs.~\eqref{eq:firstline} and \eqref{eq:secondline} gives one row per pair. The last term in each row measures the offset.
+\begin{equation}
+\begin{aligned}
+2J(\Q)={}&(S-\sin45\degc)^2+(C-\cos45\degc)^2+(d_1/\ell)^2\\
+ &+(C-\sin138\degc)^2+(S+\cos138\degc)^2+(d_2/\ell)^2 .
+\end{aligned}\label{eq:six}
+\end{equation}
+\aside{Check the last sign.}{The second transformed normal has vertical component \(-S\). Subtracting the measured vertical component gives \(-S-\cos138\degc\). Squaring removes the overall minus sign.}
+\source{The objective follows the coordinate comparison in Tingelstad and Egeland, Sect. 3.2, pp. 2039--2040. The choice of scale, origins and sign representatives is part of our planar adaptation.}
+
+\pagehead{Least squares}{Solving for the least-squares motor}
+\step{4. Eliminate translation}
+In Eq.~\eqref{eq:six}, only the two offsets depend on the translational coefficients. Equation~\eqref{eq:identity} makes their contribution to \(J\) equal to \(2(Q_x^2+Q_y^2)/\ell^2\). Both squares are nonnegative. For any rotation, the unique minimum occurs at
+\[
+Q_x=Q_y=0,\qquad t_x=t_y=0.
+\]
+This aligns the measured intersections. Any positive reference length gives the same minimum in this example.
+
+\step{5. Combine the angular terms}
+Let \(r_1,r_2\) be the signed angular discrepancies, measured as transformed direction minus target direction. The second source line starts at 90 degrees.
+\[
+r_1=\alpha-45\degc,\qquad r_2=\alpha+90\degc-138\degc=\alpha-48\degc.
+\]
+Two unit normals with angle difference \(r_1\) have squared coordinate difference \(2-2\cos r_1\), obtained by expanding the squares. The second pair gives the same expression with \(r_2\). After restoring the translation term, the cosine sum identity gives
+\begin{align}
+J(\Q)&=2-\cos r_1-\cos r_2+2(Q_x^2+Q_y^2)/\ell^2\\
+&=2-2\cos(1.5\degc)\cos(\alpha-46.5\degc)+2(Q_x^2+Q_y^2)/\ell^2 .
+\end{align}
+The constant cosine is positive. The remaining cosine reaches one at 46.5 degrees. By Eq.~\eqref{eq:motor} and the half-angle convention, the selected motor is
+\begin{equation}
+\boxed{\Q_{\LS}=\sin(23.25\degc)\e_3+\cos(23.25\degc)\vol.}
+\end{equation}
+
+\step{6. Check the fit against both observations}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\Row{Line}&\Row{Transformed}&\Row{Measured}&\Row{Signed discrepancy}\\
+\midrule
+First &46.5\textdegree&45\textdegree&positive 1.5\textdegree\\
+Second &136.5\textdegree&138\textdegree&negative 1.5\textdegree\\
+\bottomrule
+\end{tabularx}
+
+\step{Why the other two residuals in Section 3.2 behave differently}
+The paper also uses an angular term together with either a common-normal vector or its length. At 46.5 degrees each transformed infinite line intersects its measured counterpart for every planar translation. By Eq.~\eqref{eq:line-distance}, even a translation of 100 mm leaves both shortest distances at zero.
+
+\aside{Planar consequence.}{For this example, the coordinate residual determines a translation. The common-normal alternatives lose that information. A distance evaluated at a specified reference point remains sensitive to translation.}
+
+\pagehead{Minimax}{Which motors can explain both scans?}
+\step{1. Turn the measurements into simultaneous constraints}
+Interpret each bound on page 1 as a hard bound for one correspondence, already combining both scans. We allow all combinations inside these bounds. The first two coefficients control orientation. The third measures position at the measured target intersection.
+
+The function \(c\) takes two unitized lines and returns the cosine between their chosen normals. The plain vee \(\vee\) is the antiwedge product. On a weight-one point followed by a line it returns the signed incidence scalar. Vertical bars give the absolute value of a real number. Let \(\mathbf o\) be the local origin. The function \(b\) takes a line and returns its perpendicular distance from this origin.
+\begin{equation}
+c(\mathbf a,\mathbf b)=a_x b_x+a_y b_y,\quad
+\mathbf o=\e_3,\quad
+b(\mathbf a)=|\mathbf o\vee\mathbf a|=|a_z| .
+\label{eq:reference-offset}
+\end{equation}
+Both measured target lines pass through the local origin. We measure the offset from this fixed point to the transformed line. Two lines can intersect elsewhere and have zero separation by Eq.~\eqref{eq:line-distance} while this offset remains positive.
+
+\step{2. Test the transformed line bivectors}
+Let \(\F\) denote the subset of \(\M\) passing all four tests. The signs \(\ge\) and \(\le\) mean at least and at most. For each candidate, perform the sandwich in Eq.~\eqref{eq:action} before testing the resulting line.
+\begin{align}
+c(\act_{\Q}(\g_1),\h_1)&\ge\cos5\degc,&
+b(\act_{\Q}(\g_1))&\le0.6\mm,\\
+c(\act_{\Q}(\g_2),\h_2)&\ge\cos3\degc,&
+b(\act_{\Q}(\g_2))&\le0.8\mm.
+\end{align}
+Insertion of the sandwiches gives tests entirely in the motor coefficients.
+\begin{align}
+S\sin45\degc+C\cos45\degc&\ge\cos5\degc,& |2(Q_xQ_w+Q_yQ_z)|&\le0.6\mm,\\
+C\sin138\degc-S\cos138\degc&\ge\cos3\degc,& |2(Q_yQ_w-Q_xQ_z)|&\le0.8\mm.
+\end{align}
+
+\step{3. Read the constraints geometrically}
+The two left sides are the cosines of \(r_1\) and \(r_2\). On our branch the angular tests bound their magnitudes by 5 and 3 degrees. The two position tests bound \(|d_1|\) and \(|d_2|\).
+
+\aside{What position means here.}{The transformed lines may pass on either side of the measured target intersection. At each fixed rotation the possible images of the source origin fill a rectangle with side lengths 1.2 mm and 1.6 mm. Its axes follow the two transformed source normals.}
+\begin{center}
+\begin{tikzpicture}[x=1.8cm,y=1.8cm,font=\small\sffamily]
+\fill[mist] (-.6,-.8) rectangle (.6,.8);
+\draw[teal,thick] (-.6,-.8) rectangle (.6,.8);
+\draw[slate!70,dashed](-.83,0)--(.86,0) (0,-.9)--(0,.95);
+\draw[orange,thick] (0,0)--(.6,.8);
+\fill[orange] (.6,.8) circle (1.7pt);
+\fill[navy] (0,0) circle (1.5pt);
+\node[anchor=west,align=left,navy] at (1.1,.0) {In the two offset coordinates, the centre\\means zero translation. A corner uses\\both tolerances in full. The orange segment\\is the greatest possible shift of the origin.};
+\node[below,teal] at (0,-.8){1.2 mm};
+\node[left,teal] at (-.65,0){1.6 mm};
+\end{tikzpicture}
+\end{center}
+\source{Lengyel, pp. 107 and 110--111, Tables 2.29 and 2.37. The reference point, tolerances and simultaneous tests are registration model choices.}
+
+
+\pagehead{Minimax}{Solving the angular minimax problem}
+\step{4. Intersect the admissible rotation intervals}
+Square brackets enclose an interval including its endpoints. The intersection operator \(\cap\) takes two sets and returns their shared elements. Let \(A\) denote the set of admissible physical rotations. Zero translation satisfies both position tests at every allowed rotation, so the angular projection of \(\F\) is exactly
+\[
+A=[40\degc,50\degc]\cap[45\degc,51\degc]=[45\degc,50\degc].
+\]
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.60cm,font=\sffamily\small]
+\foreach \a in {40,...,51}{\draw[slate!16] (\a,-.2)--(\a,2.4);\node[below,slate] at (\a,-.29){\a};}
+\foreach \y/\a/\b/\lab/\col in {2/40/50/First line/teal,1/45/51/Second line/orange,0/45/50/Both/navy}{
+\node[left,\col] at (39.5,\y){\lab};
+\draw[\col,line width=2pt] (\a,\y)--(\b,\y);
+\foreach \v in {\a,\b}{\fill[\col] (\v,\y) circle (2.25pt);}}
+\node[slate] at (45.5,-1.42) {Rotation in degrees};
+\end{tikzpicture}
+\end{center}
+\step{5. Evaluate the worst error of one candidate}
+Use \(\alpha\) for the chosen rotation and \(\beta\) for a possible true rotation. The operator \(\max\) takes values over the indicated set and returns the greatest attained value. Braces enclose a list of alternatives. The function \(E\) takes a candidate angle and returns its greatest possible absolute angular error.
+\begin{equation}
+E(\alpha)=\max_{\beta\in A}|\alpha-\beta|
+=\max\{\alpha-45\degc,\,50\degc-\alpha\},\qquad \alpha\in A .
+\end{equation}
+An interior angle cannot be farther from the candidate than both endpoints. Thus only the endpoints need to be checked.
+
+\step{6. Minimize over feasible estimates}
+Use the subscript \(\MM\) for a minimax estimate. Moving toward one endpoint increases the distance to the other. The smallest maximum occurs where those distances agree.
+\begin{align}
+\alpha_{\MM}&\in\underset{\alpha\in A}{\arg\min}\;E(\alpha),\\
+\alpha_{\MM}-45\degc&=50\degc-\alpha_{\MM},\\
+\alpha_{\MM}&=47.5\degc,\qquad E(\alpha_{\MM})=2.5\degc.
+\end{align}
+The angle alone leaves the translation undetermined. Pages 9--10 select the translation by measuring the displacement of points.
+
+\aside{Diameter and radius.}{The largest pairwise angular difference is 5 degrees. It answers how far apart two admissible rotations can be. The minimax error is 2.5 degrees and answers how far the chosen rotation can be from the truth. The least-squares rotation has a worst-case error of 3.5 degrees.}
+
+\pagehead{Target registration error}{From a motor to an error in millimetres}
+\step{1. Compare two images of the same target}
+Let \(\PP\) denote a possible true motor, with the same coefficient conventions as \(\Q\). Let \(\mathbf q\) be a second weight-one point with coordinates \(q_x,q_y\). The function \(d\) takes two such points and returns their Euclidean separation. The square root symbol returns the nonnegative square root of its input.
+\[
+d(\p,\mathbf q)=\sqrt{(p_x-q_x)^2+(p_y-q_y)^2}.
+\]
+The function \(\operatorname{TRE}\) takes an independent target, a reported motor and a possible true motor. It returns the target registration error magnitude for that choice of truth.
+\begin{equation}
+\operatorname{TRE}(\p,\Q,\PP)
+=d\bigl(\Q\gap\p\gap\arv{\Q},\,\PP\gap\p\gap\arv{\PP}\bigr).
+\label{eq:tre}
+\end{equation}
+If the true motor is unknown, the individual error is unknown. We can still bound it by considering every admissible true motor.
+
+\step{2. Specify the target region}
+Let \(R\) be a positive radius. Let \(\Omega_R\) be the closed source disk of radius \(R\) centred at \(\mathbf o\). The braces below collect the weight-one points satisfying the condition after the vertical separator.
+\[
+\Omega_R=\{\p\mid d(\p,\mathbf o)\le R\}.
+\]
+The function \(W_R\) takes a candidate and returns its greatest possible target displacement across that disk and all feasible true motions. The operator \(\min\) returns the smallest attained objective value. Write \(B_R\) for that optimal bound and \(\Q_{\MM}\) for a feasible motor attaining it.
+\begin{equation}
+W_R(\Q)=\max_{\PP\in\F}\;\max_{\p\in\Omega_R}
+d\bigl(\Q\gap\p\gap\arv{\Q},\,\PP\gap\p\gap\arv{\PP}\bigr).\label{eq:worst}
+\end{equation}
+\begin{equation}
+\Q_{\MM}\in\underset{\Q\in\F}{\arg\min}\; W_R(\Q),\qquad
+B_R=\min_{\Q\in\F}W_R(\Q).\label{eq:opt}
+\end{equation}
+
+\step{3. Read the nested optimization from inside out}
+\begin{enumerate}
+\item Hold both motors fixed. Find the point in the disk where their predictions differ most.
+\item Hold the reported motor fixed. Find a possible true motion producing the largest such discrepancy.
+\item Vary the reported motor within the feasible set and choose the smallest worst-case discrepancy.
+\end{enumerate}
+\textbf{Why the extrema exist.} The rotation interval and the offset rectangle are closed and bounded. Equation~\eqref{eq:identity} also bounds the motor coefficients. The feasible set and disk are nonempty and compact, and the distance varies continuously. The maxima and minimum are therefore attained.
+
+\aside{Scope of the guarantee.}{If the true motion is rigid and belongs to \(\F\), the bound covers the registration component of target error anywhere in the disk. Uncertainty in locating the target itself requires an additional model.}
+
+\pagehead{Target registration error}{An exact spatial minimax solution}
+\step{4. Maximize over the disk for a fixed pair of motors}
+Let \(\mathbf t_{\Q}\) and \(\mathbf t_{\PP}\) denote the two planar translation vectors given by Eq.~\eqref{eq:translation}. Double bars return the Euclidean length of a planar vector. Define \(\Delta\) as the absolute difference between the rotations \(\alpha\) and \(\beta\). The function \(L_R\) takes their angular separation and returns the chord length at radius \(R\).
+\[
+\Delta=|\alpha-\beta|,\qquad L_R(\Delta)=2R\sin(\Delta/2).
+\]
+For a point on the boundary, rotating it through the two angles gives a chord of this length. As the point traverses the circle, the chord vector turns through every direction. Choose it parallel to the translation difference and pointing the same way. This attains the triangle-inequality upper bound. When the rotations agree the chord vanishes.
+\begin{equation}
+\max_{\p\in\Omega_R}\operatorname{TRE}(\p,\Q,\PP)
+=\|\mathbf t_{\Q}-\mathbf t_{\PP}\|+L_R(\Delta).
+\label{eq:disk}
+\end{equation}
+
+\step{5. Minimize the worst translation discrepancy}
+Let \(\rho\) be the distance from the centre of the feasible translation rectangle to any corner. Equation~\eqref{eq:identity} gives
+\[
+\rho=\sqrt{(0.6\mm)^2+(0.8\mm)^2}=1\mm.
+\]
+For each possible true rotation, let \(\mathbf v\) be one corner in translation coordinates. The opposite corner is \(-\mathbf v\). The mean of the two squared distances from a candidate translation is
+\[
+\frac{\|\mathbf t_{\Q}-\mathbf v\|^2+\|\mathbf t_{\Q}+\mathbf v\|^2}{2}
+=\|\mathbf t_{\Q}\|^2+\rho^2 .
+\]
+At least one squared distance reaches that mean or exceeds it. A candidate at the origin attains worst distance \(\rho\) for \emph{every} true rotation. Any nonzero translation makes the worst distance larger even at the most adverse angle. Thus the origin is optimal despite the rectangle rotating with the true motion.
+
+\step{6. Minimize the remaining rotation term}
+For a centred candidate, \(W_R(\Q)=\rho+L_R(E(\alpha))\). The chord length increases over our range of angular separations. The angular midpoint from page 8 therefore also solves the disk problem. The symbol \(\approx\) indicates numerical rounding.
+\begin{align}
+\boxed{\Q_{\MM}=\sin(23.75\degc)\e_3+\cos(23.75\degc)\vol} & \qquad
+B_R=\rho+2R\sin(1.25\degc). \label{eq:solution}
+\end{align}
+For a 50 mm radius, \(B_{50\mm}\approx3.1815\mm\). The same sum is an upper bound for a single fixed point on the boundary. Its chord direction is fixed for each motor pair, so equality at that point can fail.
+
+\aside{A point attaining the bound.}{Take a true rotation of 50 degrees with offsets \(d_1=0.6\mm\) and \(d_2=0.8\mm\). In millimetres, the boundary point near \((-29.1203,-40.6449)\) maps to \((10.2932,-48.9290)\) under the estimate and \((13.3915,-48.2063)\) under this true motion. Their separation is about 3.1815 mm. All coordinates here are rounded.}
+
+\pagehead{Numerical checks}{Returning to the original scan coordinates}
+\step{1. Restore the translations removed by centring}
+To show what zero local translation means, take a separate numerical example. Use the subscript zero to label measured intersections. Let \(\mathbf a_0\) and \(\mathbf b_0\) be their source and target coordinate pairs in the original frames, with axes parallel to their corresponding local axes. Choose \(\mathbf a_0=(10,20)\) and \(\mathbf b_0=(30,40)\) in millimetres.
+
+Write \(\mathbf T\) for the function that takes desired horizontal and vertical shifts \(u,v\) and returns a translation motor. Let the subscript \(\mathrm{raw}\) denote a motor acting in the original frames. Lengyel's translation formula takes half the physical displacement.
+\begin{align}
+\mathbf T(u,v)&=-\tfrac{v}{2}\e_1+\tfrac{u}{2}\e_2+\vol,\\
+\Q_{\mathrm{raw}}&=\mathbf T(30,40)\gap\Q\gap\mathbf T(-10,-20).
+\end{align}
+Read right to left. Subtract the first intersection, apply the centred estimate and add the second intersection. Use either fitted motor for \(\Q\).
+
+\step{2. Check the physical displacement}
+Let \(t_x^{\mathrm{raw}},t_y^{\mathrm{raw}}\) be the components of the translation in the original frames. For either centred solution, the point action on page 3 gives
+\[
+t_x^{\mathrm{raw}}=30-10C+20S,\qquad
+t_y^{\mathrm{raw}}=40-10S-20C.
+\]
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\Row{Estimate}&\Row{Rotation}&\Row{Horizontal shift}&\Row{Vertical shift}\\
+\midrule
+Least squares&46.5\textdegree&37.6239 mm&18.9792 mm\\
+Disk minimax&47.5\textdegree&37.9896 mm&19.1154 mm\\
+\bottomrule
+\end{tabularx}
+
+Both motors map the first measured intersection to the second. They predict different locations away from that intersection. The least-squares fit was defined in centred coordinates. Refitting raw line coefficients after shifting origins can change the discrepancy being minimized.
+
+\step{3. Evaluate both estimates on the same disk}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+\Row{Quantity}&\Row{Least squares}&\Row{Minimax}\\
+\midrule
+Absolute line errors, first and second &1.5\textdegree,\ 1.5\textdegree&2.5\textdegree,\ 0.5\textdegree\\
+Coordinate objective, rounded &0.00068535&0.00098986\\
+Largest admissible angular error &3.5\textdegree&2.5\textdegree\\
+Worst displacement at 50 mm, translation known &3.0539 mm&2.1815 mm\\
+Worst over the 50 mm disk, translation uncertain &4.0539 mm&3.1815 mm\\
+\bottomrule
+\end{tabularx}
+\source{The final row adds the 1 mm corner radius under the hypotheses on page 10. The preceding row assumes both translations are exactly zero in local frames. These worst-case values refer to the model.}
+
+
+\pagehead{Correspondence ambiguity}{One source line, two possible matches}
+This is a separate rotation-only experiment. Keep the source directions of 0 and 90 degrees. Keep the first target at 45 degrees and replace the second target with two candidates at 130 and 140 degrees. Assume the first match is known, exactly one of the two candidates is correct, and the translation is known. The bounds remain 5 and 3 degrees.
+
+\step{1. Intersect constraints within each hypothesis}
+The known first match allows 40 to 50 degrees. For each candidate subtract the second source direction of 90 degrees, apply its 3-degree bound, then intersect with the known interval.
+
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\Row{Second target}&\Row{Indicated turn}&\Row{Second line alone}&\Row{Both lines}\\
+\midrule
+130\textdegree&40\textdegree&37\textdegree\ to 43\textdegree&40\textdegree\ to 43\textdegree\\
+140\textdegree&50\textdegree&47\textdegree\ to 53\textdegree&47\textdegree\ to 50\textdegree\\
+\bottomrule
+\end{tabularx}
+
+\step{2. Take the union across alternative hypotheses}
+Let \(A_{\mathrm{amb}}\) be the admissible rotations for the ambiguous case. The union \(\cup\) takes two sets and returns all members of either set or both.
+\[
+A_{\mathrm{amb}}=[40\degc,43\degc]\cup[47\degc,50\degc].
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.26cm,y=.7cm,font=\small\sffamily]
+\draw[slate!45] (0,0)--(10,0);
+\foreach \n in {0,...,10}{\draw[slate] (\n,.08)--(\n,-.1) node[below]{\the\numexpr40+\n\relax};}
+\draw[teal,line width=3pt](0,0)--(3,0);
+\draw[orange,line width=3pt](7,0)--(10,0);
+\foreach \n/\col in {0/teal,3/teal,7/orange,10/orange}{\fill[\col] (\n,0) circle (2.4pt);}
+\node[above,teal] at (1.5,.25){130\textdegree\ match};
+\node[above,orange] at (8.5,.25){140\textdegree\ match};
+\draw[navy,dashed] (5,-.12)--(5,.42) node[above]{gap};
+\node[slate] at (5,-1.23){Rotation in degrees};
+\end{tikzpicture}
+\end{center}
+\step{3. Decide whether the reported motor must be feasible}
+The extremes are 40 and 50 degrees. Their midpoint, 45 degrees, violates both hypotheses. Among feasible angles, the closest choices to the midpoint are 43 and 47 degrees. Each is 7 degrees from the opposite extreme. The chord formula converts those errors to displacements 50 mm from the origin.
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\Row{Information and decision}&\Row{Estimate}&\Row{Worst angle}&\Row{Worst TRE}\\
+\midrule
+Match known, respective midpoints&41.5\textdegree\ or 48.5\textdegree&1.5\textdegree&1.31 mm\\
+Both hypotheses, any estimate&45\textdegree&5\textdegree&4.36 mm\\
+Both hypotheses, feasible estimate&43\textdegree\ or 47\textdegree&7\textdegree&6.10 mm\\
+\bottomrule
+\end{tabularx}
+\aside{The cost of ambiguity.}{Resolving the match shrinks the angular radius from 7 to 1.5 degrees for a feasible estimate. The gap also shows why halving the largest pairwise error can fail when the estimate must be admissible.}
+
+\pagehead{Medical interpretation}{What does the bound say about a target?}
+\step{Separate localization, fit and target error}
+An MRI target might be the centre of a structure whose position is needed in CT coordinates. A fiducial is a reference landmark used to estimate the motion. An independent target is held out of the fit. The three quantities below answer different questions in classical point registration.
+
+\begin{tabularx}{\linewidth}{@{}p{.35\linewidth}Y@{}}
+\toprule
+\Row{Quantity}&\Row{What is measured?}\\
+\midrule
+Fiducial localization error (FLE)&How far is a measured landmark from its true position in one scan?\\
+Fiducial registration error (FRE)&After alignment, what is the root-mean-square distance between the matched fiducials used for fitting?\\
+Target registration error (TRE)&How far is the transformed independent target from its true corresponding position?\\
+\bottomrule
+\end{tabularx}
+
+Our coefficient objective measures a fit to lines. A small fit residual alone gives no spatial accuracy guarantee at a distant target. The disk result instead quantifies the worst displacement compatible with the stated bounds. An actual error, a statistical mean error and a worst-case bound answer different questions.
+
+\step{How a change of target location affects the result}
+Keep the minimax motor and vary the disk radius. The second column gives the boundary error from rotation alone with translation known. The third column includes both positional tolerances.
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+\Row{Radius}&\Row{Rotation only}&\Row{Worst over the disk}\\
+\midrule
+0 mm (origin only)&0.000 mm&1.000 mm\\
+10 mm&0.436 mm&1.436 mm\\
+25 mm&1.091 mm&2.091 mm\\
+50 mm&2.181 mm&3.181 mm\\
+100 mm&4.363 mm&5.363 mm\\
+\bottomrule
+\end{tabularx}
+\source{Values are rounded to nearest for comparison. Use the exact expression on page 10 or round upward when reporting a guaranteed ceiling.}
+
+\step{What would need testing on MRI and CT data?}
+\begin{enumerate}
+\item \textbf{Calibrate the observations.} Use repeated localization or phantom measurements for each modality. Slice spacing alone cannot establish a deterministic error bound. Propagate endpoint uncertainty to line orientation and position together.
+\item \textbf{Test known motions.} Apply known rotations and shifts to synthetic features, vary the visible segment lengths and remove matches. Check inclusion of the true motor and evaluate independent targets against the bound.
+\item \textbf{Challenge the model.} Test finite structures and a physical phantom before interpreting patient data. If the admissible set is empty, inspect mismatches, underestimated errors, MRI distortion and possible departures from rigidity.
+\end{enumerate}
+
+\pagehead{Research context}{Where the formulation fits in the literature}
+\textbf{Research question.} How much can uncertain correspondence enlarge the worst-case displacement of an anatomical target when one rigid motor must satisfy the available geometric measurements?
+
+The worked examples establish the result for two planar lines under specified assumptions. The clinical motivation concerns MRI and CT. Extending the calculation to three-dimensional anatomy and establishing priority for the combination are separate research tasks.
+
+\step{Geometric algebra and registration}
+\textbf{Eric Lengyel (2024).} \emph{Projective Geometric Algebra Illuminated}. Terathon Software. See Sect. 2.14 for points, lines and scalar distance readings, and Sect. 3.8 for motors. The dotted vee and the lower tilde follow the printed convention. The scan labels, residuals, admissibility tests and minimax criterion are our modeling choices. \href{https://projectivegeometricalgebra.org/}{Author's resources}
+
+\textbf{Tingelstad and Egeland (2017).} \doi{10.1007/s00006-016-0692-8}{Motor Estimation using Heterogeneous Sets of Objects in Conformal Geometric Algebra}. \emph{Advances in Applied Clifford Algebras} 27, 2035--2049. Section 3.2 motivates the coordinate fit and the common-normal comparison. The prose and Eq. (3.7) reverse the correspondence order. We map the first scan to the second throughout.
+
+\textbf{Valkenburg and Dorst (2011).} \doi{10.1007/978-0-85729-811-9_2}{Estimating Motors from a Variety of Geometric Data in 3D Conformal Geometric Algebra}. An earlier formulation for one motion from heterogeneous noisy correspondences.
+
+\textbf{Hadfield et al. (2019).} \doi{10.1007/s00006-019-0985-9}{REFORM: Rotor Estimation From Object Resampling and Matching}. \emph{Advances in Applied Clifford Algebras} 29, article 67. Matching and motion estimation when models contain missing and additional primitives.
+
+\step{Target error, uncertainty and medical registration}
+\textbf{Fitzpatrick, West and Maurer (1998).} \doi{10.1109/42.736021}{Predicting Error in Rigid-Body Point-Based Registration}. Classical analysis of fiducial localization, fit and target accuracy.
+
+\textbf{Qiu et al. (2018).} \doi{10.1109/TMI.2017.2776404}{Estimating Maximum Target Registration Error Under Uniform Restriction of Fiducial Localization Error in Image Guided System}. The authors derive a lower bound for maximum point-based TRE via an approximated problem.
+
+\textbf{Gao et al. (2024).} \doi{10.15607/RSS.2024.XX.072}{CLOSURE: Fast Quantification of Pose Uncertainty Sets}. The method samples admissible poses and approximates enclosing balls for rotation and translation. Our disk criterion measures their joint effect at the same physical points.
+
+\textbf{German Taskforce on Imaging in Stereotactic Radiotherapy.}
+\doi{10.1007/s00066-023-02183-6}{Quality requirements for MRI simulation in cranial stereotactic radiotherapy}. Clinical context for scan registration, spatial distortion and quality assurance.
+
+\source{The clickable titles lead to the cited publications. All numerical tolerances, point coordinates and target radii in these notes are illustrative.}
+\end{document}

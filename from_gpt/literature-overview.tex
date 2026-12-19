@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage{booktabs,tabularx,enumitem,titlesec}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{18354A}
+\definecolor{accent}{HTML}{006C72}
+\usepackage[colorlinks,linkcolor=ink,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Rigid registration of geometric primitives}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.55em,itemsep=4pt}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ink}}{\thesection.}{.4em}{}
+\titleformat{\subsection}{\sffamily\Large\bfseries\color{accent}}{\thesubsection}{.6em}{}
+\titlespacing*{\subsection}{0pt}{14pt}{3pt}
+\newcommand{\reviewbreak}{\clearpage}
+\raggedbottom
+\begin{document}
+\input{literature-section}
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{literature-overview}
+\end{document}

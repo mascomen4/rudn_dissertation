@@ -1,0 +1,334 @@
+% Standalone document. Compile with latexmk -pdf planar-minimax.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage{dsfont,accents}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{microtype,booktabs,tabularx,enumitem,tikz,fancyhdr,titlesec}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{153451}
+\definecolor{teal}{HTML}{006960}
+\definecolor{orange}{HTML}{A14319}
+\definecolor{mist}{HTML}{EDF6F4}
+\definecolor{slate}{HTML}{405B70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Minimax registration of concurrent planar lines},
+ pdfsubject={A feasibility study for a paper using projective geometric algebra}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}PROJECTIVE GEOMETRIC ALGEBRA}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\rightmark}}
+\fancyfoot[L]{\small\sffamily\color{slate}Research note\quad\textbullet\quad Planar registration}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.04}
+\raggedbottom
+\setlist{leftmargin=1.5em,topsep=3pt,itemsep=3pt,parsep=1pt}
+\renewcommand{\arraystretch}{1.23}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\newcommand{\pagehead}[2]{\clearpage\markright{#1}\section{#2}}
+\setcounter{secnumdepth}{0}
+\newcommand{\step}[1]{\subsection*{#1}}
+\newcommand{\aside}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textcolor{teal}{\sffamily\bfseries #1}\enspace #2}}\par\endgroup}
+\newcommand{\source}[1]{\par\smallskip{\small\color{slate}#1\par}}
+\newcommand{\e}{\mathbf e}
+\newcommand{\vol}{\mathds{1}}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\p}{\mathbf p}
+\newcommand{\g}{\mathbf g}
+\newcommand{\h}{\mathbf h}
+\newcommand{\M}{\mathcal M}
+\newcommand{\F}{\mathcal F}
+\newcommand{\act}{\mathcal T}
+\newcommand{\arv}[1]{\underaccent{\sim}{#1}}
+% Lengyel's geometric antiproduct. A dot sits inside the upper part of the vee.
+\newcommand{\gapmark}[2]{\ooalign{\hfil$#1\vee$\hfil\cr
+\hfil\raisebox{.17ex}{$#1\cdot$}\hfil\cr}}
+\newcommand{\gap}{\mathbin{\mathpalette\gapmark\relax}}
+\newcommand{\LS}{\mathrm{LS}}
+\newcommand{\MM}{\mathrm{MM}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\degc}{^{\circ}}
+\newcommand{\Row}[1]{\textsf{\bfseries #1}}
+
+
+\newcommand{\R}{\mathcal R}
+\newcommand{\rot}[1]{R_{#1}}
+\newcommand{\n}{\mathbf n}
+\newcommand{\oo}{\mathbf o}
+\newcommand{\uu}{\mathbf u}
+\newcommand{\shv}{\mathbf v}
+\newcommand{\ssv}{\mathbf s}
+\newcommand{\zz}{\mathbf 0}
+\newcommand{\ang}{\gamma}
+\newcommand{\U}{\mathbf U}
+\begin{document}
+\markright{Question and assumptions}
+\section{Minimax registration of concurrent planar lines}
+\aside{Result.}{For known line matches sharing an intersection in each scan, under the bounds specified below, one optimal motor aligns the two intersections. The remaining search is over a single angle. The three-line example gives different rotations for fitting the measurements and protecting against every admissible true motor.}
+
+\step{1. Define the model}
+Use each measured intersection as its own scan's origin. Assume at least two source lines are nonparallel. Write \(i\) for a pair index ranging from one through the number of matches. Write \(\g_i\) for a unitized source line, \(\oo\) for the weight-one source origin and \(\oo'\) for the weight-one target origin. All target lines pass through this second point.
+
+Let \(\theta_i,\psi_i\) be the source and target directions. Measure positive angles counterclockwise in degrees. Choose one closed rotation interval and representatives of the unoriented directions so all angular residuals and pairwise rotation differences use the smaller angle. In particular, their magnitudes do not exceed 90 degrees. This excludes half-turn ambiguity.
+
+Let \(\U\) denote any unitized planar motor on this branch and \(\ang\) its physical rotation. The action \(\act\) takes a point or line \(\mathbf X\) to its image under the subscripted motor. A dotted vee takes two multivectors to their geometric antiproduct. The lower tilde takes a motor to its antireverse. Equality identifies equal quantities. Parentheses group terms or enclose inputs.
+\[
+\act_{\U}(\mathbf X)=\U\gap\mathbf X\gap\arv{\U}.
+\]
+\step{2. Use measurement fit to determine admissibility}
+Let \(\alpha_i,\beta_i\) be strictly positive combined hard bounds on angle and perpendicular offset. Assume every simultaneous combination allowed by the tests is possible. On a weight-one point and a unitized line the plain vee is the antiwedge and returns a signed incidence scalar. Its magnitude is the perpendicular distance. Bars take absolute value, plus adds, minus subtracts or negates, and a fraction divides. A maximum takes the largest listed or indexed value. Braces group alternatives.
+
+Let \(E\) take a motor to the largest fraction of any measurement tolerance used. Add the rotation to the source direction, subtract the measured direction, and test the measured intersection against the transformed line.
+\[
+ E(\U)=\max_i\max\left\{
+ \frac{|\theta_i+\ang-\psi_i|}{\alpha_i},
+ \frac{|\oo'\vee\act_{\U}(\g_i)|}{\beta_i}\right\}.
+\]
+Let \(\F\) be the set of admissible motors. The relation \(\le\) means at most. Retain every motor satisfying \(E(\U)\le 1\). Assume this set is nonempty and contains the true rigid motion. A fit above one for every candidate signals incompatible data or assumptions.
+\source{Geometry follows Eric Lengyel, \emph{Projective Geometric Algebra Illuminated} (2024), pp. 107, 111, 166--167, Tables 2.29, 2.37 and 3.11--3.12. The bounds and losses are research choices.}
+
+\pagehead{Two motors}{Separate the feasible rotations and translations}
+\step{3. Define the error we wish to limit}
+Let \(\Q\) be the motor reported to the user and \(\PP\) a possible true motor. Their physical rotations are \(q\) and \(p\), respectively. For pair \(i\), let \(D_i\) take these motors in that order and return their largest normalized angular or positional disagreement. Use the same tolerances as comparison scales. Each transformed direction starts with the same source direction, which cancels on subtraction. For position, test the possible true intersection against the reported line.
+\[
+\begin{aligned}
+ |(\theta_i+q)-(\theta_i+p)|&=|\theta_i+q-\theta_i-p|=|q-p|,\\
+ D_i(\Q,\PP)&=\max\left\{\frac{|q-p|}{\alpha_i},
+ \frac{|\act_{\PP}(\oo)\vee\act_{\Q}(\g_i)|}{\beta_i}\right\}.
+\end{aligned}
+\]
+The second term is directed. Swapping the motors changes which intersection supplies the point and which transformed line supplies the normal. This can change the projected distance.
+
+Let \(W\) take a reported motor to its largest disagreement over all pairs and all admissible true motors. Membership is written \(\in\). A minimum takes the least attained value. The star labels the optimal value \(W^\star\). Use a single reported motor for every line.
+\[
+ W(\Q)=\max_{\PP\in\F}\max_i D_i(\Q,\PP),
+ \qquad W^\star=\min_{\Q\in\F}W(\Q).
+\]
+
+\step{4. Express translation in axes that turn with the motor}
+Use coordinate pairs in horizontal, vertical order. Write \(\mathbf x\) for a source position, \(\mathbf t\) for translation in target axes and \(\rot{\ang}\) for the operation rotating a vector about the origin by its subscripted angle. Juxtaposition means applying a rotation or multiplying scalars. Let \(\ssv\) be translation in the rotated axes. Undoing the rotation and then reapplying it gives
+\[
+\ssv=\rot{-\ang}\mathbf t,\quad \rot{\ang}\ssv=\mathbf t,\quad
+\rot{\ang}\mathbf x+\mathbf t
+=\rot{\ang}\mathbf x+\rot{\ang}\ssv=\rot{\ang}(\mathbf x+\ssv).
+\]
+Write \(\n_i\) for either unit normal of the source line. The dot takes the scalar product of two vectors. The source line passes through the origin, so its rotated normal is \(\rot{\ang}\n_i\) and its image passes through \(\rot{\ang}\ssv\). The bold zero is the zero vector. The distance from the target origin is the magnitude of the projection along the normal. Rotations preserve scalar products.
+\[
+ |\oo'\vee\act_{\U}(\g_i)|
+ =|(\rot{\ang}\n_i)\cdot(\zz-\rot{\ang}\ssv)|
+ =|-\n_i\cdot\ssv|=|\n_i\cdot\ssv|.
+\]
+Write \(I\) for the interval of rotations passing every angular test. Let \(K\) be all shifts satisfying \(|\n_i\cdot\ssv|\le\beta_i\) for every pair. Thus every combination of an angle in \(I\) and a shift in \(K\) is feasible. The shift set is a closed, centrally symmetric polygon. Two nonparallel strips already bound it.
+\source{Point action follows Lengyel, Eqs. (3.199)--(3.201). The change of coordinates above is our step.}
+
+\pagehead{Translation reduction}{Why aligning the intersections suffices}
+\step{5. Evaluate the incidence in the reported frame}
+Write \(\uu\) for the shift of \(\Q\) and \(\shv\) for the shift of \(\PP\), each in its own rotated axes. For brevity we may index a candidate by the pair \((q,\uu)\). This pair specifies the motion in physical coordinates. Let \(\delta\) be true rotation minus reported rotation. Denote the unnormalized positional numerator in \(D_i\) by \(B_i\), a function of the same two motors.
+
+The possible true intersection is at \(\rot{p}\shv\). The reported line passes through \(\rot{q}\uu\) with normal \(\rot{q}\n_i\). Rotate both vectors of the scalar product back by the reported angle. Successive rotations add their angles.
+\[
+\begin{aligned}
+\delta&=p-q,\\
+ B_i(\Q,\PP)&=|\act_{\PP}(\oo)\vee\act_{\Q}(\g_i)|\\
+ &=|(\rot{q}\n_i)\cdot(\rot{p}\shv-\rot{q}\uu)|\\
+ &=|\n_i\cdot(\rot{-q}\rot{p}\shv-\rot{-q}\rot{q}\uu)|\\
+ &=|\n_i\cdot(\rot{\delta}\shv-\uu)|\\
+ &=|\n_i\cdot\rot{\delta}\shv-\n_i\cdot\uu|.
+\end{aligned}
+\]
+The same reduction has a motor interpretation. Let \(\mathbf J\) be the relative motor that applies the possible true motion and then undoes the reported motion. For a unitized motor the antireverse implements the inverse. Applying this inverse to both arguments preserves distance, and returns the reported line to its source representative.
+\[
+\begin{aligned}
+ \mathbf J&=\arv{\Q}\gap\PP,\\
+ B_i(\Q,\PP)&=|\act_{\arv{\Q}}(\act_{\PP}(\oo))\vee
+                   \act_{\arv{\Q}}(\act_{\Q}(\g_i))|
+ =|\act_{\mathbf J}(\oo)\vee\g_i|.
+\end{aligned}
+\]
+\step{6. Compare opposite possible translations}
+Fix both angles and a line. Let \(x\) and \(y\) be the signed projections of the rotated true shift and the reported shift onto the source normal, respectively. Then
+\[
+ x=\n_i\cdot\rot{\delta}\shv,\qquad y=\n_i\cdot\uu.
+\]
+Whenever \(\shv\) is possible, so is \(-\shv\) at the same true angle. Reversing this shift negates \(x\). If the two projections have the same sign, the second magnitude below adds their magnitudes. If their signs differ, the first does. Both are bounded above by that sum. The symbol \(\ge\) means at least.
+\[
+ \max\{|x-y|,|-x-y|\}
+ =\max\{|x-y|,|x+y|\}
+ =|x|+|y|\ge |x|.
+\]
+The zero reported shift makes \(y\) zero for every line at once. Moving the reported intersection can only increase or preserve each opposite pair's worst value. Division by a positive tolerance preserves this comparison. The angular term does not depend on the shift.
+
+\aside{Proposition.}{For each admissible reported angle, an optimal reported shift is zero. It is feasible because every strip contains zero. This proves existence and leaves open whether other shifts tie. The argument requires the opposite true shift at the same angle.}
+
+\pagehead{Angle reduction}{Balance the worst cases on the two sides}
+\step{7. Reduce the problem to one scalar search}
+Let \(L,U\) be the lower and upper endpoints of \(I\). Square brackets enclose an interval including its endpoints. Let \(H\) take a signed angle difference and return the greatest normalized positional disagreement for a centered candidate. Let \(f\) return the largest normalized disagreement including angle. With \(\alpha_{\min}\) denoting the smallest angular tolerance, we obtain from page 3
+\[
+\begin{aligned}
+ H(\delta)&=\max_i\max_{\shv\in K}
+       \frac{|\n_i\cdot\rot{\delta}\shv|}{\beta_i},\\
+ f(\delta)&=\max\left\{\max_i\frac{|\delta|}{\alpha_i},H(\delta)\right\}
+ =\max\left\{\frac{|\delta|}{\alpha_{\min}},H(\delta)\right\}.
+\end{aligned}
+\]
+The angle numerator is identical for every pair. For each fixed line and angle the largest absolute projection on a polygon occurs at a vertex, since a projection of a convex combination is a weighted average. Thus \(f\) is the maximum of finitely many continuous functions.
+
+Let \(A\) and \(B\) take a candidate angle to the worst scores for true rotations below and above it, including equality. Write \(w\) for the centered score as a function of the candidate angle. Subtract \(q\) from all possible true angles and split the resulting interval at zero.
+\[
+\begin{aligned}
+ A(q)&=\max_{\delta\in[L-q,0]} f(\delta),&
+ B(q)&=\max_{\delta\in[0,U-q]} f(\delta),\\
+ w(q)&=\max_{\delta\in[L-q,U-q]} f(\delta)
+      =\max\{A(q),B(q)\},&
+ W^\star&=\min_{q\in I}w(q).
+\end{aligned}
+\]
+As \(q\) increases, the first interval grows and the second shrinks. Thus \(A\) cannot decrease and \(B\) cannot increase. Both vary continuously. When an endpoint moves slightly, any newly included angle is close to the old endpoint, and \(f\) is uniformly continuous on the closed bounded range. At \(L\), the first interval is just zero. At \(U\), the second is just zero. Hence a crossing exists. Moving left of a crossing cannot reduce \(B\), and moving right cannot reduce \(A\). Any crossing minimizes the larger value. Flat portions may yield ties.
+
+\step{8. What if we also test the reverse discrepancy?}
+For each pair, take the larger of \(D_i(\Q,\PP)\) and \(D_i(\PP,\Q)\). This symmetric loss can only increase an individual score. At zero reported shift the reverse positional numerator is \(|\n_i\cdot\shv|\) by page 3 with the roles exchanged. Its normalized value is at most one. The angular part is unchanged.
+
+The forward score already reaches at least one. Set \(p=q\) and take a boundary point of \(K\), where some strip is tight. Thus adding the reverse term leaves the centered worst score unchanged, at every angle. The optimal value and the set of optimal rotations agree for both losses. This argument leaves open whether all tied nonzero shifts are preserved.
+\aside{Scope.}{These statements rely on concurrency, the shared intersection reference, and the stated bounds. For general angular intervals, check interior extrema of the projections as well as endpoints.}
+
+\pagehead{Concrete data}{Which motions can explain the three pairs?}
+\step{9. Intersect the angular intervals}
+The degree sign denotes degrees. A position is measured in millimeters (mm). Use the branch from zero to 90 degrees. For each pair, subtract the source direction from the target direction to obtain the indicated rotation. Subtract and add the angle bound to form its closed interval.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+\Row{Pair}&\Row{Source}&\Row{Target}&\Row{Angle bound}&\Row{Offset bound}&\Row{Indicated turn}\\
+\midrule
+First&0\textdegree&45\textdegree&5\textdegree&0.6 mm&45\textdegree\\
+Second&90\textdegree&138\textdegree&3\textdegree&0.8 mm&48\textdegree\\
+Third&45\textdegree&92.5\textdegree&3\textdegree&0.2 mm&47.5\textdegree\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Use \(\cap\) to retain the common elements of two sets.
+\[
+\begin{aligned}
+I={}&[45\degc-5\degc,45\degc+5\degc]\cap[48\degc-3\degc,48\degc+3\degc]\\
+ &\cap[47.5\degc-3\degc,47.5\degc+3\degc]\\
+={}&[40\degc,50\degc]\cap[45\degc,51\degc]\cap[44.5\degc,50.5\degc]=[45\degc,50\degc].
+\end{aligned}
+\]
+
+\step{10. Construct the shift polygon}
+For the remaining computations take lengths as numerical values in mm. Let \(a,b\) be the horizontal and vertical components of \(\shv\). The square root returns the nonnegative root. The normals for the horizontal, vertical and diagonal source lines are respectively
+\[
+ \n_1=(0,1),\qquad \n_2=(-1,0),\qquad \n_3=\frac{(-1,1)}{\sqrt{2}}.
+\]
+A slash denotes division. Their projections are \(b,-a,(b-a)/\sqrt{2}\). Write \(c\) for the bound on the raw difference of shift components. Substitution into the strips of page 2 gives
+\[
+ |b|\le0.6,\qquad |a|\le0.8,\qquad
+ \frac{|b-a|}{\sqrt{2}}\le0.2,\qquad c=0.2\sqrt2,\qquad |b-a|\le c .
+\]
+\begin{center}
+\begin{tikzpicture}[x=3.48cm,y=3.48cm,font=\sffamily\small]
+\draw[dashed,slate](-.8,-.6) rectangle (.8,.6);
+\filldraw[draw=teal,fill=mist,thick](-.8,-.6)--(-.31715729,-.6)--(.8,.51715729)--(.8,.6)--(.31715729,.6)--(-.8,-.51715729)--cycle;
+\draw[slate!70,->](-.96,0)--(.98,0)node[right]{\(a\)};
+\draw[slate!70,->](0,-.73)--(0,.76)node[above]{\(b\)};
+\fill[orange](.31715729,.6)circle(2.4pt)node[above right]{\((0.6-c,0.6)\)};
+\fill[orange](-.8,-.51715729)circle(2.4pt)node[below right,yshift=-8pt]{\((-0.8,-0.8+c)\)};
+\node[anchor=west,align=left,text width=6.7cm]at(1.32,0.10){\textcolor{teal}{\textbf{Feasible shifts}}\\[3pt]The first two tests give the dashed rectangle. The diagonal strip leaves a hexagon.\\[6pt]The orange points are two ends of one long side. Which one gives the larger projection depends on the sign of the rotation difference.};
+\end{tikzpicture}
+\end{center}
+The two marked points both satisfy \(b-a=c\). The top one also has \(b=0.6\), and the left one has \(a=-0.8\). The opposite side gives the same absolute projections.
+
+\pagehead{Active constraint}{Why the diagonal line determines position}
+\step{11. Bound the first two projections}
+Let \(z\) be a nonnegative difference magnitude, at most 5 degrees. Write \(C,S\) for its cosine and sine. These functions take an angle to its horizontal and vertical unit-circle components. Thus \(C\) is positive, \(S\) is nonnegative and \(C\) is larger than \(S\). Rotation of \(\shv\) through either sign gives
+\[
+ \rot{z}\shv=(aC-bS,aS+bC),\qquad
+ \rot{-z}\shv=(aC+bS,-aS+bC).
+\]
+For either sign use the triangle inequality and the bounds on \(a,b\). The first normalized projection is at most \((0.6C+0.8S)/0.6=C+(4/3)S\). The second is at most \((0.8C+0.6S)/0.8=C+(3/4)S\).
+
+\step{12. Attain the third maximum for each sign}
+Let \(h=b-a\) be the raw difference. For the diagonal projection, subtract the rotated horizontal component from the vertical. The diagonal normal contributes division by \(\sqrt{2}\) and the tolerance contributes division by \(0.2\), so the denominator is \(c\). By central symmetry the largest positive numerator equals the largest absolute one.
+
+For positive rotation, use \(a=b-h\), and hence \(a+b=2b-h\).
+\[
+\begin{aligned}
+(aS+bC)-(aC-bS)
+ &=hC+(a+b)S\\
+ &=h(C-S)+2bS\\
+ &\le c(C-S)+1.2S=cC+(1.2-c)S.
+\end{aligned}
+\]
+The top marked vertex attains both bounds together. For negative rotation, use \(b=a+h\), and hence \(a+b=2a+h\).
+\[
+\begin{aligned}
+(-aS+bC)-(aC+bS)
+ &=hC-(a+b)S\\
+ &=h(C-S)-2aS\\
+ &\le c(C-S)+1.6S=cC+(1.6-c)S.
+\end{aligned}
+\]
+The left marked vertex attains both bounds. Let \(k_+\) and \(k_-\) denote the coefficients of \(S\) after division by \(c\). The approximation sign marks rounding.
+\[
+\begin{aligned}
+ k_+&=(1.2-c)/c=1.2/(0.2\sqrt2)-1=3\sqrt2-1\approx3.242641,\\
+ k_-&=(1.6-c)/c=1.6/(0.2\sqrt2)-1=4\sqrt2-1\approx4.656854.
+\end{aligned}
+\]
+Both exceed four thirds, so the third line attains the worst positional score in either direction, with a tie at zero.
+\[
+ \boxed{H(z)=C+k_+ S,\qquad H(-z)=C+k_- S.}
+\]
+Both expressions increase with \(z\) throughout this example. In radians, the rate of change for either coefficient \(k\) is \(kC-S\), positive since \(k\) exceeds one and \(C\) exceeds \(S\). Changing to degrees multiplies the rate by a positive constant.
+
+\pagehead{Two criteria}{What the reported angle optimizes}
+\step{13. Solve the one-dimensional minimax problem}
+The positional maxima on page 6 increase with the angular separation. So does the normalized angular term, whose denominator is 3 degrees. Thus the largest values on each side occur at the endpoints. Insert \(L=45\degc\) and \(U=50\degc\) into the two functions on page 4.
+\[
+\begin{aligned}
+ A(q)&=\max\{(q-45\degc)/3\degc,\ H(-(q-45\degc))\},\\
+ B(q)&=\max\{(50\degc-q)/3\degc,\ H(50\degc-q)\}.
+\end{aligned}
+\]
+Both constituents of \(A\) strictly increase and both constituents of \(B\) strictly decrease. The crossing is unique. At each bisection step test the midpoint of the current bracket. Keep the right half if \(A\) is smaller, and the left half if \(B\) is smaller. The following values are rounded.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\Row{Trial rotation}&\Row{Left score \(A\)}&\Row{Right score \(B\)}&\Row{Larger side}\\
+\midrule
+47.0000000\textdegree&1.1619126965&1.1683362359&Right\\
+47.0471547\textdegree&1.1657138587&1.1657138618&Right\\
+47.0471548\textdegree&1.1657138668&1.1657138563&Left\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Write \(q^\star\) for the optimal rotation. The crossing gives \(q^\star\approx47.047155\degc\). The larger angular contribution is \((50\degc-q^\star)/3\degc\approx 2.952845/3\approx0.984282\). The two positional contributions of the diagonal line reach \(W^\star\approx1.165714\). One optimal motor aligns the intersections. The optimal angle is unique here. We have not assumed uniqueness of translation.
+
+\step{14. Check the measurement fit on the same data}
+The first two indicated rotations differ by 3 degrees. Their two absolute residuals must sum to at least that difference. Each residual is bounded by its tolerance times the fit score. Hence \(3\degc\le (5\degc+3\degc)E(\Q)\), so \(E(\Q)\ge3/8=0.375\). A centered rotation of \(45\degc+5\degc(3/8)=46.875\degc\) gives respective ratios \(1.875/5=0.375\), \(1.125/3=0.375\) and \(0.625/3\approx0.208333\). It attains the fit bound.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\Row{Centered candidate}&\Row{Rotation}&\Row{Fit \(E\)}&\Row{Worst case \(W\)}\\
+\midrule
+Smallest measurement discrepancy&46.875000\textdegree&\textbf{0.375000}&1.175284\\
+Smallest worst-case disagreement&47.047155\textdegree&0.409431&\textbf{1.165714}\\
+Midpoint of the rotation interval&47.500000\textdegree&0.500000&1.202177\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\aside{Interpretation.}{Both scores are dimensionless. A worst-case value above one is possible because two motions each compatible with the data can disagree by more than a measurement tolerance. This gives no direct bound in millimeters at an independent anatomical target.}
+\source{Run \texttt{python3 check\_planar\_minimax.py} in the source folder for a check using the motor multiplication table. The example is synthetic. This note makes no claim of priority.}
+
+\end{document}
+

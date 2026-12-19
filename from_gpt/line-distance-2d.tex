@@ -1,0 +1,215 @@
+% Standalone document. Compile with latexmk -pdf line-distance-2d.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage{dsfont,accents}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{microtype,booktabs,tabularx,enumitem,tikz,fancyhdr,titlesec}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{153451}
+\definecolor{teal}{HTML}{006960}
+\definecolor{orange}{HTML}{A14319}
+\definecolor{mist}{HTML}{EDF6F4}
+\definecolor{slate}{HTML}{405B70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Distance between two planar lines},
+ pdfsubject={A derivation from Lengyel's Equation (2.99)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}MRI / CT\quad\textbar\quad RIGID REGISTRATION}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\rightmark}}
+\fancyfoot[L]{\small\sffamily\color{slate}Dissertation research notes\quad\textbullet\quad Planar case}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.075}
+\raggedbottom
+\setlist{leftmargin=1.5em,topsep=3pt,itemsep=3pt,parsep=1pt}
+\renewcommand{\arraystretch}{1.23}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\newcommand{\pagehead}[2]{\clearpage\markright{#1}\section{#2}}
+\setcounter{secnumdepth}{0}
+\newcommand{\step}[1]{\subsection*{#1}}
+\newcommand{\aside}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textcolor{teal}{\sffamily\bfseries #1}\enspace #2}}\par\endgroup}
+\newcommand{\source}[1]{\par\smallskip{\small\color{slate}#1\par}}
+\newcommand{\e}{\mathbf e}
+
+
+
+\newcommand{\p}{\mathbf p}
+\newcommand{\g}{\mathbf g}
+\newcommand{\h}{\mathbf h}
+
+\DeclareMathOperator{\att}{att}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\dst}{d_{\mathrm{line}}}
+\newcommand{\ba}{\mathbf a}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\Bnorm}[1]{\left\lVert #1\right\rVert_{\bullet}}
+\newcommand{\Wnorm}[1]{\left\lVert #1\right\rVert_{\circ}}
+\begin{document}
+\markright{Direct substitution}
+\section{Distance between two lines in the plane}
+\textbf{What does Lengyel's Eq. (2.99) give when both inputs are planar lines?} For crossing lines it gives zero. For parallel lines it gives zero weight as well as zero bulk. We can recover the separation by applying the point--line branch of the same equation.
+
+\step{1. Read the homogeneous magnitude}
+Let \(\ba,\bb\) denote the two geometric inputs. Write \(n\) for the dimension of the underlying vector space, three in the planar model. The grade function \(\gr\) returns the number of vector factors of a blade. The wedge takes two multivectors to their exterior product. The antiwedge takes them to their regressive product. We write these operations as \(\wedge\) and \(\vee\), respectively. The attitude operation \(\att\) takes an object to its meet with the horizon. For a line it returns its direction vector at infinity.
+
+Double bars with a filled dot return the bulk norm, a scalar. Double bars with an open circle return the weight norm, an antiscalar. In the planar basis the bulk uses terms without the third basis vector and the weight uses terms containing it. The function \(d\) returns a homogeneous magnitude with a scalar part and an antiscalar part. Equality identifies equal values, plus adds terms, and parentheses group terms or enclose inputs.
+\[
+d(\ba,\bb)=
+\begin{cases}
+ \ba\vee\bb + \Wnorm{\ba\wedge\att(\bb)}
+   &\text{if }\gr(\ba)+\gr(\bb)=n,\\[2pt]
+ \Bnorm{\att(\ba\wedge\bb)}+\Wnorm{\ba\wedge\att(\bb)}
+   &\text{otherwise}.
+\end{cases}
+\tag{2.99}
+\]
+To obtain an unsigned distance, divide the absolute value of the scalar part by the coefficient of the unit antiscalar. This requires nonzero weight.
+
+\step{2. Insert two line bivectors}
+The basis vectors \(\e_1,\e_2,\e_3\) represent the horizontal and vertical ideal directions and the origin. Multiple indices designate their wedge in the indicated order. We write Lengyel's unit antiscalar as \(\e_{321}\). Let \(\g,\h\) be unitized lines. Subscripts \(x,y\) label their unit normal components and \(z\) labels the signed constant in the Cartesian equation. Juxtaposition multiplies numbers or scales a basis element.
+\[
+\g=g_x\e_{23}+g_y\e_{31}+g_z\e_{12},\qquad
+\h=h_x\e_{23}+h_y\e_{31}+h_z\e_{12}.
+\]
+Both grades are two. Their sum is four, so the second branch applies. A grade-four exterior product vanishes in a three-dimensional vector space. By linearity its attitude vanishes too.
+\[
+ \g\wedge\h=0,\qquad \Bnorm{\att(\g\wedge\h)}=0.
+\]
+
+\step{3. Calculate the weight}
+A minus sign indicates subtraction or negation. Define \(\Delta\) as the signed coefficient of the unit antiscalar in the wedge of the first line with the second line's attitude. Using Table 2.33 and the basis order 321 gives
+\[
+\begin{aligned}
+\att(\h)&=h_y\e_1-h_x\e_2,\\
+\g\wedge\att(\h)
+ &=g_xh_y(\e_{23}\wedge\e_1)-g_yh_x(\e_{31}\wedge\e_2)\\
+ &=(g_yh_x-g_xh_y)\e_{321}=\Delta\e_{321}.
+\end{aligned}
+\]
+Each surviving basis product equals the negative unit antiscalar. The other products repeat a basis vector and vanish. Vertical bars take absolute value. The weight norm therefore gives
+\[
+\boxed{d(\g,\h)=0+|\Delta|\e_{321}.}
+\]
+\source{Eric Lengyel, \emph{Projective Geometric Algebra Illuminated} (2024), pp. 76--77, 81, 106--110. See Eqs. (2.94), (2.99), (2.174) and Tables 2.27, 2.29, 2.33--2.35. The substitution is our derivation.}
+
+\pagehead{Two cases}{When can we divide by the weight?}
+\step{4. Nonparallel lines}
+Write \(\dst\) for the function returning the shortest unsigned Euclidean distance between two infinite lines. The subscript identifies the type of inputs. A fraction divides the numerator by the denominator. The symbol \(\ne\) means unequal. The coefficient \(\Delta\) is the negative determinant of the two unit normals. For nonparallel lines the normals are linearly independent, so
+\[
+\Delta\ne 0,\qquad
+\boxed{\dst(\g,\h)=\frac{0}{|\Delta|}=0.}
+\]
+Geometrically, the lines have a common point. Their intersection may lie outside the field of view of either scan.
+
+\step{5. Parallel lines}
+Parallel lines have equal or opposite unit normals. The determinant now vanishes. Substituting directly into the result on page 1 gives
+\[
+\Delta=0,\qquad d(\g,\h)=0+0\,\e_{321}.
+\]
+Both parts vanish. Unitizing would require dividing zero by zero. The resulting pair of zeros carries no information about the separation, even when the two lines coincide.
+
+\step{6. Apply the first branch of Eq. (2.99)}
+First choose equal unit normals. If necessary, negate all three coefficients of the second line. This preserves its set of points. Let \(\p\) be any weight-one point on the first line, with horizontal and vertical coordinates \(p_x,p_y\). Its incidence condition gives
+\[
+ \p=p_x\e_1+p_y\e_2+\e_3,\qquad g_xp_x+g_yp_y=-g_z.
+\]
+A point has grade one and a line has grade two. Their grades now sum to three. The first branch yields
+\[
+ d(\p,\h)=\p\vee\h+\Wnorm{\p\wedge\att(\h)} .
+\]
+\textbf{Scalar part.} In Table 2.29 each vector paired with its complementary bivector gives negative one. Use the equal normals and then the incidence condition.
+\[
+\p\vee\h=-(p_xh_x+p_yh_y+h_z)=g_z-h_z.
+\]
+\textbf{Weight.} The line through the chosen point in the direction of the second line is the first line itself. With equal unit normals the bivector coefficients agree exactly.
+\[
+\begin{aligned}
+ \p\wedge\att(\h)
+ &= h_x\e_{23}+h_y\e_{31}-(p_xh_x+p_yh_y)\e_{12}=\g,\\
+ \Wnorm{\p\wedge\att(\h)}&=\Wnorm{\g}=\e_{321}.
+\end{aligned}
+\]
+Thus the weight coefficient is one. The signed scalar is independent of the chosen point, so its absolute value is the same perpendicular distance from every point on the first line to the second. This proves the minimum over the first line as well.
+\[
+\boxed{\dst(\g,\h)=
+\begin{cases}
+0&\text{if the lines are nonparallel},\\
+|g_z-h_z|&\text{if the unit normals are equal},\\
+|g_z+h_z|&\text{if the unit normals are opposite}.
+\end{cases}}
+\]
+\source{The final case uses the original coefficients before reversing the second normal. This is our derivation of Eq. (19a) in the registration summary. Lengyel gives the planar point--line formula in Table 2.37, p. 111.}
+
+\pagehead{Worked examples}{Two checks with the same first line}
+Use millimetres (mm) throughout. Let \(x,y\) be arbitrary horizontal and vertical coordinates. In each diagram the teal line is the first line and the orange line is the second. The blue point is the same test point on the first line, directly above the origin. A pair of numbers lists the horizontal coordinate first.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\begin{scope}
+\node[navy,font=\sffamily\bfseries] at (2.65,3.9) {Parallel};
+\draw[slate!45,->](-.1,0)--(5.95,0);
+\draw[slate!45,->](1,-.1)--(1,3.54);
+\draw[teal,line width=1.2pt](-.1,1.2)--(5.85,1.2);
+\draw[orange,line width=1.2pt](-.1,3)--(5.85,3);
+\draw[navy,<->,>=Stealth] (3.25,1.2)--(3.25,3) node[midway,right]{3 mm};
+\draw[navy] (3.25,1.38)--(3.43,1.38)--(3.43,1.2);
+\fill[navy] (1,1.2) circle[radius=2.5pt];
+\node[slate,left] at (.93,-.19){0};
+\node[teal,left] at (-.15,1.2){2};
+\node[orange,left] at (-.15,3){5};
+\node[slate] at (2.75,-.55){Every point has the same offset.};
+\end{scope}
+\begin{scope}[xshift=7.65cm]
+\node[navy,font=\sffamily\bfseries] at (2.65,3.9) {Nonparallel};
+\draw[slate!45,->](-.1,0)--(5.95,0);
+\draw[slate!45,->](1,-.1)--(1,3.54);
+\draw[teal,line width=1.2pt](-.1,1.2)--(5.85,1.2);
+\draw[orange,line width=1.2pt](.63,3.37)--(4.3,-.3);
+\draw[navy,dashed,line width=.8pt] (1,1.2)--(1.9,2.1);
+\draw[navy] (1.79,1.99)--(1.90,1.88)--(2.01,1.99);
+\fill[navy] (1,1.2) circle[radius=2.5pt];
+\filldraw[fill=white,draw=navy,thick] (2.8,1.2) circle[radius=2.5pt];
+\draw[navy] (2.87,1.29)--(3.40,1.82)--(3.62,1.82) node[right]{Intersection};
+\node[slate,left] at (.93,-.19){0};
+\node[teal,left] at (-.15,1.2){2};
+\node[orange,left] at (-.15,3){5};
+\node[slate] at (2.75,-.55){At the crossing the offset vanishes.};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\step{Parallel lines at heights 2 and 5 mm}
+The line equations are \(y=2\) and \(y=5\). With both unit normals pointing upward, the two line bivectors and the test point are
+\[
+\g=\e_{31}-2\e_{12},\qquad \h=\e_{31}-5\e_{12},\qquad
+\p=2\e_2+\e_3.
+\]
+The direct line pair has zero weight. Evaluating the first branch at the test point gives
+\[
+d(\p,\h)=3+\e_{321},\qquad \dst(\g,\h)=|-2-(-5)|=3\,\mathrm{mm}.
+\]
+If the second line is represented with the opposite normal, its constant becomes positive five. The opposite-normal formula gives \(|-2+5|=3\), as required.
+
+\step{A second line that crosses the first}
+Keep the first line and the same test point. Replace the second line by \(x+y=5\). The square root returns the nonnegative root and division by a scalar scales every coefficient. Its unitized bivector and the corresponding weight coefficient are
+\[
+\h=\frac{\e_{23}+\e_{31}-5\e_{12}}{\sqrt{2}},
+\qquad |\Delta|=\frac{1}{\sqrt{2}}.
+\]
+The lines meet at \((3,2)\), so the line--line distance is zero. At the blue point \((0,2)\), however, the point--line formula gives a positive distance. The symbol \(\approx\) indicates rounding.
+\[
+\dst(\g,\h)=0,\qquad
+|\p\vee\h|=\frac{3}{\sqrt{2}}\,\mathrm{mm}\approx 2.1213\,\mathrm{mm}.
+\]
+\aside{Implication for registration.}{When two fitted lines cross, their shortest distance loses the positional information at a particular anatomical location. The offset constraint in our registration model fixes a reference point on the measured target line and evaluates its distance to the transformed line there.}
+\end{document}

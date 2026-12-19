@@ -1,0 +1,22 @@
+# Research figures excluded by the repository-wide PNG rule.
+!/pointwise-minimax-disks.png
+!/pointwise-minimax-map.png
+!/segment-tre.png
+!/spatial-tre-map.png
+
+# Keep local reference material out of the repository.
+/References/Lengyel-2024/
+lengyel2024pgai.pdf
+Lengyel-2024*OCR*.md
+
+# Temporary build and runtime files.
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+__pycache__/
+.DS_Store

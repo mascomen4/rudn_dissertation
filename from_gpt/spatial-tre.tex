@@ -1,0 +1,305 @@
+% Standalone document. Compile with latexmk -pdf spatial-tre.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage{dsfont,accents}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{microtype,booktabs,tabularx,enumitem,tikz,fancyhdr,titlesec}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{153451}
+\definecolor{teal}{HTML}{006960}
+\definecolor{orange}{HTML}{A14319}
+\definecolor{mist}{HTML}{EDF6F4}
+\definecolor{slate}{HTML}{405B70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Spatial bounds on target registration error},
+ pdfsubject={A third line in planar projective geometric algebra}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}MRI / CT\quad\textbar\quad RIGID REGISTRATION}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\rightmark}}
+\fancyfoot[L]{\small\sffamily\color{slate}Dissertation research notes\quad\textbullet\quad Two and three lines}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.075}
+\raggedbottom
+\setlist{leftmargin=1.5em,topsep=3pt,itemsep=3pt,parsep=1pt}
+\renewcommand{\arraystretch}{1.23}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\newcommand{\pagehead}[2]{\clearpage\markright{#1}\section{#2}}
+\setcounter{secnumdepth}{0}
+\newcommand{\step}[1]{\subsection*{#1}}
+\newcommand{\aside}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textcolor{teal}{\sffamily\bfseries #1}\enspace #2}}\par\endgroup}
+\newcommand{\source}[1]{\par\smallskip{\small\color{slate}#1\par}}
+\newcommand{\e}{\mathbf e}
+\newcommand{\vol}{\mathds{1}}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\p}{\mathbf p}
+\newcommand{\g}{\mathbf g}
+\newcommand{\h}{\mathbf h}
+\newcommand{\M}{\mathcal M}
+\newcommand{\F}{\mathcal F}
+\newcommand{\act}{\mathcal T}
+\newcommand{\arv}[1]{\underaccent{\sim}{#1}}
+% Lengyel's geometric antiproduct. A dot sits inside the upper part of the vee.
+\newcommand{\gapmark}[2]{\ooalign{\hfil$#1\vee$\hfil\cr
+\hfil\raisebox{.17ex}{$#1\cdot$}\hfil\cr}}
+\newcommand{\gap}{\mathbin{\mathpalette\gapmark\relax}}
+\newcommand{\LS}{\mathrm{LS}}
+\newcommand{\MM}{\mathrm{MM}}
+
+
+\newcommand{\Row}[1]{\textsf{\bfseries #1}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\rr}{\boldsymbol r}
+\newcommand{\ssv}{\boldsymbol s}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Rot}{\mathsf R}
+\newcommand{\J}{\mathsf J}
+\definecolor{outer}{HTML}{F8DEA9}
+\definecolor{bandone}{HTML}{E2F3F0}
+\definecolor{bandtwo}{HTML}{9BD8CE}
+\definecolor{bandthree}{HTML}{47ABA2}
+\definecolor{bandfour}{HTML}{185F6C}
+% The scale is 0.051 cm per mm. Each translation vertex and extreme
+% rotation gives an error sublevel disk. Clip in succession to intersect
+% all such disks. Pair opposite vertices to exploit central symmetry.
+\newcommand{\clipsigned}[2]{%
+  \clip ({#1},{#2}) circle[radius=\treRad cm];
+  \clip ({-(#1)},{-(#2)}) circle[radius=\treRad cm];}
+\newcommand{\vertexclips}[2]{%
+  \pgfmathsetmacro{\vx}{-0.0255*(#1)}
+  \pgfmathsetmacro{\vy}{-0.0255*(#2)}
+  \pgfmathsetmacro{\dxv}{1.168648455*(#2)}
+  \pgfmathsetmacro{\dyv}{1.168648455*(#1)}
+  \clipsigned{\vx-\dxv}{\vy+\dyv}
+  \clipsigned{\vx+\dxv}{\vy-\dyv}}
+\newcommand{\maplayer}[3]{%
+\begin{scope}
+\pgfmathsetmacro{\treRad}{1.168926628*(#2)}
+\vertexclips{.8}{.6}
+\ifnum#1=2
+  \vertexclips{.8}{-.6}
+\else
+  \vertexclips{.317157288}{.6}
+  \vertexclips{.8}{.517157288}
+\fi
+\fill[#3] (-3.06,-3.06) rectangle (3.06,3.06);
+\end{scope}}
+\newcommand{\panel}[3]{%
+\begin{scope}[shift={(#1,0)}]
+\node[font=\sffamily\bfseries\large,navy] at (0,3.52) {#3};
+\fill[outer] (-3.06,-3.06) rectangle (3.06,3.06);
+\maplayer{#2}{3.028}{navy}
+\maplayer{#2}{3}{bandone}
+\maplayer{#2}{2.5}{bandtwo}
+\maplayer{#2}{2}{bandthree}
+\maplayer{#2}{1.5}{bandfour}
+\foreach \x in {-60,-30,0,30,60}{
+  \draw[white,opacity=.55,thin] (\x*.051,-3.06)--(\x*.051,3.06)
+      (-3.06,\x*.051)--(3.06,\x*.051);
+  \node[below,slate] at (\x*.051,-3.07) {\x};
+  \node[left,slate] at (-3.07,\x*.051) {\x};}
+\draw[navy!80,thin](-3.06,-3.06) rectangle (3.06,3.06);
+\foreach \x/\target in {2.04/A,-2.04/B}{
+ \filldraw[fill=navy,draw=white,line width=.9pt] (\x,1.53) circle (2.7pt);
+ \node[fill=navy,rounded corners=1.3pt,inner sep=2pt,text=white,font=\sffamily\small\bfseries] at (\x,1.95){\target};}
+\fill[white](0,0)circle(2pt);
+\node[below,white,font=\sffamily\scriptsize] at (0,-.04){Origin};
+\node[slate] at (0,-3.7){Horizontal position (mm)};
+\end{scope}}
+\newcommand{\maps}{%
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\panel{0}{2}{Two lines}
+\panel{7.48}{3}{Three lines}
+\node[slate,rotate=90] at (-4.05,0){Vertical position (mm)};
+\node[navy,font=\sffamily\bfseries\small] at (3.64,-4.34) {Maximum possible target registration error (mm)};
+\foreach \x/\col/\lab in {-2.2/bandfour/1 to 1.5,.5/bandthree/1.5 to 2,3.2/bandtwo/2 to 2.5,5.9/bandone/2.5 to 3,8.6/outer/Above 3}{
+\filldraw[fill=\col,draw=navy!35] (\x,-4.95) rectangle ++(.42,.28);
+\node[anchor=west,navy] at (\x+.48,-4.81){\lab};}
+\end{tikzpicture}}
+
+
+\begin{document}
+\markright{Spatial error map}
+\section{Where does a third line improve registration?}
+Fix one registration for the whole scan. For each source point, ask how far its predicted position could be from the position under any admissible true motion. This gives a \textbf{map of worst-case target registration error (TRE)}. Its maximum over a region recovers the regional bound.
+
+\step{Two targets at the same distance}
+Call the upper-right target A and the upper-left target B. Both are 30 millimetres (mm) above the intersection. A is 40 mm to the right and B is 40 mm to the left. Both are 50 mm from the origin. The dark outline marks an illustrative tolerance of 3 mm.
+\begin{center}\maps\end{center}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\Row{Location or region}&\Row{Two lines}&\Row{Three lines}&\Row{Reduction}\\
+\midrule
+Origin&1.0000 mm&1.0000 mm&0.0000 mm\\
+Target A&3.1580 mm&2.5576 mm&0.6004 mm\\
+Target B&3.1580 mm&3.1580 mm&0.0000 mm\\
+Entire disk of radius 50 mm&3.1815 mm&3.1815 mm&0.0000 mm\\
+\bottomrule
+\end{tabularx}
+
+\aside{The third line changes which translations remain possible.}{It excludes the motion that gives the largest error at A. The motion giving the largest error at B still fits the observations. Reporting only the maximum over the disk would hide the improvement at A.}
+
+\source{The values are rounded to nearest. The maps extend beyond the disk to show the 3 mm boundary. The tolerances and targets are illustrative. The bounds assume that the true motion is rigid and satisfies all stated constraints.}
+
+\pagehead{Pointwise criterion}{1. Keep the target fixed}
+\step{Measurements and assumptions}
+Place each coordinate origin at the intersection of the first two measured lines. The third line passes through that origin in each scan. The degree sign denotes degrees measured counterclockwise from the positive horizontal axis. Each tolerance is a combined bound for the pair of observations.
+\par\smallskip
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\Row{Line}&\Row{Source}&\Row{Target}&\Row{Angular bound}&\Row{Offset bound}\\
+\midrule
+First&0\textdegree&45\textdegree&5\textdegree&0.6 mm\\
+Second&90\textdegree&138\textdegree&3\textdegree&0.8 mm\\
+Third (added)&45\textdegree&92.5\textdegree&3\textdegree&0.2 mm\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+We assume known correspondences between unoriented lines and restrict rotation to the branch between 0 and 90 degrees. The first two observations allow rotations from 40 to 50 degrees and from 45 to 51 degrees. Their overlap runs from 45 to 50 degrees. The third allows 44.5 to 50.5 degrees. Its angular test preserves the entire overlap.
+
+\step{One reported motor for both maps}
+In Lengyel's planar projective geometric algebra, \(\e_1,\e_2\) represent the two coordinate directions and \(\e_3\) the origin. Numeric subscripts label basis elements. The double-struck one \(\vol\) denotes the unit antiscalar with ordered basis indices 321. Let \(x,y\) be numerical source coordinates in mm and \(\p\) their weight-one point. Write \(\Q\) for the reported motor, a rotation of 47.5 degrees about the origin. Its coefficients use the half-angle.
+
+The sine and cosine functions \(\sin,\cos\) return the vertical and horizontal unit-circle components of an angle. Equality identifies equal quantities, juxtaposition scales a basis element or multiplies numbers, and addition combines terms. Parentheses group terms, list coordinates or enclose function inputs.
+\[
+\p=x\e_1+y\e_2+\e_3,\qquad
+\Q=\sin(23.75\dg)\e_3+\cos(23.75\dg)\vol .
+\]
+
+\step{Evaluate that motor at one point}
+Let \(k\) count the line pairs used, either two or three. Write \(\F_k\) for the set of unitized motors satisfying those observations, and \(\PP\) for one possible true motor. The dotted vee \(\gap\) takes two multivectors and returns their geometric antiproduct. A lower tilde takes a motor to its antireverse, negating its vector part and keeping the antiscalar part.
+
+The function \(d\) returns Euclidean distance between two unitized points. Membership \(\in\) means belongs to, and \(\max\) returns the greatest attained value over its indicated choices. Define \(U_k\) to take a source point and return the largest possible TRE for this fixed registration.
+\begin{equation}
+\boxed{U_k(\p)=\max_{\PP\in\F_k}
+d\bigl(\Q\gap\p\gap\arv{\Q},\,\PP\gap\p\gap\arv{\PP}\bigr).}
+\end{equation}
+The target stays fixed inside this maximum. Repeating the calculation at each point gives the maps. Taking the maximum over the whole disk then gives the regional bound.
+
+\source{Notation follows Eric Lengyel, \emph{Projective Geometric Algebra Illuminated} (2024), pp. 107, 111 and 165--167. The uncertainty model and the pointwise loss are our application.}
+
+
+\pagehead{Translation constraints}{2. What does the new line exclude?}
+\step{Express the translation along the rotated source axes}
+Let \(\beta\) be the possible true rotation. Write \(\Rot_\beta\) for the operation that takes a coordinate pair and returns the pair rotated about the origin by the angle in the subscript. A minus sign denotes subtraction or negation. Let \(\rr\) denote the source coordinates of \(\p\). Let \(\mathbf t\) be the image of the origin in target coordinates. Let \(\ssv\) denote that same shift expressed along the rotated source axes, with components \(a,b\).
+\[
+\rr=(x,y),\qquad \ssv=(a,b)=\Rot_{-\beta}\mathbf t,\qquad
+\Rot_\beta\rr+\mathbf t=\Rot_\beta(\rr+\ssv).
+\]
+This choice of coordinates makes the translation constraints independent of the true rotation. The physical translation in the target scan rotates with the axes.
+
+\step{Turn each offset bound into a strip}
+The offset is the perpendicular distance from the target origin to a transformed source line. In the rotated axes it is the magnitude of the translation along the source normal. Vertical bars return absolute value, a fraction divides, and the square root returns the nonnegative root. The symbol \(\le\) means at most. All lengths below are numerical values in mm.
+
+The first line is horizontal and the second vertical. The diagonal third line has unit normal \((-1,1)/\sqrt{2}\). The tests are therefore
+\[
+\underbrace{|b|\le0.6}_{\text{first line}},\qquad
+\underbrace{|a|\le0.8}_{\text{second line}},\qquad
+\underbrace{\frac{|b-a|}{\sqrt{2}}\le0.2}_{\text{third line}}.
+\]
+In Lengyel's notation let \(\g_3\) be the third source line. The bivectors \(\e_{23},\e_{31}\) are exterior products of basis vectors in the stated order. The plain vee \(\vee\) is the antiwedge. On a weight-one point and a unitized line it returns a signed incidence scalar whose magnitude is the perpendicular distance. The same third test follows from
+\[
+\g_3=\frac{-\e_{23}+\e_{31}}{\sqrt2},\qquad
+\left|\e_3\vee\bigl(\PP\gap\g_3\gap\arv{\PP}\bigr)\right|
+=\frac{|b-a|}{\sqrt2}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=3.45cm,y=3.45cm,font=\sffamily\small]
+\fill[outer](-.8,-.6) rectangle (.8,.6);
+\fill[bandtwo](-.8,-.6)--(-.3171573,-.6)--(.8,.5171573)--(.8,.6)--(.3171573,.6)--(-.8,-.5171573)--cycle;
+\draw[teal,thick](-.8,-.5171573)--(.3171573,.6) (-.3171573,-.6)--(.8,.5171573);
+\draw[navy](-.8,-.6) rectangle (.8,.6);
+\draw[slate,dashed](-.8,0)--(.8,0) (0,-.6)--(0,.6);
+\foreach \x/\y in {-.8/-.6,-.3171573/-.6,.8/.5171573,.8/.6,.3171573/.6,-.8/-.5171573}{\fill[navy](\x,\y) circle(1.7pt);}
+\node[below] at (0,-.63) {Horizontal shift along the rotated axes};
+\node[rotate=90] at (-.96,0) {Vertical shift};
+\node[anchor=west,text width=7.05cm,align=left] at (1,.03) {The rectangle allows all shifts consistent with two lines. The teal hexagon survives the third test.\\[6pt]
+The shift \((0.8,-0.6)\) gives a perpendicular offset of about 0.990 mm. It is excluded.\\[6pt]
+The shift \((-0.8,-0.6)\) gives about 0.141 mm. It remains possible.};
+\end{tikzpicture}
+\end{center}
+
+
+\pagehead{Exact calculation}{3. Evaluate the field with finitely many tests}
+\step{Rotate the discrepancy back into the source frame}
+Let \(\delta\) denote true rotation minus reported rotation. It ranges from negative 2.5 degrees to positive 2.5 degrees. Define \(\mathbf z_\delta\) to take the source coordinate pair and return the rotation-only discrepancy expressed in the rotated axes. The Euclidean norm, written with double bars, takes a coordinate pair and returns its length. A superscript 2 squares a real number.
+\begin{align}
+\delta&=\beta-47.5\dg,\\
+\mathbf z_\delta(\rr)&=\rr-\Rot_{-\delta}\rr\\
+&=\bigl((1-\cos\delta)x-y\sin\delta,\ (1-\cos\delta)y+x\sin\delta\bigr).
+\end{align}
+Rotating both transformed points back by the true angle preserves their distance. In this frame the true image has coordinates \(\rr+\ssv\) and the reported image has coordinates \(\Rot_{-\delta}\rr\). Their separation is \(\|\ssv+\mathbf z_\delta(\rr)\|\).
+
+\step{Only the corners of the polygon are needed}
+Let \(\V_k\) be the translation vertices for \(k\) lines. The paired sign \(\pm\) in front of a pair includes that vector and its opposite. Braces list the elements of a set. The third strip meets the sides of the rectangle at the points obtained by setting its inequality to equality.
+\begin{align}
+\V_2&=\{\pm(0.8,0.6),\ \pm(0.8,-0.6)\},\\
+\V_3&=\{\pm(0.8,0.6),\ \pm(0.6-0.2\sqrt2,0.6),\
+                 \pm(0.8,0.8-0.2\sqrt2)\}.
+\end{align}
+Each allowed shift is a weighted average of vertices with nonnegative weights summing to one. For any fixed angle, the triangle inequality bounds the resulting length by the largest length at a vertex.
+
+\step{Only the two extreme angles are needed}
+Let \(\mathbf v\) stand for a vertex, \(t\) for the magnitude of \(\delta\), and \(\J\) for a counterclockwise quarter turn of a coordinate pair. The dot between vectors returns the sum of products of corresponding coordinates. Take the larger squared distance over both signs of the angle and both signs of the vertex. Expanding the square gives
+\[
+\|\mathbf v\|^2+2(1-\cos t)\bigl(\|\rr\|^2+|\mathbf v\cdot\rr|\bigr)
++2\sin t\,|\mathbf v\cdot\J\rr|.
+\]
+The vertex sign makes the first cross term nonnegative. The angle sign then makes the other one nonnegative. Both trigonometric factors increase as the angle magnitude goes from zero to 2.5 degrees. Hence the maximum is attained at an endpoint.
+
+\begin{equation}
+\boxed{U_k(\p)=
+\max_{\delta\in\{-2.5\dg,\,2.5\dg\}}\;
+\max_{\mathbf v\in\V_k}
+ \|\mathbf v+\mathbf z_\delta(\rr)\|.}
+\end{equation}
+\source{This is an exact reduction to eight distances for two lines and twelve for three. The proof uses the centred symmetry of both the angle interval and the translation polygon.}
+
+\pagehead{Worked targets}{4. Compare the two targets}
+\step{Target A is 40 mm right and 30 mm up}
+For two lines, one maximizing angle difference is negative 2.5 degrees. The symbol \(\approx\) denotes rounding. Evaluating the coordinate formula on page 4 gives
+\[
+\mathbf z_{-2.5\dg}((40,30))\approx (1.34665,-1.71622).
+\]
+The admissible shift \((0.8,-0.6)\) increases both component magnitudes. The resulting vector is approximately \((2.14665,-2.31622)\), of length 3.1580 mm. The third line rules out this shift.
+
+With three lines, the maximum switches to positive 2.5 degrees. The new maximizing shift lies where the upper edge of the rectangle meets the diagonal strip. Let \(\p_A,\p_B\) denote the weight-one source points for targets A and B, respectively.
+\[
+\begin{aligned}
+\mathbf z_{2.5\dg}((40,30))&\approx(-1.27051,1.77333),\\
+\mathbf v&=(0.6-0.2\sqrt2,\,0.6)\approx(0.31716,0.6),\\
+U_3(\p_A)&\approx\|(-0.95335,2.37333)\|\approx2.5576\mm .
+\end{aligned}
+\]
+
+\step{Target B is 40 mm left and 30 mm up}
+At positive 2.5 degrees the rotation-only discrepancy for B is approximately \((-1.34665,-1.71622)\). A maximizing shift is \((-0.8,-0.6)\). That corner satisfies the third test. The old maximum is still attainable and adding a constraint can only reduce the set of possibilities. Therefore
+\[
+U_2(\p_B)=U_3(\p_B)\approx3.1580\mm .
+\]
+
+\step{Why the disk maximum stays the same}
+The translation polygons both contain an opposite pair of corners of length 1 mm. Every other shift has length at most 1 mm. For a fixed pair of rotations the boundary point of a disk can be chosen so that the rotation error points along a worst translation. This realizes the sum of the two lengths.
+
+Let \(R\) denote a positive source disk radius in mm. Let \(B(R)\) be the worst displacement anywhere in that disk for the reported motor. In both examples,
+\[
+B(R)=1\mm+2R\sin(1.25\dg),\qquad B(50\mm)\approx3.1815\mm .
+\]
+No alternative translation can be closer than 1 mm to both opposite corners at any fixed true angle. No alternative rotation can be within less than 2.5 degrees of both angular endpoints. Since the disk can align the errors, this also proves the reported motor remains minimax for the disk.
+
+\aside{A regional question.}{With a 3 mm tolerance, target A moves inside the acceptable region, while B remains outside. The threshold is illustrative and has no clinical calibration.}
+\end{document}

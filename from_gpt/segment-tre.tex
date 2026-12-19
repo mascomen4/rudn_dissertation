@@ -1,0 +1,150 @@
+% Standalone document. Compile with latexmk -pdf segment-tre.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage{dsfont,accents}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{microtype,booktabs,tabularx,enumitem,tikz,fancyhdr,titlesec}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{153451}
+\definecolor{teal}{HTML}{006960}
+\definecolor{orange}{HTML}{A14319}
+\definecolor{mist}{HTML}{EDF6F4}
+\definecolor{slate}{HTML}{405B70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Registration error along a straight target segment},
+ pdfsubject={Endpoint bound for a single rigid registration}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}MRI / CT\quad\textbar\quad RIGID REGISTRATION}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\rightmark}}
+\fancyfoot[L]{\small\sffamily\color{slate}Dissertation research notes\quad\textbullet\quad Planar case}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.075}
+\raggedbottom
+\setlist{leftmargin=1.5em,topsep=3pt,itemsep=3pt,parsep=1pt}
+\renewcommand{\arraystretch}{1.23}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\newcommand{\pagehead}[2]{\clearpage\markright{#1}\section{#2}}
+\setcounter{secnumdepth}{0}
+\newcommand{\step}[1]{\subsection*{#1}}
+\newcommand{\aside}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textcolor{teal}{\sffamily\bfseries #1}\enspace #2}}\par\endgroup}
+\newcommand{\source}[1]{\par\smallskip{\small\color{slate}#1\par}}
+\newcommand{\e}{\mathbf e}
+\newcommand{\vol}{\mathds{1}}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\p}{\mathbf p}
+\newcommand{\g}{\mathbf g}
+\newcommand{\h}{\mathbf h}
+\newcommand{\M}{\mathcal M}
+\newcommand{\F}{\mathcal F}
+\newcommand{\act}{\mathcal T}
+\newcommand{\arv}[1]{\underaccent{\sim}{#1}}
+
+\newcommand{\Row}[1]{\textsf{\bfseries #1}}
+\newcommand{\seg}{\mathcal S}
+\newcommand{\err}{\boldsymbol\delta}
+\newcommand{\pa}{\p_A}
+\newcommand{\pb}{\p_B}
+\begin{document}
+\markright{A segment as the target}
+\section{How far could a registered segment move?}
+\textbf{For the maximum pointwise error along a straight segment, check both endpoints.} This is exact under the rigid model. To see how the error varies along the segment, evaluate intermediate points as well.
+
+\step{1. Separate the observations from the target}
+The three line pairs constrain the motion. We follow a separate target segment under each admissible motion. Its supporting line in PGA gives its direction and offset. Keep the source endpoints, assumed known here, to specify its extent.
+
+Let \(\seg\) denote the closed segment and \(\p\) a weight-one point on it. Subscripts A and B designate the endpoints. Let \(\F_3\) be the admissible unitized motors for the three line pairs. From this set choose one reported motor \(\Q\) and let \(\PP\) be any possible true motor.
+
+The map \(\act\) applies the subscripted motor to a point by Lengyel's sandwich antiproduct. The function \(d\) returns the Euclidean distance between two weight-one points in millimetres (mm). Let \(U_3\) take a point and a fixed reported motor and return the largest possible error there under the three line constraints.
+
+The sign \(\in\) means belongs to. A maximum returns the largest attained value. Parentheses group terms or list inputs separated by commas. Equality identifies equal quantities.
+\[
+ U_3(\p,\Q)=\max_{\PP\in\F_3}
+ d\bigl(\act_{\Q}(\p),\act_{\PP}(\p)\bigr).
+\]
+
+\step{2. Prove that the endpoints suffice}
+Fix both motors. Let \(t\) denote the fraction of the way from A to B, from zero to one inclusive. Subscript \(t\) identifies the corresponding source point. Let \(\err\) take a point to the vector of reported coordinates minus true coordinates in the second scan. Juxtaposition scales a point or vector, plus adds components, and minus subtracts. Rigid motions preserve the fraction along a segment. Thus
+\[
+ \p_t=(1-t)\pa+t\pb,\qquad
+ \err(\p_t)=(1-t)\err(\pa)+t\err(\pb).
+\]
+Double bars return the Euclidean length of a vector. The symbol \(\le\) means at most, and braces list the values to compare. The triangle inequality gives
+\[
+ \|\err(\p_t)\|\le (1-t)\|\err(\pa)\|+t\|\err(\pb)\|
+ \le \max\{\|\err(\pa)\|,\|\err(\pb)\|\}.
+\]
+Both endpoints belong to the segment. The larger error is attained for each fixed pair of motors. Taking the worst case over true motors preserves the result, even when different motions maximize the two endpoint errors.
+
+\step{3. Choose one motor for the segment}
+Let \(W\) take the reported motor and return the worst error anywhere on this segment. Let \(B_{\seg}\) denote the best guaranteed bound, with its subscript identifying the segment. The minimum returns the smallest attained value over the candidate motors.
+\[
+\boxed{W(\Q)=\max_{\p\in\seg} U_3(\p,\Q)
+=\max\{U_3(\pa,\Q),U_3(\pb,\Q)\}.}
+\qquad
+B_{\seg}=\min_{\Q\in\F_3}W(\Q).
+\]
+\source{Eric Lengyel, \emph{Projective Geometric Algebra Illuminated} (2024), pp. 107, 111, 167, Eqs. (2.173), (3.199), (3.201) and Table 2.37. The error model and endpoint proof here are our application.}
+
+\pagehead{Worked three-line example}{An 80 mm target in the first scan}
+Use our earlier targets as endpoints. Both are 30 mm above the measured intersection. A lies 40 mm to the right and B lies 40 mm to the left. The midpoint is directly above the intersection. The segment is an independent target and adds no fourth line constraint.
+
+\step{Which motor protects the entire segment?}
+All three reported motors below rotate by 47.5 degrees. Their translations differ. Horizontal and vertical translations are measured in the second scan. Negative numbers indicate leftward or downward motion. All entries are in mm, rounded after calculation. Each row uses a single motor at every location.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{\Row{Translation}}&\multicolumn{4}{c}{\Row{Worst possible error}}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-7}
+\Row{Motor}&\Row{Horizontal}&\Row{Vertical}&\Row{B}&\Row{Midpoint}&\Row{A}&\Row{Segment}\\
+\midrule
+Original &0&0&3.1580&2.2003&2.5576&3.1580\\
+Optimized for A&\(-0.032550\)&\(-0.057309\)&3.2047&2.2662&\textbf{2.5454}&3.2047\\
+Optimized for B&0.090181&0.004499&\textbf{3.1525}&2.2280&2.6422&\textbf{3.1525}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two admissible images of B are about 6.304982 mm apart. No prediction can be closer than half that distance to both. The last motor achieves this lower bound at B and a smaller error at A. The endpoint proof therefore certifies this motor for the whole segment, even among motors absent from the table.
+
+\step{What happens in the interior?}
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+\begin{scope}[x=.157cm,y=3.1cm,shift={(0,-2)}]
+\foreach \y in {2.0,2.3,2.6,2.9,3.2}{
+  \draw[slate!18](-40,\y)--(40,\y);
+  \node[left,slate] at (-40,\y) {\y};}
+\foreach \x in {-40,-20,0,20,40}{
+  \draw[slate!18] (\x,2)--(\x,3.2);
+  \node[below,slate] at (\x,2) {\x};}
+\draw[orange,dashed,thick] (-40,3.152491)--(40,2.642160);
+\draw[teal,very thick] plot coordinates {(-40.0,3.1524911) (-39.0,3.1208349) (-38.0,3.0894706) (-37.0,3.0584069) (-36.0,3.0276533) (-35.0,2.9972193) (-34.0,2.9671147) (-33.0,2.9373496) (-32.0,2.9079344) (-31.0,2.8788800) (-30.0,2.8501973) (-29.0,2.8218976) (-28.0,2.7939926) (-27.0,2.7664942) (-26.0,2.7394148) (-25.0,2.7127667) (-24.0,2.6865629) (-23.0,2.6608165) (-22.0,2.6355409) (-21.0,2.6107497) (-20.0,2.5864570) (-19.0,2.5626768) (-18.0,2.5394236) (-17.0,2.5167120) (-16.0,2.4945567) (-15.0,2.4729728) (-14.0,2.4519752) (-13.0,2.4315793) (-12.0,2.4118002) (-11.0,2.3926533) (-10.0,2.3741539) (-9.0,2.3563171) (-8.0,2.3391582) (-7.0,2.3226923) (-6.0,2.3069340) (-5.0,2.2918981) (-4.0,2.2775987) (-3.0,2.2640500) (-2.0,2.2512655) (-1.0,2.2392581) (0.0,2.2280405) (1.0,2.2176248) (2.0,2.2080221) (3.0,2.1992432) (4.0,2.1912980) (5.0,2.1841956) (6.0,2.1779442) (7.0,2.1725512) (8.0,2.1680229) (9.0,2.1643648) (10.0,2.1615814) (11.0,2.1602888) (12.0,2.1609368) (13.0,2.1624651) (14.0,2.1648718) (15.0,2.1681539) (16.0,2.1723076) (17.0,2.1773277) (18.0,2.1832084) (19.0,2.1899427) (20.0,2.1975228) (21.0,2.2059399) (22.0,2.2151844) (23.0,2.2252462) (24.0,2.2361141) (25.0,2.2477765) (26.0,2.2602210) (27.0,2.2734348) (28.0,2.2874046) (29.0,2.3021167) (30.0,2.3175568) (31.0,2.3337106) (32.0,2.3505632) (33.0,2.3680999) (34.0,2.4050368) (35.0,2.4442078) (36.0,2.4835275) (37.0,2.5229889) (38.0,2.5625855) (39.0,2.6023110) (40.0,2.6421598)};
+\foreach \x/\y in {-40/3.152491,0/2.228041,40/2.642160}
+ \filldraw[draw=white,fill=teal,line width=.6pt] (\x,\y) circle (2.7pt);
+\node[navy,above right,font=\sffamily\bfseries\small] at (-40,3.15) {B \quad 3.1525};
+\node[navy,above left,font=\sffamily\bfseries\small] at (40,2.726) {A \quad 2.6422};
+\node[navy,below left] at (-.5,2.22) {Midpoint \quad 2.2280};
+\node[orange,rotate=-7.2,fill=white,inner sep=1pt] at (-3,2.919){Linear upper bound};
+\node[teal,align=center] at (7,2.49) {Worst error at each point};
+\node[slate,rotate=90] at (-47,2.6) {Error bound (mm)};
+\node[slate] at (0,1.765) {Horizontal position in the first scan (mm)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+The solid curve uses the motor optimized for B. It shows individual bounds calculated every millimetre. The dashed line interpolates the endpoint bounds. It lies above the curve by the triangle inequality. The proof on page 1 covers the entire continuous segment, including positions between samples.
+
+\aside{Which error do you need?}{To protect the same anatomical points, compare their images under the reported and possible true motors. To compare two observed segments without point correspondences, a symmetric Hausdorff distance measures how closely their shapes agree. Compute the distance from each endpoint to the closest point on the other closed segment, in both directions, and keep the largest of the four distances.}
+
+\source{The numbers use the model in \emph{Pointwise minimax registration with three lines}, pp. 2--5. They assume a single rigid true motion within the prescribed bounds. Additional uncertainty in locating the target endpoints requires its own model.}
+\end{document}

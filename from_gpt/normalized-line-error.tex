@@ -1,0 +1,514 @@
+% Standalone document. Compile with latexmk -pdf normalized-line-error.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage{dsfont,accents}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{microtype,booktabs,tabularx,enumitem,tikz,fancyhdr,titlesec}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{153451}
+\definecolor{teal}{HTML}{006960}
+\definecolor{orange}{HTML}{A14319}
+\definecolor{mist}{HTML}{EDF6F4}
+\definecolor{slate}{HTML}{405B70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Normalized registration error for planar lines},
+ pdfsubject={Three line pairs in projective geometric algebra}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{navy}MRI / CT\quad\textbar\quad RIGID REGISTRATION}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\rightmark}}
+\fancyfoot[L]{\small\sffamily\color{slate}Dissertation research notes\quad\textbullet\quad Planar case}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.075}
+\raggedbottom
+\setlist{leftmargin=1.5em,topsep=3pt,itemsep=3pt,parsep=1pt}
+\renewcommand{\arraystretch}{1.23}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\newcommand{\pagehead}[2]{\clearpage\markright{#1}\section{#2}}
+\setcounter{secnumdepth}{0}
+\newcommand{\step}[1]{\subsection*{#1}}
+\newcommand{\aside}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textcolor{teal}{\sffamily\bfseries #1}\enspace #2}}\par\endgroup}
+\newcommand{\source}[1]{\par\smallskip{\small\color{slate}#1\par}}
+\newcommand{\e}{\mathbf e}
+\newcommand{\vol}{\mathds{1}}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\p}{\mathbf p}
+\newcommand{\g}{\mathbf g}
+\newcommand{\h}{\mathbf h}
+\newcommand{\M}{\mathcal M}
+\newcommand{\F}{\mathcal F}
+\newcommand{\act}{\mathcal T}
+\newcommand{\arv}[1]{\underaccent{\sim}{#1}}
+% Lengyel's geometric antiproduct. A dot sits inside the upper part of the vee.
+\newcommand{\gapmark}[2]{\ooalign{\hfil$#1\vee$\hfil\cr
+\hfil\raisebox{.17ex}{$#1\cdot$}\hfil\cr}}
+\newcommand{\gap}{\mathbin{\mathpalette\gapmark\relax}}
+\newcommand{\LS}{\mathrm{LS}}
+\newcommand{\MM}{\mathrm{MM}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\degc}{^{\circ}}
+\newcommand{\Row}[1]{\textsf{\bfseries #1}}
+
+
+\newcommand{\kk}{\mathbf k}
+\newcommand{\ang}{\omega}
+\newcommand{\origin}{\mathbf o}
+\begin{document}
+\markright{Definition}
+\section{Normalized registration error for planar lines}
+Given a candidate rigid motion from the first scan to the second, how much of each line's angular and positional tolerance does the fit use? We derive the answer for one correspondence and then substitute the three measured pairs.
+
+\step{1. Choose what to measure}
+Let \(i\) index a matched line pair. A subscript 1, 2 or 3 identifies a particular pair. Write \(\g_i\) for the measured source line, \(\h_i\) for its measured target, \(\Q\) for a candidate unitized planar motor and \(\kk_i\) for the result of transforming the source line by that motor. The lines are infinite and unoriented.
+
+Fix a reference point \(\p_i\) on the measured target line before evaluating the motor. We measure the smaller angle between the lines and the perpendicular distance from this point to the transformed line. The offset depends on the chosen reference point.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[navy,very thick] (0,.1)--(12.8,.1);
+\draw[teal,very thick] (0,-.6)--(12.8,2.6);
+\fill[navy] (2.8,.1) circle(2.2pt);
+\node[navy,below right] at (2.8,.02){Intersection};
+\draw[orange,thick] (4.6,.1) arc [start angle=0,end angle=14.03624,radius=1.8];
+\node[orange] at (5.57,.43){Angle};
+\draw[orange,thick,dashed] (10,.1)--(9.57647,1.79412);
+\draw[orange] (9.62498,1.60009)--(9.43095,1.55158)--(9.38244,1.74561);
+\fill[orange](10,.1)circle (2.5pt);
+\fill[orange](9.57647,1.79412) circle (1.7pt);
+\node[orange,right] at (9.95,1.03){Offset};
+\node[orange,below] at (10,.02){Fixed reference point};
+\node[navy,above right] at (0,.22){Measured target};
+\node[teal,rotate=14.03624,above] at (8,1.4){Transformed source};
+\end{tikzpicture}
+\end{center}
+The lines in this diagram intersect, so their shortest distance is zero. The positive offset at our reference point still records a mismatch. This choice defines a registration error relative to the measured target. A different reference point can give a different score.
+
+\step{2. Express each residual as a fraction of its tolerance}
+Let \(a_i\) and \(b_i\) take a motor and return the angular error in degrees and the unsigned offset in millimetres (mm). Let \(\alpha_i\) and \(\beta_i\) be the corresponding strictly positive tolerances. Let \(r_i\) and \(s_i\) return the respective normalized errors for a motor. Parentheses enclose function inputs or group terms. Equality identifies equal quantities and a fraction divides its numerator by its denominator.
+\[
+ r_i(\Q)=\frac{a_i(\Q)}{\alpha_i},\qquad
+ s_i(\Q)=\frac{b_i(\Q)}{\beta_i}.
+\]
+Both ratios are dimensionless. A value of one means that the corresponding tolerance is fully used.
+
+\step{3. Choose the maximum as the error for one pair}
+Let \(E_i\) take a motor and return the smallest common factor by which both tolerances must be scaled to cover that pair's errors. Let \(\lambda\) be a candidate nonnegative factor. Juxtaposition multiplies, \(\le\) means at most, and the double arrow means equivalence. Division by a positive tolerance preserves an inequality.
+\[
+\begin{aligned}
+ a_i(\Q)\le\lambda\alpha_i&\quad\Longleftrightarrow\quad r_i(\Q)\le\lambda,\\
+ b_i(\Q)\le\lambda\beta_i&\quad\Longleftrightarrow\quad s_i(\Q)\le\lambda.
+\end{aligned}
+\]
+The smallest such factor is the larger ratio. The maximum returns the largest number listed in braces.
+\[
+\boxed{E_i(\Q)=\max\{r_i(\Q),s_i(\Q)\}
+=\max\left\{\frac{a_i(\Q)}{\alpha_i},\frac{b_i(\Q)}{\beta_i}\right\}.}
+\]
+\source{The reference point and the maximum are choices in our registration model. Lengyel supplies the geometric operations used to evaluate both residuals.}
+
+\pagehead{Geometry of a line pair}{From a line to its transformed equation}
+\step{4. Encode the measurements}
+In Lengyel's planar projective geometric algebra, \(\e_1,\e_2\) are the horizontal and vertical ideal directions and \(\e_3\) is the origin. A pair of basis indices denotes the exterior product, which takes the two basis vectors in that order and returns their oriented bivector. The double-struck one denotes the unit antiscalar with basis order 321. A minus sign subtracts or negates, addition combines terms, and a superscript 2 squares a scalar.
+
+Measure angles counterclockwise from the horizontal axis. The degree sign means degrees. Write \(\theta_i\) for the source direction and \(\psi_i\) for the measured target direction. For any angle, cosine and sine return the horizontal and vertical components on the unit circle. A quarter turn counterclockwise sends a direction to the chosen unit normal. Pairs list horizontal then vertical components. Thus for an arbitrary direction \(\theta\) the normal is
+\[
+ (\cos(\theta+90\degc),\sin(\theta+90\degc))=(-\sin\theta,\cos\theta).
+\]
+Let \(g_{i,z},h_{i,z}\) denote the signed constants of the two line equations. The label \(z\) selects the position coefficient. With the two normal components in the first two bivector slots, the measured lines are
+\[
+\begin{aligned}
+ \g_i&=-\sin\theta_i\,\e_{23}+\cos\theta_i\,\e_{31}+g_{i,z}\e_{12},\\
+ \h_i&=-\sin\psi_i\,\e_{23}+\cos\psi_i\,\e_{31}+h_{i,z}\e_{12}.
+\end{aligned}
+\]
+Let \(x,y\) denote the coordinates of a point on the source line. The normal components multiply the respective point coordinates. Its incidence equation is
+\[
+ -x\sin\theta_i+y\cos\theta_i+g_{i,z}=0.
+\]
+
+\step{5. Apply one motor to the source line}
+The motor coefficients \(Q_x,Q_y,Q_z,Q_w\) multiply the three basis vectors and the unit antiscalar, in order. Here the subscripts identify motor components. The dotted vee takes two multivectors and returns their geometric antiproduct. A lower tilde takes a motor to its antireverse, negating the vector part and preserving the antiscalar part.
+\[
+\begin{aligned}
+\Q&=Q_x\e_1+Q_y\e_2+Q_z\e_3+Q_w\vol,\qquad Q_z^2+Q_w^2=1,\\
+\arv{\Q}&=-Q_x\e_1-Q_y\e_2-Q_z\e_3+Q_w\vol,\\
+\kk_i&=\Q\gap\g_i\gap\arv{\Q}.
+\end{aligned}
+\]
+We will evaluate the same action by transforming the points of the line. Write \(\ang\) for physical rotation and \(C,S\) for its cosine and sine. Let \(t_x,t_y\) be the horizontal and vertical translation after rotation, in second-scan axes. Lengyel's Eq. (3.199) gives
+\[
+\begin{aligned}
+C&=\cos\ang=1-2Q_z^2,& S&=\sin\ang=2Q_zQ_w,\\
+t_x&=2(Q_xQ_z+Q_yQ_w),&t_y&=2(Q_yQ_z-Q_xQ_w).
+\end{aligned}
+\]
+Let \(X,Y\) be the image coordinates of the source point. Applying the motor to it yields
+\[
+ X=Cx-Sy+t_x,\qquad Y=Sx+Cy+t_y .
+\]
+\source{Eric Lengyel, \emph{Projective Geometric Algebra Illuminated} (2024), pp. 106--107, 110, 166--168. See Eqs. (2.174), (3.194), (3.199), (3.201), (3.207) and Tables 3.11--3.12.}
+
+\pagehead{Expanding the transformation}{How rotation and translation enter the line}
+\step{6. Express the source point in terms of its image}
+Square brackets group terms. Subtract each translation component first. Then take the two linear combinations below. The mixed terms cancel. The sum of the squared cosine and sine is one.
+\[
+\begin{aligned}
+ X-t_x&=Cx-Sy,&Y-t_y&=Sx+Cy.
+\end{aligned}
+\]
+\[
+\begin{aligned}
+ C(X-t_x)+S(Y-t_y)
+   &=C(Cx-Sy)+S(Sx+Cy)\\
+   &=C^2x-CSy+S^2x+SCy\\
+   &=(C^2+S^2)x=x,\\[3pt]
+ -S(X-t_x)+C(Y-t_y)
+   &=-S(Cx-Sy)+C(Sx+Cy)\\
+   &=-SCx+S^2y+CSx+C^2y\\
+   &=(S^2+C^2)y=y.
+\end{aligned}
+\]
+
+\step{7. Substitute into the source line equation}
+Every source point on the line satisfies the incidence equation from page 2. Substituting for each coordinate gives the equation obeyed by all its images.
+\[
+\begin{aligned}
+0={}&-x\sin\theta_i+y\cos\theta_i+g_{i,z}\\
+={}&-\bigl[C(X-t_x)+S(Y-t_y)\bigr]\sin\theta_i\\
+ &+\bigl[-S(X-t_x)+C(Y-t_y)\bigr]\cos\theta_i+g_{i,z}\\
+={}&-C(X-t_x)\sin\theta_i-S(Y-t_y)\sin\theta_i\\
+ &-S(X-t_x)\cos\theta_i+C(Y-t_y)\cos\theta_i+g_{i,z}\\
+={}&-(C\sin\theta_i+S\cos\theta_i)(X-t_x)\\
+ &+(C\cos\theta_i-S\sin\theta_i)(Y-t_y)+g_{i,z}.
+\end{aligned}
+\]
+Let \(\chi_i\) denote the direction of the transformed source line. The angle addition identities identify the coefficients of the two translated coordinates.
+\[
+\begin{aligned}
+ \chi_i&=\theta_i+\ang,\\
+ \sin\chi_i&=\sin\theta_i\cos\ang+\cos\theta_i\sin\ang=C\sin\theta_i+S\cos\theta_i,\\
+ \cos\chi_i&=\cos\theta_i\cos\ang-\sin\theta_i\sin\ang=C\cos\theta_i-S\sin\theta_i.
+\end{aligned}
+\]
+
+\step{8. Read off the signed position coefficient}
+Let \(d_i\) denote the signed constant of the transformed line. It depends on the motor. Expand the translated coordinates to separate the constant.
+\[
+\begin{aligned}
+0&=-(X-t_x)\sin\chi_i+(Y-t_y)\cos\chi_i+g_{i,z}\\
+ &=-X\sin\chi_i+t_x\sin\chi_i+Y\cos\chi_i-t_y\cos\chi_i+g_{i,z}\\
+ &=-X\sin\chi_i+Y\cos\chi_i+d_i,\\
+d_i&=g_{i,z}+t_x\sin\chi_i-t_y\cos\chi_i.
+\end{aligned}
+\]
+The first two coefficients form the rotated unit normal. Reinsert all three coefficients into the planar bivector from page 2.
+\[
+\boxed{\kk_i=-\sin\chi_i\,\e_{23}+\cos\chi_i\,\e_{31}+d_i\e_{12}.}
+\]
+
+\pagehead{General error}{Evaluate the two residuals for one pair}
+\step{9. Compare the normal directions}
+The scalar product of two unit normals gives the cosine of the angle between them. Compute it by multiplying their horizontal components, multiplying their vertical components and adding. Let \(c_i\) denote that scalar product. Substitution of the normals from pages 2 and 3 gives
+\[
+\begin{aligned}
+c_i
+ &=(-\sin\chi_i)(-\sin\psi_i)+(\cos\chi_i)(\cos\psi_i)\\
+ &=\sin\chi_i\sin\psi_i+\cos\chi_i\cos\psi_i\\
+ &=\cos(\chi_i-\psi_i)=\cos(\theta_i+\ang-\psi_i).
+\end{aligned}
+\]
+The last line uses the cosine difference identity. Vertical bars return absolute value. The inverse cosine takes a cosine value and returns its principal angle in degrees from zero to 180. Taking the absolute value first makes the result independent of the signs chosen for the two normals. It returns the smaller angle between unoriented lines.
+\[
+ a_i(\Q)=\arccos |c_i|
+        =\arccos|\cos(\theta_i+\ang-\psi_i)|.
+\]
+
+\step{10. Measure position at the reference point}
+Let \(X_i,Y_i\) be the coordinates of our fixed point on the measured target line. Its third homogeneous coordinate is one. Incidence on the measured line means
+\[
+ \p_i=X_i\e_1+Y_i\e_2+\e_3,\qquad
+ -X_i\sin\psi_i+Y_i\cos\psi_i+h_{i,z}=0.
+\]
+The plain vee is the antiwedge. On a weight-one point and a unitized line it returns the negative of the Cartesian line expression at that point. This sign follows from Table 2.29. In basis order 321 the three nonzero products are
+\[
+ \e_1\vee\e_{23}=-1,\qquad
+ \e_2\vee\e_{31}=-1,\qquad
+ \e_3\vee\e_{12}=-1 .
+\]
+The remaining vector--bivector pairings vanish. The absolute value removes the common minus sign. Because the normal has length one, no further division is needed.
+\[
+\begin{aligned}
+ \p_i\vee\kk_i&=-X_i(-\sin\chi_i)-Y_i\cos\chi_i-d_i,\\
+ b_i(\Q)&=|\p_i\vee\kk_i|\\
+ &=|-X_i\sin\chi_i+Y_i\cos\chi_i+d_i|\\
+ &=|-X_i\sin\chi_i+Y_i\cos\chi_i+g_{i,z}+t_x\sin\chi_i-t_y\cos\chi_i|\\
+ &=|-(X_i-t_x)\sin\chi_i+(Y_i-t_y)\cos\chi_i+g_{i,z}|.
+\end{aligned}
+\]
+
+\step{11. Insert the residuals into the normalized error}
+Substitute the two residuals into the ratios on page 1, first in geometric form and then in coordinates. The target enters through its normal and our fixed point on it. Here \(\chi_i=\theta_i+\ang\).
+\[
+ E_i(\Q)=\max\left\{\frac{\arccos|c_i|}{\alpha_i},
+                        \frac{|\p_i\vee\kk_i|}{\beta_i}\right\}.
+\]
+\[
+\boxed{
+ E_i(\Q)=\max\left\{
+ \frac{\arccos|\cos(\chi_i-\psi_i)|}{\alpha_i},
+ \frac{|-(X_i-t_x)\sin\chi_i+(Y_i-t_y)\cos\chi_i+g_{i,z}|}{\beta_i}
+ \right\}.}
+\]
+\source{Lengyel, pp. 107, 110--111, Tables 2.29 and 2.35--2.37. Our choice of a point on the measured line specifies where to compare position. The angular convention, normalization and maximum are part of our model.}
+
+\pagehead{The three pairs}{Insert the three pairs of measured lines}
+\step{12. Put the origins at the measured intersections}
+In each scan the first two measured lines intersect at the local origin. The third measured line also passes through it. The direction and tolerance data are
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\Row{Pair}&\Row{Source \(\theta_i\)}&\Row{Target \(\psi_i\)}&\Row{Angle \(\alpha_i\)}&\Row{Offset \(\beta_i\)}\\
+\midrule
+First &0\textdegree&45\textdegree&5\textdegree&0.6 mm\\
+Second &90\textdegree&138\textdegree&3\textdegree&0.8 mm\\
+Third &45\textdegree&92.5\textdegree&3\textdegree&0.2 mm\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Inserting zero for both point coordinates in each measured line equation forces its constant to vanish. The origin belongs to every target line, so we choose it as the reference point in all three pairs.
+\[
+ g_{i,z}=h_{i,z}=0,\qquad \p_i=\e_3,\qquad X_i=Y_i=0.
+\]
+Consequently the position formula on page 4 simplifies for every pair.
+\[
+\begin{aligned}
+ b_i(\Q)&=|-(0-t_x)\sin\chi_i+(0-t_y)\cos\chi_i+0|\\
+ &=|t_x\sin\chi_i-t_y\cos\chi_i|=|d_i|.
+\end{aligned}
+\]
+
+\step{13. Substitute the directions and check the angular branch}
+Let \(\delta_i\) denote transformed source direction minus measured target direction. Restrict the physical rotation to the branch from zero to 90 degrees, inclusive, as in the earlier example.
+\[
+\begin{aligned}
+\delta_i&=\chi_i-\psi_i=\theta_i+\ang-\psi_i,\\
+\delta_1&=0\degc+\ang-45\degc=\ang-45\degc,\\
+\delta_2&=90\degc+\ang-138\degc=\ang+(90\degc-138\degc)=\ang-48\degc,\\
+\delta_3&=45\degc+\ang-92.5\degc=\ang+(45\degc-92.5\degc)=\ang-47.5\degc.
+\end{aligned}
+\]
+At the ends of the branch these differences range respectively from negative 45 to 45, negative 48 to 42, and negative 47.5 to 42.5 degrees. All lie inside a quarter turn of zero. Cosine is even and nonnegative there, so the inverse cosine recovers the magnitude of each difference.
+\[
+ a_i(\Q)=\arccos|\cos\delta_i|=\arccos(\cos|\delta_i|)=|\delta_i|.
+\]
+Divide each magnitude by the angular tolerance for its own pair.
+\[
+\begin{aligned}
+r_1(\Q)&=\frac{|\delta_1|}{\alpha_1}=\frac{|\ang-45\degc|}{5\degc},\\
+r_2(\Q)&=\frac{|\delta_2|}{\alpha_2}=\frac{|\ang-48\degc|}{3\degc},\\
+r_3(\Q)&=\frac{|\delta_3|}{\alpha_3}=\frac{|\ang-47.5\degc|}{3\degc}.
+\end{aligned}
+\]
+\aside{Why the second pair uses 48 degrees.}{Its measured direction is 138 degrees and its source direction is 90 degrees. Their difference is the rotation indicated by that correspondence.}
+
+\pagehead{The three offsets}{Substitute the translations and tolerances}
+\step{14. First pair}
+The first source direction is zero, so the transformed direction is the motor rotation. Substitute the sine and cosine of that angle.
+\[
+\begin{aligned}
+ d_1&=t_x\sin(0\degc+\ang)-t_y\cos(0\degc+\ang)
+     =St_x-Ct_y,\\
+ s_1(\Q)&=\frac{b_1(\Q)}{\beta_1}
+     =\frac{|d_1|}{0.6\mm}=\frac{|St_x-Ct_y|}{0.6\mm}.
+\end{aligned}
+\]
+
+\step{15. Second pair}
+A quarter turn adds 90 degrees. The sine and cosine of 90 degrees are one and zero, respectively. The angle addition formulas give
+\[
+\begin{aligned}
+ \sin(90\degc+\ang)&=1C+0S=C,\\
+ \cos(90\degc+\ang)&=0C-1S=-S,\\
+ d_2&=t_x\sin(90\degc+\ang)-t_y\cos(90\degc+\ang)\\
+    &=t_x C-t_y(-S)=Ct_x+St_y,\\
+ s_2(\Q)&=\frac{b_2(\Q)}{\beta_2}
+     =\frac{|d_2|}{0.8\mm}=\frac{|Ct_x+St_y|}{0.8\mm}.
+\end{aligned}
+\]
+
+\step{16. Third pair}
+The square root takes a nonnegative number to its nonnegative root. A slash denotes division. At 45 degrees the sine and cosine are equal and positive. Their squares sum to one, so both equal \(1/\sqrt{2}\).
+\[
+\begin{aligned}
+\sin(45\degc+\ang)
+ &=\sin45\degc\,C+\cos45\degc\,S
+ =\frac{C}{\sqrt{2}}+\frac{S}{\sqrt{2}}=\frac{C+S}{\sqrt{2}},\\
+\cos(45\degc+\ang)
+ &=\cos45\degc\,C-\sin45\degc\,S
+ =\frac{C}{\sqrt{2}}-\frac{S}{\sqrt{2}}=\frac{C-S}{\sqrt{2}}.
+\end{aligned}
+\]
+Substitute first, distribute the minus sign, and group the terms already obtained for the first two lines.
+\[
+\begin{aligned}
+ d_3&=t_x\sin(45\degc+\ang)-t_y\cos(45\degc+\ang)\\
+    &=t_x\frac{C+S}{\sqrt{2}}-t_y\frac{C-S}{\sqrt{2}}\\
+    &=\frac{Ct_x+St_x-Ct_y+St_y}{\sqrt{2}}\\
+    &=\frac{(St_x-Ct_y)+(Ct_x+St_y)}{\sqrt{2}}
+      =\frac{d_1+d_2}{\sqrt{2}},\\
+ s_3(\Q)&=\frac{b_3(\Q)}{\beta_3}=\frac{|d_3|}{0.2\mm}
+   =\frac{|d_1+d_2|}{0.2\sqrt{2}\mm}.
+\end{aligned}
+\]
+\aside{Keep the signs until the end.}{The two signed constants can cancel. Adding their magnitudes first changes the third residual. The relation between these constants follows from the source directions and the common source intersection.}
+
+\pagehead{Explicit formula}{The error of one candidate motor}
+\step{17. Form the score for each correspondence}
+Recall that each pair uses the larger of its two normalized residuals. Insert the angular ratios from page 5 and the positional ratios from page 6. All translations and signed offsets below use mm.
+\[
+\begin{aligned}
+ E_1(\Q)&=\max\{r_1(\Q),s_1(\Q)\}
+ =\max\left\{\frac{|\ang-45\degc|}{5\degc},\frac{|d_1|}{0.6\mm}\right\},\\[4pt]
+ E_2(\Q)&=\max\{r_2(\Q),s_2(\Q)\}
+ =\max\left\{\frac{|\ang-48\degc|}{3\degc},\frac{|d_2|}{0.8\mm}\right\},\\[4pt]
+ E_3(\Q)&=\max\{r_3(\Q),s_3(\Q)\}
+ =\max\left\{\frac{|\ang-47.5\degc|}{3\degc},\frac{|d_1+d_2|}{0.2\sqrt{2}\mm}\right\}.
+\end{aligned}
+\]
+
+\step{18. Take the largest score across the three pairs}
+Let \(M\) take a motor and return the largest fraction of any tolerance used by the three pairs. The maximum of the three pairwise maxima equals the largest of all six values. Substituting the two signed offsets produces a function of just the physical rotation and the two translation components.
+\[
+\begin{aligned}
+ M(\Q)&=\max\{E_1(\Q),E_2(\Q),E_3(\Q)\}\\
+ &=\max\{r_1(\Q),s_1(\Q),r_2(\Q),s_2(\Q),r_3(\Q),s_3(\Q)\}.
+\end{aligned}
+\]
+\[
+\boxed{
+M(\Q)=\max\left\{
+\begin{array}{ll}
+\displaystyle\frac{|\ang-45\degc|}{5\degc},&
+\displaystyle\frac{|St_x-Ct_y|}{0.6\mm},\\[8pt]
+\displaystyle\frac{|\ang-48\degc|}{3\degc},&
+\displaystyle\frac{|Ct_x+St_y|}{0.8\mm},\\[8pt]
+\displaystyle\frac{|\ang-47.5\degc|}{3\degc},&
+\displaystyle\frac{|(C+S)t_x-(C-S)t_y|}{0.2\sqrt{2}\mm}
+\end{array}\right\}.}
+\]
+The braces list six numbers in three rows. A score at most one means all six tolerances hold. A score above one identifies a violation. We can evaluate the formula for any motor on the stated angular branch before solving an optimization problem.
+
+\step{19. Read the physical angle from a motor}
+Choose the motor sign with positive \(Q_w\). In the zero-to-90-degree branch, \(Q_z\) is the sine of the half-angle and \(Q_w\) is its cosine. Tangent divides the sine of an angle by its cosine. Inverse tangent returns the corresponding principal angle in degrees between negative 90 and positive 90. The half-angle is in this range. Hence
+\[
+\frac{Q_z}{Q_w}=\frac{\sin(\ang/2)}{\cos(\ang/2)}=\tan(\ang/2),
+\qquad
+\arctan\left(\frac{Q_z}{Q_w}\right)=\frac{\ang}{2},
+\qquad
+\ang=2\arctan\left(\frac{Q_z}{Q_w}\right).
+\]
+The formula on page 2 supplies \(C,S,t_x,t_y\) from the same motor. This completes the evaluation directly from its four coefficients.
+\source{Lengyel, pp. 165--166, Eqs. (3.193)--(3.196). The present score is our tolerance-based choice. Its value is dimensionless.}
+
+\pagehead{Motor coefficients}{Equivalent offsets in motor coefficients}
+\step{20. Substitute Lengyel's translation components}
+For computation one may evaluate the positional terms directly from the four motor coefficients. To see the signs, start from the signed constants on page 6 and substitute the translation components on page 2. Distribute each product and collect the terms multiplying \(Q_x\) and \(Q_y\).
+\[
+\begin{aligned}
+d_1
+ &=St_x-Ct_y\\
+ &=2S(Q_xQ_z+Q_yQ_w)-2C(Q_yQ_z-Q_xQ_w)\\
+ &=2SQ_xQ_z+2SQ_yQ_w-2CQ_yQ_z+2CQ_xQ_w\\
+ &=2Q_x(SQ_z+CQ_w)+2Q_y(SQ_w-CQ_z),\\[4pt]
+d_2
+ &=Ct_x+St_y\\
+ &=2C(Q_xQ_z+Q_yQ_w)+2S(Q_yQ_z-Q_xQ_w)\\
+ &=2CQ_xQ_z+2CQ_yQ_w+2SQ_yQ_z-2SQ_xQ_w\\
+ &=2Q_x(CQ_z-SQ_w)+2Q_y(CQ_w+SQ_z).
+\end{aligned}
+\]
+
+\step{21. Simplify using unitization}
+Both expressions use the same two factors, with one sign reversed. Substitute \(S=2Q_zQ_w\) and \(C=1-2Q_z^2\) into each factor. In the second simplification use the motor unitization condition \(Q_w^2+Q_z^2=1\).
+\[
+\begin{aligned}
+ SQ_z+CQ_w
+  &=(2Q_zQ_w)Q_z+(1-2Q_z^2)Q_w\\
+  &=2Q_z^2Q_w+Q_w-2Q_z^2Q_w=Q_w,\\[3pt]
+ SQ_w-CQ_z
+  &=(2Q_zQ_w)Q_w-(1-2Q_z^2)Q_z\\
+  &=2Q_zQ_w^2-Q_z+2Q_z^2Q_z\\
+  &=2Q_z(Q_w^2+Q_z^2)-Q_z\\
+  &=2Q_z-Q_z=Q_z.
+\end{aligned}
+\]
+Thus \(CQ_z-SQ_w=-(SQ_w-CQ_z)=-Q_z\). Replace the factors, retaining this sign. In the last step we use \(2=\sqrt{2}\sqrt{2}\) and cancel one factor of \(\sqrt{2}\).
+\[
+\begin{aligned}
+ d_1&=2Q_xQ_w+2Q_yQ_z=2(Q_xQ_w+Q_yQ_z),\\
+ d_2&=2Q_x(-Q_z)+2Q_yQ_w=2(Q_yQ_w-Q_xQ_z),\\
+ d_3&=\frac{d_1+d_2}{\sqrt 2}\\
+    &=\frac{2(Q_xQ_w+Q_yQ_z)+2(Q_yQ_w-Q_xQ_z)}{\sqrt 2}\\
+    &=\frac{2}{\sqrt 2}\bigl[Q_x(Q_w-Q_z)+Q_y(Q_z+Q_w)\bigr]\\
+    &=\sqrt 2\bigl[Q_x(Q_w-Q_z)+Q_y(Q_z+Q_w)\bigr].
+\end{aligned}
+\]
+\aside{How to use these constants.}{Take the absolute value of each signed constant, then divide it by that pair's offset tolerance. Retain the angular ratios on page 5. Both ways of computing the offsets give the same score for a unitized motor.}
+
+\pagehead{Numerical check}{Check the previous rotation and a nonzero shift}
+\step{22. Evaluate the previously reported candidate}
+Take the earlier rotation of 46.875 degrees. First set both translation components to zero. Use the formulas on pages 5 and 6. The approximation sign indicates rounding.
+\[
+\begin{aligned}
+r_1(\Q)&=\frac{|46.875\degc-45\degc|}{5\degc}
+        =\frac{1.875}{5}=0.375,\\
+r_2(\Q)&=\frac{|46.875\degc-48\degc|}{3\degc}
+        =\frac{|-1.125|}{3}=\frac{1.125}{3}=0.375,\\
+r_3(\Q)&=\frac{|46.875\degc-47.5\degc|}{3\degc}
+        =\frac{|-0.625|}{3}=\frac{0.625}{3}=\frac{5}{24}\approx0.20833.
+\end{aligned}
+\]
+Every term in each signed offset contains a translation component. With both components zero, both independent offsets vanish and their sum vanishes. Thus all three normalized positional errors are zero. Insert these values into the three pairwise scores.
+\[
+\begin{aligned}
+ E_1(\Q)&=\max\{0.375,0\}=0.375,\\
+ E_2(\Q)&=\max\{0.375,0\}=0.375,\\
+ E_3(\Q)&=\max\{5/24,0\}=5/24,\\
+ M(\Q)&=\max\{0.375,0.375,5/24\}=0.375.
+\end{aligned}
+\]
+
+\step{23. Check a second translation at the same angle}
+Take a shift of 0.05 mm along the rotated positive horizontal axis of the source scan. Its components in the second scan are \(t_x=0.05C\) and \(t_y=0.05S\) in mm. The angular residuals stay the same. Again use the fact that the squared sine and cosine sum to one.
+\[
+\begin{aligned}
+d_1&=S(0.05C)-C(0.05S)=0.05(SC-CS)=0,\\
+d_2&=C(0.05C)+S(0.05S)=0.05(C^2+S^2)=0.05,\\
+d_3&=(0+0.05)/\sqrt{2}=0.05/\sqrt{2},\\
+s_1(\Q)&=0/0.6=0,\qquad s_2(\Q)=0.05/0.8=0.0625,\\
+s_3(\Q)&=0.05/(0.2\sqrt{2})=1/(4\sqrt{2})\approx0.17678.
+\end{aligned}
+\]
+Every positional ratio remains below its corresponding angular ratio. Each pair score is unchanged. This verifies that the score of 0.375 does not require zero translation.
+
+\step{24. Why a smaller score is impossible}
+The first two indicated rotations are 3 degrees apart. By the triangle inequality, the sum of their absolute angular residuals is at least 3 degrees. Each is bounded by the full score times its tolerance, because the full score is the largest ratio. Thus
+\[
+3\degc=|48\degc-45\degc|
+ \le a_1(\Q)+a_2(\Q)
+ \le 5\degc M(\Q)+3\degc M(\Q)=8\degc M(\Q).
+\]
+Dividing by 8 degrees gives a lower bound of three eighths, or 0.375. Both candidates attain it. The two translations are distinct.
+\end{document}
